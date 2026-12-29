@@ -1,0 +1,12 @@
+.items, .body { display:grid; gap:var(--s2); grid-template-columns:minmax(0,1fr); }
+.items { padding:0 var(--s4); --control-height:34px; }
+.item { border:var(--prop-border); border-radius:var(--radius-sm); }
+.item summary { padding:var(--s2); font-size:var(--small); color:var(--ink); overflow-wrap:anywhere; }
+.body { padding:0 var(--s2) var(--s2); }
+.body label { display:grid; gap:var(--s1); font-size:var(--tiny); color:var(--subtle); min-width:0; }
+.row, .confirm { display:flex; align-items:center; justify-content:flex-end; gap:var(--gap); }
+.row button:last-child { color:var(--issue); }
+.grid { display:grid; gap:var(--gap); grid-template-columns:repeat(2,minmax(0,1fr)); }
+.items p { color:var(--issue); }
+.confirm { --control-height:var(--s9); --action:var(--danger); --hover:var(--danger-hover); }
+.confirm button { width:auto; }

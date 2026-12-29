@@ -1,0 +1,748 @@
+{
+  "Hero": [
+    [
+      "hero/hero-1",
+      "Hero 1"
+    ],
+    [
+      "hero/hero-2",
+      "Hero 2"
+    ],
+    [
+      "hero/hero-3-full",
+      "Hero 3 full"
+    ],
+    [
+      "hero/hero-3",
+      "Hero 3"
+    ],
+    [
+      "hero/hero-4",
+      "Hero 4"
+    ],
+    [
+      "hero/hero-5",
+      "Hero 5"
+    ],
+    [
+      "hero/hero-6",
+      "Hero 6"
+    ],
+    [
+      "hero/hero-7",
+      "Hero 7"
+    ],
+    [
+      "hero/hero-8",
+      "Hero 8"
+    ],
+    [
+      "hero/hero-9",
+      "Hero 9"
+    ],
+    [
+      "hero/hero-10",
+      "Hero 10"
+    ],
+    [
+      "hero/hero-11",
+      "Hero 11"
+    ],
+    [
+      "hero/hero-12",
+      "Hero 12"
+    ],
+    [
+      "hero/hero-13",
+      "Hero 13"
+    ],
+    [
+      "hero/hero-14",
+      "Hero 14"
+    ],
+    [
+      "hero/hero-slider",
+      "Hero slider"
+    ]
+  ],
+  "Features": [
+    [
+      "features/features-1",
+      "Features 1"
+    ],
+    [
+      "features/features-2",
+      "Features 2"
+    ],
+    [
+      "features/features-3",
+      "Features 3"
+    ],
+    [
+      "features/features-4",
+      "Features 4"
+    ],
+    [
+      "features/features-5",
+      "Features 5"
+    ],
+    [
+      "features/features-6",
+      "Features 6"
+    ],
+    [
+      "features/features-7",
+      "Features 7"
+    ],
+    [
+      "features/features-8",
+      "Features 8"
+    ],
+    [
+      "features/features-9",
+      "Features 9"
+    ],
+    [
+      "features/features-10",
+      "Features 10"
+    ],
+    [
+      "features/features-11",
+      "Features 11"
+    ],
+    [
+      "features/features-12",
+      "Features 12"
+    ],
+    [
+      "features/features-13",
+      "Features 13"
+    ],
+    [
+      "features/features-14",
+      "Features 14"
+    ],
+    [
+      "features/features-15",
+      "Features 15"
+    ],
+    [
+      "features/features-16",
+      "Features 16"
+    ],
+    [
+      "features/features-17",
+      "Features 17"
+    ],
+    [
+      "features/features-18",
+      "Features 18"
+    ],
+    [
+      "features/features-19",
+      "Features 19"
+    ]
+  ],
+  "Services": [
+    [
+      "services/services-1",
+      "Services 1"
+    ],
+    [
+      "services/services-2",
+      "Services 2"
+    ],
+    [
+      "services/services-3",
+      "Services 3"
+    ],
+    [
+      "services/services-4",
+      "Services 4"
+    ],
+    [
+      "services/services-5",
+      "Services 5"
+    ],
+    [
+      "services/services-6",
+      "Services 6"
+    ],
+    [
+      "services/services-7",
+      "Services 7"
+    ]
+  ],
+  "Base": [
+    [
+      "base/1-column",
+      "1 column"
+    ],
+    [
+      "base/2-columns-ratio",
+      "2 columns ratio"
+    ],
+    [
+      "base/2-columns",
+      "2 columns"
+    ],
+    [
+      "base/3-columns-ratio",
+      "3 columns ratio"
+    ],
+    [
+      "base/3-columns",
+      "3 columns"
+    ],
+    [
+      "base/3-grid-left",
+      "3 grid left"
+    ],
+    [
+      "base/3-grid",
+      "3 grid"
+    ],
+    [
+      "base/4-columns",
+      "4 columns"
+    ],
+    [
+      "base/4-grid-masonry",
+      "4 grid masonry"
+    ],
+    [
+      "base/4-grid",
+      "4 grid"
+    ],
+    [
+      "base/6-columns",
+      "6 columns"
+    ],
+    [
+      "base/6-grid",
+      "6 grid"
+    ],
+    [
+      "base/8-columns",
+      "8 columns"
+    ],
+    [
+      "base/12-columns",
+      "12 columns"
+    ],
+    [
+      "base/blank",
+      "Blank"
+    ]
+  ],
+  "Clients": [
+    [
+      "clients/clients-1",
+      "Clients 1"
+    ]
+  ],
+  "Contact form": [
+    [
+      "contact-form/contact-form-1",
+      "Contact form 1"
+    ],
+    [
+      "contact-form/contact-form-2",
+      "Contact form 2"
+    ],
+    [
+      "contact-form/contact-form-3",
+      "Contact form 3"
+    ],
+    [
+      "contact-form/contact-form-4",
+      "Contact form 4"
+    ],
+    [
+      "contact-form/contact-form-5",
+      "Contact form 5"
+    ],
+    [
+      "contact-form/contact-form-6",
+      "Contact form 6"
+    ],
+    [
+      "contact-form/contact-form-7",
+      "Contact form 7"
+    ],
+    [
+      "contact-form/contact-form-8",
+      "Contact form 8"
+    ],
+    [
+      "contact-form/contact-form-9",
+      "Contact form 9"
+    ],
+    [
+      "contact-form/contact-form-10",
+      "Contact form 10"
+    ]
+  ],
+  "Counter": [
+    [
+      "counter/counter-1",
+      "Counter 1"
+    ],
+    [
+      "counter/counter-2",
+      "Counter 2"
+    ]
+  ],
+  "Cta": [
+    [
+      "cta/cta-1",
+      "Cta 1"
+    ],
+    [
+      "cta/cta-2",
+      "Cta 2"
+    ],
+    [
+      "cta/cta-3",
+      "Cta 3"
+    ]
+  ],
+  "Faq": [
+    [
+      "faq/faq-1",
+      "Faq 1"
+    ],
+    [
+      "faq/faq-2",
+      "Faq 2"
+    ],
+    [
+      "faq/faq-3",
+      "Faq 3"
+    ],
+    [
+      "faq/faq-4",
+      "Faq 4"
+    ],
+    [
+      "faq/faq-5",
+      "Faq 5"
+    ],
+    [
+      "faq/faq-6",
+      "Faq 6"
+    ],
+    [
+      "faq/faq-7",
+      "Faq 7"
+    ]
+  ],
+  "Footer": [
+    [
+      "footer/footer-1",
+      "Footer 1"
+    ],
+    [
+      "footer/footer-2",
+      "Footer 2"
+    ],
+    [
+      "footer/footer-3",
+      "Footer 3"
+    ],
+    [
+      "footer/footer-4",
+      "Footer 4"
+    ],
+    [
+      "footer/footer-5",
+      "Footer 5"
+    ],
+    [
+      "footer/footer-6",
+      "Footer 6"
+    ],
+    [
+      "footer/footer-7",
+      "Footer 7"
+    ],
+    [
+      "footer/footer-8",
+      "Footer 8"
+    ],
+    [
+      "footer/footer-9",
+      "Footer 9"
+    ],
+    [
+      "footer/footer-10",
+      "Footer 10"
+    ],
+    [
+      "footer/footer-11",
+      "Footer 11"
+    ],
+    [
+      "footer/footer-12",
+      "Footer 12"
+    ],
+    [
+      "footer/footer-13",
+      "Footer 13"
+    ],
+    [
+      "footer/footer-14",
+      "Footer 14"
+    ],
+    [
+      "footer/footer-15",
+      "Footer 15"
+    ]
+  ],
+  "How it works": [
+    [
+      "how-it-works/how-it-works-1",
+      "How it works 1"
+    ],
+    [
+      "how-it-works/how-it-works-2",
+      "How it works 2"
+    ],
+    [
+      "how-it-works/how-it-works-3",
+      "How it works 3"
+    ],
+    [
+      "how-it-works/how-it-works-4",
+      "How it works 4"
+    ],
+    [
+      "how-it-works/how-it-works-5",
+      "How it works 5"
+    ]
+  ],
+  "Navigation": [
+    [
+      "navigation/navigation-1",
+      "Navigation 1"
+    ],
+    [
+      "navigation/navigation-2",
+      "Navigation 2"
+    ],
+    [
+      "navigation/navigation-3",
+      "Navigation 3"
+    ],
+    [
+      "navigation/navigation-4",
+      "Navigation 4"
+    ],
+    [
+      "navigation/navigation-5",
+      "Navigation 5"
+    ],
+    [
+      "navigation/navigation-6",
+      "Navigation 6"
+    ]
+  ],
+  "Portfolio": [
+    [
+      "portfolio/portfolio-1",
+      "Portfolio 1"
+    ],
+    [
+      "portfolio/portfolio-2",
+      "Portfolio 2"
+    ],
+    [
+      "portfolio/portfolio-3",
+      "Portfolio 3"
+    ]
+  ],
+  "Posts": [
+    [
+      "posts/posts-1",
+      "Posts 1"
+    ],
+    [
+      "posts/posts-2",
+      "Posts 2"
+    ],
+    [
+      "posts/posts-3",
+      "Posts 3"
+    ],
+    [
+      "posts/posts-4",
+      "Posts 4"
+    ],
+    [
+      "posts/posts-5",
+      "Posts 5"
+    ],
+    [
+      "posts/posts-6",
+      "Posts 6"
+    ],
+    [
+      "posts/posts-7",
+      "Posts 7"
+    ]
+  ],
+  "Pricing table": [
+    [
+      "pricing-table/pricing-table-3",
+      "Pricing table 3"
+    ],
+    [
+      "pricing-table/pricing-table-4",
+      "Pricing table 4"
+    ],
+    [
+      "pricing-table/pricing-table-5",
+      "Pricing table 5"
+    ],
+    [
+      "pricing-table/pricing-table-6",
+      "Pricing table 6"
+    ],
+    [
+      "pricing-table/pricing-table-7",
+      "Pricing table 7"
+    ],
+    [
+      "pricing-table/pricing-table-8",
+      "Pricing table 8"
+    ],
+    [
+      "pricing-table/pricing-table-9",
+      "Pricing table 9"
+    ],
+    [
+      "pricing-table/pricing-table-10",
+      "Pricing table 10"
+    ],
+    [
+      "pricing-table/pricing-table-11",
+      "Pricing table 11"
+    ],
+    [
+      "pricing-table/pricing-table-12",
+      "Pricing table 12"
+    ],
+    [
+      "pricing-table/pricing-table-13",
+      "Pricing table 13"
+    ],
+    [
+      "pricing-table/pricing-table-14",
+      "Pricing table 14"
+    ]
+  ],
+  "Products": [
+    [
+      "products/products-1",
+      "Products 1"
+    ]
+  ],
+  "Showcase": [
+    [
+      "showcase/showcase-1",
+      "Showcase 1"
+    ],
+    [
+      "showcase/showcase-2",
+      "Showcase 2"
+    ],
+    [
+      "showcase/showcase-3",
+      "Showcase 3"
+    ],
+    [
+      "showcase/showcase-4",
+      "Showcase 4"
+    ],
+    [
+      "showcase/showcase-5",
+      "Showcase 5"
+    ],
+    [
+      "showcase/showcase-6",
+      "Showcase 6"
+    ],
+    [
+      "showcase/showcase-7",
+      "Showcase 7"
+    ],
+    [
+      "showcase/showcase-8",
+      "Showcase 8"
+    ],
+    [
+      "showcase/showcase-9",
+      "Showcase 9"
+    ],
+    [
+      "showcase/showcase-10",
+      "Showcase 10"
+    ],
+    [
+      "showcase/showcase-11",
+      "Showcase 11"
+    ],
+    [
+      "showcase/showcase-12",
+      "Showcase 12"
+    ]
+  ],
+  "Subscribe": [
+    [
+      "subscribe/subscribe-1",
+      "Subscribe 1"
+    ],
+    [
+      "subscribe/subscribe-2",
+      "Subscribe 2"
+    ],
+    [
+      "subscribe/subscribe-3",
+      "Subscribe 3"
+    ],
+    [
+      "subscribe/subscribe-4",
+      "Subscribe 4"
+    ],
+    [
+      "subscribe/subscribe-5",
+      "Subscribe 5"
+    ]
+  ],
+  "Team": [
+    [
+      "team/team-1",
+      "Team 1"
+    ],
+    [
+      "team/team-2",
+      "Team 2"
+    ],
+    [
+      "team/team-3",
+      "Team 3"
+    ],
+    [
+      "team/team-4",
+      "Team 4"
+    ],
+    [
+      "team/team-5",
+      "Team 5"
+    ],
+    [
+      "team/team-6",
+      "Team 6"
+    ],
+    [
+      "team/team-7",
+      "Team 7"
+    ],
+    [
+      "team/team-8",
+      "Team 8"
+    ],
+    [
+      "team/team-9",
+      "Team 9"
+    ],
+    [
+      "team/team-10",
+      "Team 10"
+    ],
+    [
+      "team/team-11",
+      "Team 11"
+    ],
+    [
+      "team/team-12",
+      "Team 12"
+    ],
+    [
+      "team/team-13",
+      "Team 13"
+    ],
+    [
+      "team/team-14",
+      "Team 14"
+    ],
+    [
+      "team/team-15",
+      "Team 15"
+    ]
+  ],
+  "Testimonials": [
+    [
+      "testimonials/testimonials-1",
+      "Testimonials 1"
+    ],
+    [
+      "testimonials/testimonials-2",
+      "Testimonials 2"
+    ],
+    [
+      "testimonials/testimonials-3",
+      "Testimonials 3"
+    ],
+    [
+      "testimonials/testimonials-4",
+      "Testimonials 4"
+    ],
+    [
+      "testimonials/testimonials-5",
+      "Testimonials 5"
+    ],
+    [
+      "testimonials/testimonials-6",
+      "Testimonials 6"
+    ],
+    [
+      "testimonials/testimonials-7",
+      "Testimonials 7"
+    ],
+    [
+      "testimonials/testimonials-8",
+      "Testimonials 8"
+    ],
+    [
+      "testimonials/testimonials-9",
+      "Testimonials 9"
+    ],
+    [
+      "testimonials/testimonials-10",
+      "Testimonials 10"
+    ]
+  ],
+  "Bootstrap": [
+    [
+      "bootstrap4/about-team",
+      "About and Team Section"
+    ],
+    [
+      "bootstrap4/portfolio-one-column",
+      "One Column Portfolio Layout"
+    ],
+    [
+      "bootstrap4/portfolio-two-column",
+      "Two Column Portfolio Layout"
+    ],
+    [
+      "bootstrap4/portfolio-three-column",
+      "Three Column Portfolio Layout"
+    ],
+    [
+      "bootstrap4/portfolio-four-column",
+      "Four Column Portfolio Layout"
+    ]
+  ]
+}

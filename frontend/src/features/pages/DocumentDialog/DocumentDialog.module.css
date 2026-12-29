@@ -1,0 +1,6 @@
+.form { display:grid; gap:var(--s4); --control-height:var(--s10); }
+.form label { display:grid; gap:var(--s2); font-weight:560; font-size:var(--label); }
+.form p { font-size:var(--label); color:var(--subtle); line-height:1.6; overflow-wrap:anywhere; }
+.form p[role=alert] { color:var(--issue); }
+.form footer { display:flex; gap:var(--s3); }
+.form footer[data-danger=true] button[type=submit] { background:var(--issue); }

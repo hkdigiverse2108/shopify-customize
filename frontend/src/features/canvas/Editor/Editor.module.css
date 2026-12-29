@@ -1,0 +1,9 @@
+.editor {
+  height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden;
+  font-size: var(--ui); background: var(--canvas); color: var(--ink);
+  scrollbar-color: var(--line) transparent; scrollbar-width: thin;
+}
+.body { display: flex; min-height: 0; flex: 1; }
+.editor * { scrollbar-width: thin; }
+.editor button { transition: background-color .14s, color .14s; }
+.editor button:focus-visible { outline-width: 2px; }

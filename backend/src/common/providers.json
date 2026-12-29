@@ -1,0 +1,181 @@
+{
+  "youtube": {
+    "domains": [
+      "youtube.com",
+      "youtu.be"
+    ],
+    "endpoint": "https://www.youtube.com/oembed"
+  },
+  "vimeo": {
+    "domains": [
+      "vimeo.com"
+    ],
+    "endpoint": "https://vimeo.com/api/oembed.json"
+  },
+  "dailymotion": {
+    "domains": [
+      "dailymotion.com",
+      "dai.ly"
+    ],
+    "endpoint": "https://www.dailymotion.com/services/oembed"
+  },
+  "flickr": {
+    "domains": [
+      "flickr.com",
+      "flic.kr"
+    ],
+    "endpoint": "https://www.flickr.com/services/oembed/"
+  },
+  "smugmug": {
+    "domains": [
+      "smugmug.com"
+    ],
+    "endpoint": "https://api.smugmug.com/services/oembed/"
+  },
+  "scribd": {
+    "domains": [
+      "scribd.com"
+    ],
+    "endpoint": "https://www.scribd.com/services/oembed"
+  },
+  "twitter": {
+    "domains": [
+      "twitter.com",
+      "x.com"
+    ],
+    "endpoint": "https://publish.twitter.com/oembed"
+  },
+  "soundcloud": {
+    "domains": [
+      "soundcloud.com"
+    ],
+    "endpoint": "https://soundcloud.com/oembed"
+  },
+  "slideshare": {
+    "domains": [
+      "slideshare.net"
+    ],
+    "endpoint": "https://www.slideshare.net/api/oembed/2"
+  },
+  "spotify": {
+    "domains": [
+      "spotify.com"
+    ],
+    "endpoint": "https://open.spotify.com/oembed"
+  },
+  "imgur": {
+    "domains": [
+      "imgur.com"
+    ],
+    "endpoint": "https://api.imgur.com/oembed"
+  },
+  "issuu": {
+    "domains": [
+      "issuu.com"
+    ],
+    "endpoint": "https://issuu.com/oembed_wp"
+  },
+  "mixcloud": {
+    "domains": [
+      "mixcloud.com"
+    ],
+    "endpoint": "https://app.mixcloud.com/oembed/"
+  },
+  "ted": {
+    "domains": [
+      "ted.com"
+    ],
+    "endpoint": "https://www.ted.com/services/v1/oembed.json"
+  },
+  "animoto": {
+    "domains": [
+      "animoto.com"
+    ],
+    "endpoint": "https://animoto.com/oembeds/create"
+  },
+  "tumblr": {
+    "domains": [
+      "tumblr.com"
+    ],
+    "endpoint": "https://www.tumblr.com/oembed/1.0"
+  },
+  "kickstarter": {
+    "domains": [
+      "kickstarter.com"
+    ],
+    "endpoint": "https://www.kickstarter.com/services/oembed"
+  },
+  "reverbnation": {
+    "domains": [
+      "reverbnation.com"
+    ],
+    "endpoint": "https://www.reverbnation.com/oembed"
+  },
+  "reddit": {
+    "domains": [
+      "reddit.com",
+      "redd.it"
+    ],
+    "endpoint": "https://www.reddit.com/oembed"
+  },
+  "speakerdeck": {
+    "domains": [
+      "speakerdeck.com"
+    ],
+    "endpoint": "https://speakerdeck.com/oembed.json"
+  },
+  "screencast": {
+    "domains": [
+      "screencast.com"
+    ],
+    "endpoint": "https://api.screencast.com/external/oembed"
+  },
+  "amazon": {
+    "domains": [
+      "amazon.com",
+      "amazon.in",
+      "amazon.co.uk",
+      "amazon.com.au",
+      "amazon.cn"
+    ],
+    "endpoint": "https://read.amazon.com/kp/api/oembed",
+    "domainsByRegion": {
+      "amazon.co.uk": "https://read.amazon.co.uk/kp/api/oembed",
+      "amazon.com.au": "https://read.amazon.com.au/kp/api/oembed",
+      "amazon.cn": "https://read.amazon.cn/kp/api/oembed",
+      "amazon.in": "https://read.amazon.in/kp/api/oembed"
+    }
+  },
+  "someecards": {
+    "domains": [
+      "someecards.com"
+    ],
+    "endpoint": "https://www.someecards.com/v2/oembed/"
+  },
+  "tiktok": {
+    "domains": [
+      "tiktok.com"
+    ],
+    "endpoint": "https://www.tiktok.com/oembed"
+  },
+  "pinterest": {
+    "domains": [
+      "pinterest.com",
+      "pin.it"
+    ],
+    "endpoint": "https://www.pinterest.com/oembed.json"
+  },
+  "wolfram": {
+    "domains": [
+      "wolfram.com",
+      "wolframalpha.com"
+    ],
+    "endpoint": "https://www.wolframcloud.com/oembed"
+  },
+  "anghami": {
+    "domains": [
+      "anghami.com"
+    ],
+    "endpoint": "https://api.anghami.com/rest/v1/oembed.view"
+  }
+}

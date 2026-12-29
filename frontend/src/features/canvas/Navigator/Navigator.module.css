@@ -1,0 +1,19 @@
+.docked, .floating { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+.floating {
+  position: fixed; top: var(--s12); left: 23%; width: 272px; height: min(450px, 68vh);
+  min-width: 220px; min-height: 160px; max-width: 80vw; max-height: 85vh; z-index: 6;
+  background: var(--canvas); border-radius: var(--radius); border: 1px solid var(--line);
+  box-shadow: var(--float); resize: both; overflow: hidden;
+}
+.header { padding: var(--s2) var(--s3); gap: var(--s1); display: flex; align-items: center; border-bottom: 1px solid var(--edge); }
+.header strong { font-weight: 630; margin-right: auto; }
+.floating .header { cursor: move; touch-action: none; user-select: none; }
+.tree { overflow: auto; padding: var(--s2); }
+.tree ul { margin: 0; padding: 0; list-style: none; }
+.line { display: flex; color: var(--subtle); border-radius: var(--radius-sm); }
+.line:hover { background: var(--hover-ui); }
+.line[data-active="true"] { background: var(--tint); color: var(--accent); }
+.line button { font-size: var(--small); background: transparent; border: 0; height: 32px; display: flex; align-items: center; }
+.name { gap: var(--s2); min-width: 0; flex: 1; padding: 0; }
+.name span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.arrow { width: var(--s5); flex: none; padding: 0; }

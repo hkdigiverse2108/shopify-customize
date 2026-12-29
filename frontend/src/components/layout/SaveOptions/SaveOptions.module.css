@@ -1,0 +1,19 @@
+.trigger, .file, .title { display: flex; align-items: center; gap: var(--s2); }
+.trigger {
+  margin-left: var(--s1); color: var(--ink); background: var(--canvas); border: 1px solid var(--line);
+  border-radius: var(--radius-sm); font-weight: 560; height: 34px; padding: 0 var(--inset);
+}
+.trigger:hover { background: var(--hover-ui); }
+.drawer {
+  padding: 0; border: none; margin: 0 0 0 auto; height: 100dvh; max-height: 100dvh; max-width: 90vw;
+  width: 340px; background: var(--canvas); color: var(--ink);
+}
+.drawer::backdrop { background: var(--veil); }
+.drawer > div { display: grid; gap: var(--s5); padding: var(--s6); height: 100%; align-content: start; }
+.drawer button:disabled { cursor: not-allowed; }
+.title { justify-content: space-between; }
+.file { color: var(--subtle); padding: var(--s3); background: var(--soft); border-radius: var(--radius-sm); }
+@media (max-width: 780px) { .trigger { display: none; } }
+.file { overflow-wrap:anywhere; }
+.drawer p { font-size:var(--label); line-height:1.6; }
+@media (max-width:780px) { .trigger { display:flex; padding:var(--s1); } .trigger span,.trigger svg:last-child { display:none; } }

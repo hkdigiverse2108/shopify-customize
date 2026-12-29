@@ -1,0 +1,9 @@
+.wrap { display: flex; align-items: center; min-width: 0; position: relative; }
+.wrap svg { position: absolute; right: var(--s2); pointer-events: none; color: var(--subtle); }
+.wrap select {
+  appearance: none; cursor: pointer; font: 500 var(--small) var(--body); color: var(--ink);
+  border: var(--prop-border); background: var(--canvas); height: var(--prop-h);
+  padding: 0 var(--s6) 0 var(--s2); border-radius: var(--radius-sm); min-width: 0; width: 100%; text-overflow: ellipsis;
+}
+.wrap select:hover { border-color: var(--line-hover); }
+.wrap select:focus { outline: none; border-color: var(--accent); box-shadow: var(--prop-ring); }

@@ -1,0 +1,310 @@
+[
+  {
+    "id": "index",
+    "title": "Home",
+    "digest": "04ee4ae50e020455ed6bb53e53ba01fe3ca3a475d346ba4a69d8d787c3f66fb5"
+  },
+  {
+    "id": "contact",
+    "title": "Contact us",
+    "digest": "9a0f495d7951ad1ad2a3021c61a0d9dddce608ff4705f9d9c3a6587e9dd26551"
+  },
+  {
+    "id": "blank",
+    "title": "Blank page",
+    "digest": "0f2aa1f57df287b4610729d5a08fb1599da5cd0fc9de564f95a191545e5fd5ee"
+  },
+  {
+    "id": "error404",
+    "title": "Page not found",
+    "digest": "83ab4e9eb8ff8a87fce7e124ee9c816916f7375b7a02df48bfe295734e6446e7"
+  },
+  {
+    "id": "error500",
+    "title": "Server error",
+    "group": "Landing",
+    "digest": "51da1f974a380fef1811fa1f2b8c5e0c361f81fe3523a9ee1fe1ce1846970bf8"
+  },
+  {
+    "id": "index-blog",
+    "title": "Index blog",
+    "group": "Landing",
+    "digest": "cadf182625f78e586692e0da8ad33fd73dc0349537fcd0b232103a4362e3df0b"
+  },
+  {
+    "id": "index-landing",
+    "title": "Index landing",
+    "group": "Landing",
+    "digest": "036a15b8b472a89bcc09d0b7ee8446472a530034f59bfd0476442b3bdc8e28f4"
+  },
+  {
+    "id": "index-coming-soon",
+    "title": "Coming soon",
+    "group": "Landing",
+    "digest": "63e13d02e2053f42ace08e17692d5ed6f25fcd62f6f3588baf0eb612a21a2693"
+  },
+  {
+    "id": "index-maintenance",
+    "title": "Under maintenance",
+    "group": "Landing",
+    "digest": "6ed95000e1b39aaf94be157131923185d81dc85a597eb6946294f358cc728df8"
+  },
+  {
+    "id": "email-new",
+    "title": "Order confirmation",
+    "group": "Email",
+    "digest": "83713767bc87fd9da505347498cec55baa447abdcdf2c95a13cbbebdc26bdf95"
+  },
+  {
+    "id": "email-new-txt",
+    "title": "Order confirmation (plain)",
+    "group": "Email",
+    "digest": "5118302317378e81c1268c00bcf0988ebf3637b5e2c9e0cb784aced85fc81675"
+  },
+  {
+    "id": "email-reset",
+    "title": "Password reset",
+    "group": "Email",
+    "digest": "4032d889c672235e58405c2a4857b3115fab6f5154ae2db15d350c9d037c6e36"
+  },
+  {
+    "id": "email-reset-txt",
+    "title": "Password reset (plain)",
+    "group": "Email",
+    "digest": "5624100fd8757ce7ceca733028fd9c42536fd4645426cda6691bb26f19b351c0"
+  },
+  {
+    "id": "email-signup",
+    "title": "Welcome",
+    "group": "Email",
+    "digest": "c0252ac2ab05f869e5702c0f40b54800f53525b79ce2c4211d241c17f76da4a6"
+  },
+  {
+    "id": "email-signup-txt",
+    "title": "Welcome (plain)",
+    "group": "Email",
+    "digest": "91ead2d29769247ed79596c2321eb9971c3dd6523f988744cb35421dcf5ad56a"
+  },
+  {
+    "id": "user-edit",
+    "title": "Edit",
+    "group": "Account",
+    "digest": "97119c89b100fd9456673b42744ead16bc197a37df45e439ea932005ca3b5e31"
+  },
+  {
+    "id": "user-reset",
+    "title": "Reset",
+    "group": "Account",
+    "digest": "467201fa61134f66210a22ec1df16632896109ff98f27a5206593dc0ac0346cc"
+  },
+  {
+    "id": "cart-cart",
+    "title": "Cart",
+    "group": "Cart",
+    "digest": "d4bd848cd1b3a065dbe029297fbc7f23cf4fecae0e8d5241f99d7253cfa08b0d"
+  },
+  {
+    "id": "checkout-checkout",
+    "title": "Checkout",
+    "group": "Checkout",
+    "digest": "734ee14dcb35c633169046d9009f718ff591b87923bd72d89a55cd8737b29640"
+  },
+  {
+    "id": "checkout-confirm",
+    "title": "Confirm",
+    "group": "Checkout",
+    "digest": "8dfa92e4358863829404e9fea789f6b01b7c1bfb7a280829fd05642c59899a70"
+  },
+  {
+    "id": "checkout-order",
+    "title": "Order",
+    "group": "Checkout",
+    "digest": "de3aed61e910ed49250640ffdf2e950a78a484d756cd7b0098d1e3af0bcfb185"
+  },
+  {
+    "id": "content-archive",
+    "title": "Archive",
+    "group": "Blog",
+    "digest": "fb52c7608ca3e1f84c383fe490f78b76e53e764f2394f50809d03f7681645985"
+  },
+  {
+    "id": "content-category",
+    "title": "Category",
+    "group": "Blog",
+    "digest": "acff75dc6062d34e3d4912d4e22741b200630c1070285ec4e88d7569917e6997"
+  },
+  {
+    "id": "content-index",
+    "title": "Blog homepage",
+    "group": "Blog",
+    "digest": "0d68fb5f623a8311275468d8e4e3f562c6baf902431689d1fc393e1e0307c0af"
+  },
+  {
+    "id": "content-page",
+    "title": "Page",
+    "group": "Blog",
+    "digest": "ade83da918e57a3b6f62146565ea3e0bf8450ee799724a5913f3e1d03d307fcb"
+  },
+  {
+    "id": "content-post-image-header",
+    "title": "Post image header",
+    "group": "Blog",
+    "digest": "bc919ea32fbaef59962ff07d16be691175aeb77b76f079fed22529e97f2e91aa"
+  },
+  {
+    "id": "content-post-image-hero",
+    "title": "Post image hero",
+    "group": "Blog",
+    "digest": "1628cd59c5926845e28a487866b1b04017564a7b9d3133b00e84e0d6719f5427"
+  },
+  {
+    "id": "content-post",
+    "title": "Blog post",
+    "group": "Blog",
+    "digest": "c8f3d9e7592b9b9a52a03c8ebc2a2aaa87015e41ab887777df17b44afc9f8371"
+  },
+  {
+    "id": "content-tag",
+    "title": "Tag",
+    "group": "Blog",
+    "digest": "be2fcd8d263084a33ff0c9b01cdd70faa83bce78ffa0f4298d1794e5fc15058f"
+  },
+  {
+    "id": "content-user",
+    "title": "User",
+    "group": "Blog",
+    "digest": "93ebb914efe7bae5e91323cd70dbe2632c5fa0cf68c306db88fd01d0fcbf425d"
+  },
+  {
+    "id": "product-category",
+    "title": "Category",
+    "group": "Products",
+    "digest": "340305b22f6e3c49d9fc7aa607a3d736e7de8be37113a15781a166b79b725671"
+  },
+  {
+    "id": "product-index",
+    "title": "Shop page",
+    "group": "Products",
+    "digest": "c8f1a0de813a3339aabdbd59c0e1431219a80e8f3eeb4afda722373e31db4ea5"
+  },
+  {
+    "id": "product-manufacturer",
+    "title": "Manufacturer",
+    "group": "Products",
+    "digest": "d68a2b867c705d6e11ce37237af2846614be67f4c0675a859a7b1b7a77180638"
+  },
+  {
+    "id": "product-product",
+    "title": "Product",
+    "group": "Products",
+    "digest": "c607ccf9e3be1385753fa7db9618de531f68e300b04d760060e6de5088c921ec"
+  },
+  {
+    "id": "product-vendor",
+    "title": "Vendor",
+    "group": "Products",
+    "digest": "9d4d7fcf28b3eb8a2098b4fe41c0d6b40932dc54456e2f3f518d41583f1402c1"
+  },
+  {
+    "id": "search-index",
+    "title": "Search page",
+    "group": "Search",
+    "digest": "a666add80007329d6f5c58ee8fe0f2a3f7e76bf4a260ef1cebc327bb2d09076b"
+  },
+  {
+    "id": "user-address",
+    "title": "Address",
+    "group": "Account",
+    "digest": "ec313c3234494d04692bd97b6d4b540c519febf62ddb62b1c2776870301fe125"
+  },
+  {
+    "id": "user-comments",
+    "title": "Comments",
+    "group": "Account",
+    "digest": "fec26bcbd5d68060f90296003d5d0c9e3e51d037dd9638080927d39015f62f5a"
+  },
+  {
+    "id": "user-downloads",
+    "title": "Downloads",
+    "group": "Account",
+    "digest": "ccf48af6bfe05503888475e5d384367d16311b650a20f07693d57c9a8b331e98"
+  },
+  {
+    "id": "user-index",
+    "title": "Dashboard",
+    "group": "Account",
+    "digest": "bc5b10deff18797e943c75d762cb97bf602d70d79fc18b3dc93f0a70166933c9"
+  },
+  {
+    "id": "user-login",
+    "title": "Login",
+    "group": "Account",
+    "digest": "438b0cc8f6347bab33b74a27c8b9a77d9a8a0ae830a9c18bc9a6e1fb89df8b7c"
+  },
+  {
+    "id": "user-orders",
+    "title": "Orders",
+    "group": "Account",
+    "digest": "4be85db9930344f24a57ba22d97afd79c31289c8ff40da4c33af2120572bb10b"
+  },
+  {
+    "id": "user-profile",
+    "title": "Profile",
+    "group": "Account",
+    "digest": "9a6112c847ac06766f42f478eb6302e72c568c061d02aea1ad8908bfce1f1436"
+  },
+  {
+    "id": "user-signup",
+    "title": "Signup",
+    "group": "Account",
+    "digest": "b25936986b292fb701ad78931cca43f3dacbca77e0aed1374bca694cc56367b7"
+  },
+  {
+    "id": "narrow-jumbotron",
+    "title": "Jumbotron",
+    "group": "Bootstrap examples",
+    "digest": "fcb3c506aae5df50c9887668c73518f4b3a02acf8af9a9467a9e8e954c0cc1dd"
+  },
+  {
+    "id": "album",
+    "title": "Album",
+    "group": "Bootstrap examples",
+    "digest": "e9e7d38f20f0c4791d665a06108b306ccb4d76c0b8954aca01956692ea58f971"
+  },
+  {
+    "id": "blog",
+    "title": "Blog",
+    "group": "Bootstrap examples",
+    "digest": "d419b374870a5da3d7017945aecb48ef32d9ff06e2ff4322b85ad228a6d797c7"
+  },
+  {
+    "id": "carousel",
+    "title": "Carousel",
+    "group": "Bootstrap examples",
+    "digest": "4167e83043370355535e66d6b4b9c4d46ed7e16dc6892def76564575d1d59abc"
+  },
+  {
+    "id": "offcanvas",
+    "title": "Offcanvas",
+    "group": "Bootstrap examples",
+    "digest": "3aec3a8859fda3ea5453aebbe27d31cca4f0a412c2ae8d70689d0772d1e4fb7f"
+  },
+  {
+    "id": "pricing",
+    "title": "Pricing",
+    "group": "Bootstrap examples",
+    "digest": "3091f344c510d83f5451d6d69f296c735435d59e422bdbb02b90387f2e25fe93"
+  },
+  {
+    "id": "product",
+    "title": "Product",
+    "group": "Bootstrap examples",
+    "digest": "bbd770cb2d4d7c13a5d7093c0936b5628bb3168a6a9fc0536f08a51c34e74e94"
+  },
+  {
+    "id": "plain-page",
+    "title": "Empty Bootstrap page",
+    "group": "Bootstrap examples",
+    "digest": "e14be810a97486015d7d5fdccbdddbba11205b33130923f4a59fd289186bee18"
+  }
+]

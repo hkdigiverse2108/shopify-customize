@@ -1,0 +1,958 @@
+{
+  "notice": "Adapted for BlockNest Phase D from VvvebJs and Landing, Copyright 2017 Ziadin Givan and contributors. Apache-2.0. See docs/LICENSES.md.",
+  "entries": {
+    "_base": [
+      {
+        "key": "id",
+        "label": "ID",
+        "kind": "Text",
+        "group": "General",
+        "attr": "id",
+        "tab": "content"
+      },
+      {
+        "key": "title",
+        "label": "Title",
+        "kind": "Text",
+        "group": "General",
+        "attr": "title",
+        "tab": "content"
+      },
+      {
+        "key": "class",
+        "label": "Classes",
+        "kind": "Tags",
+        "group": "General",
+        "attr": "class",
+        "tab": "content"
+      },
+      {
+        "key": "display",
+        "label": "Display",
+        "kind": "Select",
+        "group": "Display",
+        "attr": "style",
+        "tab": "style",
+        "choices": [
+          [
+            "block",
+            "Block"
+          ],
+          [
+            "inline",
+            "Inline"
+          ],
+          [
+            "inline-block",
+            "Inline Block"
+          ],
+          [
+            "flex",
+            "Flex"
+          ],
+          [
+            "inline-flex",
+            "Inline Flex"
+          ],
+          [
+            "grid",
+            "Grid"
+          ],
+          [
+            "inline-grid",
+            "Inline grid"
+          ],
+          [
+            "table",
+            "Table"
+          ],
+          [
+            "table-row",
+            "Table Row"
+          ],
+          [
+            "list-item",
+            "List Item"
+          ],
+          [
+            "inherit",
+            "Inherit"
+          ],
+          [
+            "initial",
+            "Initial"
+          ],
+          [
+            "none",
+            "none"
+          ]
+        ]
+      },
+      {
+        "key": "position",
+        "label": "Position",
+        "kind": "Select",
+        "group": "Display",
+        "attr": "style",
+        "tab": "style",
+        "choices": [
+          [
+            "static",
+            "Static"
+          ],
+          [
+            "fixed",
+            "Fixed"
+          ],
+          [
+            "relative",
+            "Relative"
+          ],
+          [
+            "absolute",
+            "Absolute"
+          ]
+        ]
+      },
+      {
+        "key": "top",
+        "label": "Top",
+        "kind": "CssUnit",
+        "group": "Display",
+        "attr": "style",
+        "tab": "style"
+      },
+      {
+        "key": "left",
+        "label": "Left",
+        "kind": "CssUnit",
+        "group": "Display",
+        "attr": "style",
+        "tab": "style"
+      },
+      {
+        "key": "bottom",
+        "label": "Bottom",
+        "kind": "CssUnit",
+        "group": "Display",
+        "attr": "style",
+        "tab": "style"
+      },
+      {
+        "key": "right",
+        "label": "Right",
+        "kind": "CssUnit",
+        "group": "Display",
+        "attr": "style",
+        "tab": "style"
+      },
+      {
+        "key": "float",
+        "label": "Float",
+        "kind": "RadioButton",
+        "group": "Display",
+        "attr": "style",
+        "tab": "style",
+        "choices": [
+          [
+            "none",
+            "None"
+          ],
+          [
+            "left",
+            "Left"
+          ],
+          [
+            "right",
+            "Right"
+          ]
+        ]
+      },
+      {
+        "key": "opacity",
+        "label": "Opacity",
+        "kind": "Range",
+        "group": "Display",
+        "attr": "style",
+        "tab": "style",
+        "min": 0,
+        "max": 1,
+        "step": 0.1
+      },
+      {
+        "key": "background-color",
+        "label": "Background",
+        "kind": "Color",
+        "group": "Display",
+        "attr": "style",
+        "tab": "style"
+      },
+      {
+        "key": "color",
+        "label": "Text Color",
+        "kind": "Color",
+        "group": "Display",
+        "attr": "style",
+        "tab": "style"
+      },
+      {
+        "key": "font-size",
+        "label": "Font size",
+        "kind": "CssUnit",
+        "group": "Typography",
+        "attr": "style",
+        "tab": "style"
+      },
+      {
+        "key": "font-weight",
+        "label": "Font weight",
+        "kind": "Select",
+        "group": "Typography",
+        "attr": "style",
+        "tab": "style",
+        "choices": [
+          [
+            "",
+            "Default"
+          ],
+          [
+            "100",
+            "Thin"
+          ],
+          [
+            "200",
+            "Extra-Light"
+          ],
+          [
+            "300",
+            "Light"
+          ],
+          [
+            "400",
+            "Normal"
+          ],
+          [
+            "500",
+            "Medium"
+          ],
+          [
+            "600",
+            "Semi-Bold"
+          ],
+          [
+            "700",
+            "Bold"
+          ],
+          [
+            "800",
+            "Extra-Bold"
+          ],
+          [
+            "900",
+            "Ultra-Bold"
+          ]
+        ]
+      },
+      {
+        "key": "font-family",
+        "label": "Font family",
+        "kind": "Select",
+        "group": "Typography",
+        "attr": "style",
+        "tab": "style",
+        "choices": [
+          [
+            "",
+            "Default"
+          ],
+          [
+            "Arial, Helvetica, sans-serif",
+            "Arial"
+          ],
+          [
+            "'Lucida Sans Unicode', 'Lucida Grande', sans-serif",
+            "Lucida Grande"
+          ],
+          [
+            "'Palatino Linotype', 'Book Antiqua', Palatino, serif",
+            "Palatino Linotype"
+          ],
+          [
+            "'Times New Roman', Times, serif",
+            "Times New Roman"
+          ],
+          [
+            "Georgia, serif",
+            "Georgia, serif"
+          ],
+          [
+            "Tahoma, Geneva, sans-serif",
+            "Tahoma"
+          ],
+          [
+            "'Comic Sans MS', cursive, sans-serif",
+            "Comic Sans"
+          ],
+          [
+            "Verdana, Geneva, sans-serif",
+            "Verdana"
+          ],
+          [
+            "Impact, Charcoal, sans-serif",
+            "Impact"
+          ],
+          [
+            "'Arial Black', Gadget, sans-serif",
+            "Arial Black"
+          ],
+          [
+            "'Trebuchet MS', Helvetica, sans-serif",
+            "Trebuchet"
+          ],
+          [
+            "'Courier New', Courier, monospace",
+            "Courier New"
+          ],
+          [
+            "'Brush Script MT', sans-serif",
+            "Brush Script"
+          ]
+        ]
+      },
+      {
+        "key": "text-align",
+        "label": "Text align",
+        "kind": "RadioButton",
+        "group": "Typography",
+        "attr": "style",
+        "tab": "style",
+        "choices": [
+          [
+            "",
+            "None"
+          ],
+          [
+            "left",
+            "Left"
+          ],
+          [
+            "center",
+            "Center"
+          ],
+          [
+            "right",
+            "Right"
+          ],
+          [
+            "justify",
+            "Justify"
+          ]
+        ]
+      },
+      {
+        "key": "line-height",
+        "label": "Line height",
+        "kind": "CssUnit",
+        "group": "Typography",
+        "attr": "style",
+        "tab": "style"
+      },
+      {
+        "key": "letter-spacing",
+        "label": "Letter spacing",
+        "kind": "CssUnit",
+        "group": "Typography",
+        "attr": "style",
+        "tab": "style"
+      },
+      {
+        "key": "text-decoration-line",
+        "label": "Text decoration",
+        "kind": "RadioButton",
+        "group": "Typography",
+        "attr": "style",
+        "tab": "style",
+        "choices": [
+          [
+            "none",
+            "None"
+          ],
+          [
+            "underline",
+            "underline"
+          ],
+          [
+            "overline",
+            "overline"
+          ],
+          [
+            "line-through",
+            "Line Through"
+          ],
+          [
+            "underline overline",
+            "Underline Overline"
+          ]
+        ]
+      },
+      {
+        "key": "text-decoration-color",
+        "label": "Decoration Color",
+        "kind": "Color",
+        "group": "Typography",
+        "attr": "style",
+        "tab": "style"
+      },
+      {
+        "key": "text-decoration-style",
+        "label": "Decoration style",
+        "kind": "Select",
+        "group": "Typography",
+        "attr": "style",
+        "tab": "style",
+        "choices": [
+          [
+            "",
+            "Default"
+          ],
+          [
+            "solid",
+            "Solid"
+          ],
+          [
+            "wavy",
+            "Wavy"
+          ],
+          [
+            "dotted",
+            "Dotted"
+          ],
+          [
+            "dashed",
+            "Dashed"
+          ],
+          [
+            "double",
+            "Double"
+          ]
+        ]
+      },
+      {
+        "key": "width",
+        "label": "Width",
+        "kind": "CssUnit",
+        "group": "Size",
+        "attr": "style",
+        "tab": "style"
+      },
+      {
+        "key": "height",
+        "label": "Height",
+        "kind": "CssUnit",
+        "group": "Size",
+        "attr": "style",
+        "tab": "style"
+      },
+      {
+        "key": "min-width",
+        "label": "Min Width",
+        "kind": "CssUnit",
+        "group": "Size",
+        "attr": "style",
+        "tab": "style"
+      },
+      {
+        "key": "min-height",
+        "label": "Min Height",
+        "kind": "CssUnit",
+        "group": "Size",
+        "attr": "style",
+        "tab": "style"
+      },
+      {
+        "key": "max-width",
+        "label": "Max Width",
+        "kind": "CssUnit",
+        "group": "Size",
+        "attr": "style",
+        "tab": "style"
+      },
+      {
+        "key": "max-height",
+        "label": "Max Height",
+        "kind": "CssUnit",
+        "group": "Size",
+        "attr": "style",
+        "tab": "style"
+      },
+      {
+        "key": "margin-top",
+        "label": "Top",
+        "kind": "CssUnit",
+        "group": "Margin",
+        "attr": "style",
+        "tab": "style"
+      },
+      {
+        "key": "margin-right",
+        "label": "Right",
+        "kind": "CssUnit",
+        "group": "Margin",
+        "attr": "style",
+        "tab": "style"
+      },
+      {
+        "key": "margin-bottom",
+        "label": "Bottom",
+        "kind": "CssUnit",
+        "group": "Margin",
+        "attr": "style",
+        "tab": "style"
+      },
+      {
+        "key": "margin-left",
+        "label": "Left",
+        "kind": "CssUnit",
+        "group": "Margin",
+        "attr": "style",
+        "tab": "style"
+      },
+      {
+        "key": "padding-top",
+        "label": "Top",
+        "kind": "CssUnit",
+        "group": "Padding",
+        "attr": "style",
+        "tab": "style"
+      },
+      {
+        "key": "padding-right",
+        "label": "Right",
+        "kind": "CssUnit",
+        "group": "Padding",
+        "attr": "style",
+        "tab": "style"
+      },
+      {
+        "key": "padding-bottom",
+        "label": "Bottom",
+        "kind": "CssUnit",
+        "group": "Padding",
+        "attr": "style",
+        "tab": "style"
+      },
+      {
+        "key": "padding-left",
+        "label": "Left",
+        "kind": "CssUnit",
+        "group": "Padding",
+        "attr": "style",
+        "tab": "style"
+      },
+      {
+        "key": "border-style",
+        "label": "Style",
+        "kind": "Select",
+        "group": "Border",
+        "attr": "style",
+        "tab": "style",
+        "choices": [
+          [
+            "",
+            "Default"
+          ],
+          [
+            "solid",
+            "Solid"
+          ],
+          [
+            "dotted",
+            "Dotted"
+          ],
+          [
+            "dashed",
+            "Dashed"
+          ]
+        ]
+      },
+      {
+        "key": "border-width",
+        "label": "Width",
+        "kind": "CssUnit",
+        "group": "Border",
+        "attr": "style",
+        "tab": "style"
+      },
+      {
+        "key": "border-color",
+        "label": "Color",
+        "kind": "Color",
+        "group": "Border",
+        "attr": "style",
+        "tab": "style"
+      },
+      {
+        "key": "border-top-left-radius",
+        "label": "Top Left",
+        "kind": "CssUnit",
+        "group": "Border radius",
+        "attr": "style",
+        "tab": "style"
+      },
+      {
+        "key": "border-top-right-radius",
+        "label": "Top Right",
+        "kind": "CssUnit",
+        "group": "Border radius",
+        "attr": "style",
+        "tab": "style"
+      },
+      {
+        "key": "border-bottom-left-radius",
+        "label": "Bottom Left",
+        "kind": "CssUnit",
+        "group": "Border radius",
+        "attr": "style",
+        "tab": "style"
+      },
+      {
+        "key": "border-bottom-right-radius",
+        "label": "Bottom Right",
+        "kind": "CssUnit",
+        "group": "Border radius",
+        "attr": "style",
+        "tab": "style"
+      },
+      {
+        "key": "background-image",
+        "label": "Image",
+        "kind": "Image",
+        "group": "Background Image",
+        "attr": "style",
+        "tab": "style"
+      },
+      {
+        "key": "background-repeat",
+        "label": "Repeat",
+        "kind": "Select",
+        "group": "Background Image",
+        "attr": "style",
+        "tab": "style",
+        "choices": [
+          [
+            "",
+            "Default"
+          ],
+          [
+            "repeat-x",
+            "repeat-x"
+          ],
+          [
+            "repeat-y",
+            "repeat-y"
+          ],
+          [
+            "no-repeat",
+            "no-repeat"
+          ]
+        ]
+      },
+      {
+        "key": "background-size",
+        "label": "Size",
+        "kind": "Select",
+        "group": "Background Image",
+        "attr": "style",
+        "tab": "style",
+        "choices": [
+          [
+            "",
+            "Default"
+          ],
+          [
+            "contain",
+            "contain"
+          ],
+          [
+            "cover",
+            "cover"
+          ]
+        ]
+      },
+      {
+        "key": "background-position-x",
+        "label": "Position x",
+        "kind": "Select",
+        "group": "Background Image",
+        "attr": "style",
+        "tab": "style",
+        "choices": [
+          [
+            "",
+            "Default"
+          ],
+          [
+            "center",
+            "center"
+          ],
+          [
+            "right",
+            "right"
+          ],
+          [
+            "left",
+            "left"
+          ]
+        ]
+      },
+      {
+        "key": "background-position-y",
+        "label": "Position y",
+        "kind": "Select",
+        "group": "Background Image",
+        "attr": "style",
+        "tab": "style",
+        "choices": [
+          [
+            "",
+            "Default"
+          ],
+          [
+            "center",
+            "center"
+          ],
+          [
+            "top",
+            "top"
+          ],
+          [
+            "bottom",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "key": "hidexs",
+        "label": "Extra small devices",
+        "kind": "Toggle",
+        "group": "Hide based on device screen width",
+        "attr": "class",
+        "tab": "advanced",
+        "on": "d-xs-none",
+        "off": "",
+        "allowed": [
+          "d-xs-none"
+        ]
+      },
+      {
+        "key": "hidesm",
+        "label": "Small devices",
+        "kind": "Toggle",
+        "group": "Hide based on device screen width",
+        "attr": "class",
+        "tab": "advanced",
+        "on": "d-sm-none",
+        "off": "",
+        "allowed": [
+          "d-sm-none"
+        ]
+      },
+      {
+        "key": "hidemd",
+        "label": "Medium devices",
+        "kind": "Toggle",
+        "group": "Hide based on device screen width",
+        "attr": "class",
+        "tab": "advanced",
+        "on": "d-md-none",
+        "off": "",
+        "allowed": [
+          "d-md-none"
+        ]
+      },
+      {
+        "key": "hidelg",
+        "label": "Large devices",
+        "kind": "Toggle",
+        "group": "Hide based on device screen width",
+        "attr": "class",
+        "tab": "advanced",
+        "on": "d-lg-none",
+        "off": "",
+        "allowed": [
+          "d-lg-none"
+        ]
+      },
+      {
+        "key": "hidexl",
+        "label": "Xl devices",
+        "kind": "Toggle",
+        "group": "Hide based on device screen width",
+        "attr": "class",
+        "tab": "advanced",
+        "on": "d-xl-none",
+        "off": "",
+        "allowed": [
+          "d-xl-none"
+        ]
+      },
+      {
+        "key": "hidexxl",
+        "label": "Xxl devices",
+        "kind": "Toggle",
+        "group": "Hide based on device screen width",
+        "attr": "class",
+        "tab": "advanced",
+        "on": "d-xxl-none",
+        "off": "",
+        "allowed": [
+          "d-xxl-none"
+        ]
+      },
+      {
+        "key": "type",
+        "label": "Animation type",
+        "kind": "Select",
+        "group": "Animate on scroll",
+        "attr": "data-aos",
+        "tab": "advanced",
+        "choices": [
+          [
+            "",
+            "[none]"
+          ],
+          [
+            "fade",
+            "Fade"
+          ],
+          [
+            "fade-up",
+            "Fade Up"
+          ],
+          [
+            "fade-down",
+            "Fade down"
+          ],
+          [
+            "fade-left",
+            "Fade left"
+          ],
+          [
+            "fade-right",
+            "Fade right"
+          ],
+          [
+            "fade-up-right",
+            "Fade up right"
+          ],
+          [
+            "fade-up-left",
+            "Fade up left"
+          ],
+          [
+            "fade-down-right",
+            "Fade down right"
+          ],
+          [
+            "fade-down-left",
+            "Fade down left"
+          ],
+          [
+            "flip-up",
+            "Flip Up"
+          ],
+          [
+            "flip-down",
+            "Flip Down"
+          ],
+          [
+            "flip-left",
+            "Flip left"
+          ],
+          [
+            "flip-right",
+            "Flip right"
+          ],
+          [
+            "slide-up",
+            "Slide up"
+          ],
+          [
+            "slide-down",
+            "Slide down"
+          ],
+          [
+            "slide-left",
+            "Slide left"
+          ],
+          [
+            "slide-right",
+            "Slide right"
+          ],
+          [
+            "zoom-in",
+            "Zoom in"
+          ],
+          [
+            "zoom-in-up",
+            "Zoom in up"
+          ],
+          [
+            "zoom-in-down",
+            "Zoom in down"
+          ],
+          [
+            "zoom-in-left",
+            "Zoom in left"
+          ],
+          [
+            "zoom-in-right",
+            "Zoom in right"
+          ],
+          [
+            "zoom-out",
+            "Zoom out"
+          ],
+          [
+            "zoom-out-up",
+            "Zoom out up"
+          ],
+          [
+            "zoom-out-down",
+            "Zoom out down"
+          ],
+          [
+            "zoom-out-left",
+            "Zoom out left"
+          ],
+          [
+            "zoom-out-right",
+            "Zoom out right"
+          ]
+        ]
+      },
+      {
+        "key": "duration",
+        "label": "Duration",
+        "kind": "Range",
+        "group": "Animate on scroll",
+        "attr": "data-aos-duration",
+        "tab": "advanced",
+        "min": 0,
+        "max": 10000,
+        "step": 100
+      },
+      {
+        "key": "delay",
+        "label": "Delay",
+        "kind": "Range",
+        "group": "Animate on scroll",
+        "attr": "data-aos-delay",
+        "tab": "advanced",
+        "min": 0,
+        "max": 10000,
+        "step": 100
+      }
+    ]
+  }
+}

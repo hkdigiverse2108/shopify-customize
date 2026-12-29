@@ -1,0 +1,3 @@
+.box { display:grid; gap:var(--s2); overflow-wrap:anywhere; }
+.box div { background:var(--canvas); border-radius:var(--radius); padding:var(--s2); }
+.box span { color:var(--issue); }

@@ -1,0 +1,21 @@
+.field { min-width:0; display:grid; gap:var(--s1); align-content:start; }
+.field[data-wide=true] { grid-column:1 / -1; }
+.field[data-toggle=true] { grid-template-columns:1fr auto; align-items:center; }
+.caption { font:500 var(--small)/1.4 var(--body); color:var(--subtle); display:flex; align-items:center; justify-content:space-between; overflow-wrap:anywhere; }
+.caption button { color:var(--accent); display:grid; place-items:center; padding:0; height:var(--s4); width:var(--s4); background:none; border:none; }
+.range { display:grid; grid-template-columns:minmax(0,1fr) 67px; gap:var(--s2); align-items:center; }
+.range input[type=range] { accent-color:var(--action); width:100%; min-width:0; height:4px; }
+.switch { appearance:none; margin:0; width:31px; height:18px; padding:2px; background:var(--line-hover); border-radius:var(--pill); cursor:pointer; }
+.switch::after { content:""; display:block; background:var(--paper); width:14px; height:14px; border-radius:50%; transition:transform .12s; }
+.switch:checked { background:var(--action); }
+.switch:checked::after { transform:translateX(13px); }
+.segment { display:flex; border:var(--prop-border); border-radius:var(--radius-sm); overflow:hidden; flex-wrap:wrap; }
+.segment button { display:grid; place-items:center; flex:1; border:0; background:var(--canvas); font:500 var(--tiny) var(--body); padding:var(--s1); color:var(--subtle); min-height:var(--s8); }
+.segment button + button { border-left:1px solid var(--edge); }
+.segment button[aria-pressed=true], .segment button:hover { background:var(--tint); color:var(--accent); }
+.tags { display:flex; gap:var(--s1); flex-wrap:wrap; }
+.tags button { display:flex; align-items:center; gap:var(--s1); font:500 var(--tiny) var(--body); padding:var(--s1) var(--gap); background:var(--tint); color:var(--accent); border:none; border-radius:var(--s1); overflow-wrap:anywhere; }
+.tagInput { width:100%; border:var(--prop-border); border-radius:var(--radius-sm); background:transparent; padding:var(--s2); color:var(--ink); font:inherit; }
+.error { color:var(--issue); grid-column:1/-1; line-height:1.45; }
+.thumb { width:100%; height:80px; object-fit:cover; border-radius:var(--radius-sm); }
+.browse { background:var(--tint); color:var(--accent); padding:var(--s2); font:550 var(--ui) var(--body); border:0; border-radius:var(--radius-sm); }

@@ -1,0 +1,9 @@
+.input {
+  font: 470 var(--small)/1.45 var(--body); color: var(--ink); border: var(--prop-border);
+  background: var(--canvas); border-radius: var(--radius-sm); min-width: 0;
+  padding: var(--gap) var(--s2); width: 100%; height: var(--prop-h); outline: none;
+}
+textarea.input { min-height: 76px; height: auto; resize: vertical; }
+.input::placeholder { color: var(--faint); }
+.input:hover { border-color: var(--line-hover); }
+.input:focus { border-color: var(--accent); box-shadow: var(--prop-ring); }

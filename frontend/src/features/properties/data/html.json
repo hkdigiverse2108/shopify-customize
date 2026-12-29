@@ -1,0 +1,2408 @@
+{
+  "notice": "Adapted for BlockNest Phase D from VvvebJs and Landing, Copyright 2017 Ziadin Givan and contributors. Apache-2.0. See docs/LICENSES.md.",
+  "entries": {
+    "html/heading": [
+      {
+        "key": "size",
+        "label": "Heading level",
+        "kind": "Select",
+        "group": "Heading",
+        "choices": [
+          [
+            "1",
+            "Heading 1"
+          ],
+          [
+            "2",
+            "Heading 2"
+          ],
+          [
+            "3",
+            "Heading 3"
+          ],
+          [
+            "4",
+            "Heading 4"
+          ],
+          [
+            "5",
+            "Heading 5"
+          ],
+          [
+            "6",
+            "Heading 6"
+          ]
+        ]
+      },
+      {
+        "key": "innerHTML",
+        "label": "Text",
+        "kind": "Textarea",
+        "group": "Heading",
+        "attr": "innerHTML"
+      }
+    ],
+    "html/link": [
+      {
+        "key": "href",
+        "label": "URL",
+        "kind": "Link",
+        "group": "Link",
+        "attr": "href"
+      },
+      {
+        "key": "rel",
+        "label": "Rel",
+        "kind": "Link",
+        "group": "Link",
+        "attr": "rel"
+      },
+      {
+        "key": "innerHTML",
+        "label": "Text",
+        "kind": "Textarea",
+        "group": "Link",
+        "attr": "innerHTML"
+      },
+      {
+        "key": "target",
+        "label": "Target",
+        "kind": "Select",
+        "group": "Link",
+        "attr": "target",
+        "choices": [
+          [
+            "",
+            "Default"
+          ],
+          [
+            "_blank",
+            "Blank"
+          ],
+          [
+            "_parent",
+            "Parent"
+          ],
+          [
+            "_self",
+            "Self"
+          ],
+          [
+            "_top",
+            "Top"
+          ]
+        ]
+      },
+      {
+        "key": "download",
+        "label": "Download",
+        "kind": "Checkbox",
+        "group": "Link",
+        "attr": "download"
+      }
+    ],
+    "html/image": [
+      {
+        "key": "src",
+        "label": "Image",
+        "kind": "Image",
+        "group": "Image",
+        "attr": "src"
+      },
+      {
+        "key": "width",
+        "label": "Width",
+        "kind": "Number",
+        "group": "Image",
+        "attr": "width"
+      },
+      {
+        "key": "height",
+        "label": "Height",
+        "kind": "Number",
+        "group": "Image",
+        "attr": "height"
+      },
+      {
+        "key": "alt",
+        "label": "Alt text",
+        "kind": "Text",
+        "group": "Image",
+        "attr": "alt"
+      },
+      {
+        "key": "align",
+        "label": "Align",
+        "kind": "RadioButton",
+        "group": "Image",
+        "attr": "class",
+        "choices": [
+          [
+            "",
+            "None"
+          ],
+          [
+            "align-left",
+            "text-start"
+          ],
+          [
+            "align-center",
+            "Center"
+          ],
+          [
+            "align-right",
+            "Right"
+          ]
+        ],
+        "allowed": [
+          "",
+          "align-left",
+          "align-center",
+          "align-right"
+        ]
+      },
+      {
+        "key": "enable_link",
+        "label": "Enable link",
+        "kind": "Checkbox",
+        "group": "Link"
+      },
+      {
+        "key": "href",
+        "label": "URL",
+        "kind": "Link",
+        "group": "Link",
+        "attr": "href",
+        "parent": "a",
+        "when": "link"
+      },
+      {
+        "key": "rel",
+        "label": "Rel",
+        "kind": "Link",
+        "group": "Link",
+        "attr": "rel",
+        "parent": "a",
+        "when": "link"
+      },
+      {
+        "key": "target",
+        "label": "Target",
+        "kind": "Select",
+        "group": "Link",
+        "attr": "target",
+        "parent": "a",
+        "when": "link",
+        "choices": [
+          [
+            "",
+            "Default"
+          ],
+          [
+            "_blank",
+            "Blank"
+          ],
+          [
+            "_parent",
+            "Parent"
+          ],
+          [
+            "_self",
+            "Self"
+          ],
+          [
+            "_top",
+            "Top"
+          ]
+        ]
+      },
+      {
+        "key": "download",
+        "label": "Download",
+        "kind": "Checkbox",
+        "group": "Link",
+        "attr": "download",
+        "parent": "a",
+        "when": "link"
+      }
+    ],
+    "html/hr": [
+      {
+        "key": "border-color",
+        "label": "Type",
+        "kind": "Select",
+        "group": "Horizontal Rule",
+        "attr": "class",
+        "choices": [
+          [
+            "",
+            "Default"
+          ],
+          [
+            "border-primary",
+            "Primary"
+          ],
+          [
+            "border-secondary",
+            "Secondary"
+          ],
+          [
+            "border-success",
+            "Success"
+          ],
+          [
+            "border-danger",
+            "Danger"
+          ],
+          [
+            "border-warning",
+            "Warning"
+          ],
+          [
+            "border-info",
+            "Info"
+          ],
+          [
+            "border-light",
+            "Light"
+          ],
+          [
+            "border-dark",
+            "Dark"
+          ],
+          [
+            "border-white",
+            "White"
+          ]
+        ],
+        "allowed": [
+          "border-primary",
+          "border-secondary",
+          "border-success",
+          "border-danger",
+          "border-warning",
+          "border-info",
+          "border-light",
+          "border-dark",
+          "border-white"
+        ]
+      },
+      {
+        "key": "border-size",
+        "label": "Border",
+        "kind": "Select",
+        "group": "Horizontal Rule",
+        "attr": "class",
+        "choices": [
+          [
+            "",
+            "Default"
+          ],
+          [
+            "border-1",
+            "Size 1"
+          ],
+          [
+            "border-2",
+            "Size 2"
+          ],
+          [
+            "border-3",
+            "Size 3"
+          ],
+          [
+            "border-4",
+            "Size 4"
+          ],
+          [
+            "border-5",
+            "Size 5"
+          ]
+        ],
+        "allowed": [
+          "border-1",
+          "border-2",
+          "border-3",
+          "border-4",
+          "border-5"
+        ]
+      },
+      {
+        "key": "opacity",
+        "label": "Opacity",
+        "kind": "Select",
+        "group": "Horizontal Rule",
+        "attr": "class",
+        "choices": [
+          [
+            "",
+            "Default"
+          ],
+          [
+            "opacity-25",
+            "Opacity 25%"
+          ],
+          [
+            "opacity-50",
+            "Opacity 50%"
+          ],
+          [
+            "opacity-75",
+            "Opacity 75%"
+          ],
+          [
+            "opacity-100",
+            "Opacity 100%"
+          ]
+        ],
+        "allowed": [
+          "opacity-25",
+          "opacity-50",
+          "opacity-75",
+          "opacity-100"
+        ]
+      }
+    ],
+    "html/label": [
+      {
+        "key": "for",
+        "label": "For id",
+        "kind": "Text",
+        "group": "Label",
+        "attr": "for"
+      }
+    ],
+    "html/textinput": [
+      {
+        "key": "name",
+        "label": "Name",
+        "kind": "Text",
+        "group": "Input",
+        "attr": "name"
+      },
+      {
+        "key": "value",
+        "label": "Value",
+        "kind": "Text",
+        "group": "Input",
+        "attr": "value"
+      },
+      {
+        "key": "type",
+        "label": "Type",
+        "kind": "Select",
+        "group": "Input",
+        "attr": "type",
+        "choices": [
+          [
+            "text",
+            "text"
+          ],
+          [
+            "button",
+            "button"
+          ],
+          [
+            "checkbox",
+            "checkbox"
+          ],
+          [
+            "color",
+            "color"
+          ],
+          [
+            "date",
+            "date"
+          ],
+          [
+            "datetime-local",
+            "datetime-local"
+          ],
+          [
+            "email",
+            "email"
+          ],
+          [
+            "file",
+            "file"
+          ],
+          [
+            "hidden",
+            "hidden"
+          ],
+          [
+            "image",
+            "image"
+          ],
+          [
+            "month",
+            "month"
+          ],
+          [
+            "number",
+            "number"
+          ],
+          [
+            "password",
+            "password"
+          ],
+          [
+            "radio",
+            "radio"
+          ],
+          [
+            "range",
+            "range"
+          ],
+          [
+            "reset",
+            "reset"
+          ],
+          [
+            "search",
+            "search"
+          ],
+          [
+            "submit",
+            "submit"
+          ],
+          [
+            "tel",
+            "tel"
+          ],
+          [
+            "time",
+            "time"
+          ],
+          [
+            "url",
+            "url"
+          ],
+          [
+            "week",
+            "week"
+          ]
+        ]
+      },
+      {
+        "key": "placeholder",
+        "label": "Placeholder",
+        "kind": "Text",
+        "group": "Input",
+        "attr": "placeholder"
+      },
+      {
+        "key": "disabled",
+        "label": "Disabled",
+        "kind": "Checkbox",
+        "group": "Input",
+        "attr": "disabled"
+      },
+      {
+        "key": "required",
+        "label": "Required",
+        "kind": "Checkbox",
+        "group": "Input",
+        "attr": "required"
+      }
+    ],
+    "html/selectinput": [
+      {
+        "key": "name",
+        "label": "Name",
+        "kind": "Text",
+        "group": "Select Input",
+        "attr": "name"
+      },
+      {
+        "key": "disabled",
+        "label": "Disabled",
+        "kind": "Checkbox",
+        "group": "Select Input",
+        "attr": "disabled"
+      },
+      {
+        "key": "required",
+        "label": "Required",
+        "kind": "Checkbox",
+        "group": "Select Input",
+        "attr": "required"
+      }
+    ],
+    "html/textareainput": [
+      {
+        "key": "name",
+        "label": "Name",
+        "kind": "Text",
+        "group": "Text Area",
+        "attr": "name"
+      },
+      {
+        "key": "value",
+        "label": "Value",
+        "kind": "Text",
+        "group": "Text Area",
+        "attr": "value"
+      },
+      {
+        "key": "placeholder",
+        "label": "Placeholder",
+        "kind": "Text",
+        "group": "Text Area",
+        "attr": "placeholder"
+      },
+      {
+        "key": "cols",
+        "label": "Columns",
+        "kind": "Number",
+        "group": "Text Area",
+        "attr": "cols"
+      },
+      {
+        "key": "rows",
+        "label": "Rows",
+        "kind": "Number",
+        "group": "Text Area",
+        "attr": "rows"
+      },
+      {
+        "key": "disabled",
+        "label": "Disabled",
+        "kind": "Checkbox",
+        "group": "Text Area",
+        "attr": "disabled"
+      },
+      {
+        "key": "required",
+        "label": "Required",
+        "kind": "Checkbox",
+        "group": "Text Area",
+        "attr": "required"
+      }
+    ],
+    "html/radiobutton": [
+      {
+        "key": "name",
+        "label": "Name",
+        "kind": "Text",
+        "group": "Radio Button",
+        "attr": "name"
+      },
+      {
+        "key": "value",
+        "label": "Value",
+        "kind": "Text",
+        "group": "Radio Button",
+        "attr": "value"
+      },
+      {
+        "key": "checked",
+        "label": "Checked",
+        "kind": "Checkbox",
+        "group": "Radio Button",
+        "attr": "checked"
+      },
+      {
+        "key": "disabled",
+        "label": "Disabled",
+        "kind": "Checkbox",
+        "group": "Radio Button",
+        "attr": "disabled"
+      },
+      {
+        "key": "required",
+        "label": "Required",
+        "kind": "Checkbox",
+        "group": "Radio Button",
+        "attr": "required"
+      }
+    ],
+    "html/checkbox": [
+      {
+        "key": "name",
+        "label": "Name",
+        "kind": "Text",
+        "group": "Checkbox",
+        "attr": "name"
+      },
+      {
+        "key": "value",
+        "label": "Value",
+        "kind": "Text",
+        "group": "Checkbox",
+        "attr": "value"
+      },
+      {
+        "key": "checked",
+        "label": "Checked",
+        "kind": "Checkbox",
+        "group": "Checkbox",
+        "attr": "checked"
+      },
+      {
+        "key": "disabled",
+        "label": "Disabled",
+        "kind": "Checkbox",
+        "group": "Checkbox",
+        "attr": "disabled"
+      },
+      {
+        "key": "required",
+        "label": "Required",
+        "kind": "Checkbox",
+        "group": "Checkbox",
+        "attr": "required"
+      }
+    ],
+    "html/video": [
+      {
+        "key": "src",
+        "label": "Video",
+        "kind": "Video",
+        "group": "Video",
+        "attr": "src"
+      },
+      {
+        "key": "poster",
+        "label": "Poster",
+        "kind": "Image",
+        "group": "Video",
+        "attr": "poster"
+      },
+      {
+        "key": "width",
+        "label": "Width",
+        "kind": "Text",
+        "group": "Video",
+        "attr": "width"
+      },
+      {
+        "key": "height",
+        "label": "Height",
+        "kind": "Text",
+        "group": "Video",
+        "attr": "height"
+      },
+      {
+        "key": "muted",
+        "label": "Muted",
+        "kind": "Checkbox",
+        "group": "Video",
+        "attr": "muted"
+      },
+      {
+        "key": "loop",
+        "label": "Loop",
+        "kind": "Checkbox",
+        "group": "Video",
+        "attr": "loop"
+      },
+      {
+        "key": "autoplay",
+        "label": "Autoplay",
+        "kind": "Checkbox",
+        "group": "Video",
+        "attr": "autoplay"
+      },
+      {
+        "key": "playsinline",
+        "label": "Plays inline",
+        "kind": "Checkbox",
+        "group": "Video",
+        "attr": "playsinline"
+      },
+      {
+        "key": "controls",
+        "label": "Controls",
+        "kind": "Checkbox",
+        "group": "Video",
+        "attr": "controls"
+      }
+    ],
+    "html/button": [
+      {
+        "key": "text",
+        "label": "Text",
+        "kind": "Text",
+        "group": "Html Button",
+        "attr": "innerHTML"
+      },
+      {
+        "key": "name",
+        "label": "Name",
+        "kind": "Text",
+        "group": "Html Button",
+        "attr": "name"
+      },
+      {
+        "key": "type",
+        "label": "Type",
+        "kind": "Select",
+        "group": "Html Button",
+        "attr": "type",
+        "choices": [
+          [
+            "button",
+            "button"
+          ],
+          [
+            "reset",
+            "reset"
+          ],
+          [
+            "submit",
+            "submit"
+          ]
+        ]
+      },
+      {
+        "key": "autofocus",
+        "label": "Autofocus",
+        "kind": "Checkbox",
+        "group": "Html Button",
+        "attr": "autofocus"
+      },
+      {
+        "key": "disabled",
+        "label": "Disabled",
+        "kind": "Checkbox",
+        "group": "Html Button",
+        "attr": "disabled"
+      }
+    ],
+    "html/paragraph": [
+      {
+        "key": "p-text-align",
+        "label": "Text align",
+        "kind": "RadioButton",
+        "group": "Paragraph",
+        "attr": "class",
+        "choices": [
+          [
+            "",
+            "None"
+          ],
+          [
+            "text-start",
+            "text-start"
+          ],
+          [
+            "text-center",
+            "Center"
+          ],
+          [
+            "text-end",
+            "Right"
+          ]
+        ],
+        "allowed": [
+          "",
+          "text-start",
+          "text-center",
+          "text-end"
+        ]
+      },
+      {
+        "key": "innerHTML",
+        "label": "Text",
+        "kind": "Textarea",
+        "group": "Paragraph",
+        "attr": "innerHTML"
+      }
+    ],
+    "html/blockquote": [
+      {
+        "key": "align",
+        "label": "Align",
+        "kind": "RadioButton",
+        "group": "Blockquote",
+        "attr": "class",
+        "choices": [
+          [
+            "",
+            "None"
+          ],
+          [
+            "align-left",
+            "text-start"
+          ],
+          [
+            "align-center",
+            "Center"
+          ],
+          [
+            "align-right",
+            "Right"
+          ]
+        ],
+        "allowed": [
+          "",
+          "align-left",
+          "align-center",
+          "align-right"
+        ]
+      },
+      {
+        "key": "cite",
+        "label": "Cite",
+        "kind": "Text",
+        "group": "Blockquote",
+        "attr": "cite"
+      }
+    ],
+    "html/list-item": [],
+    "html/list": [
+      {
+        "key": "type",
+        "label": "Type",
+        "kind": "Select",
+        "group": "List",
+        "choices": [
+          [
+            "ul",
+            "Unordered"
+          ],
+          [
+            "ol",
+            "Ordered"
+          ]
+        ]
+      }
+    ],
+    "html/preformatted": [
+      {
+        "key": "text",
+        "label": "Text",
+        "kind": "Textarea",
+        "group": "Preformatted",
+        "attr": "innerHTML"
+      }
+    ],
+    "html/form": [
+      {
+        "key": "action",
+        "label": "Action",
+        "kind": "Text",
+        "group": "Form",
+        "attr": "action"
+      },
+      {
+        "key": "method",
+        "label": "Method",
+        "kind": "Select",
+        "group": "Form",
+        "attr": "method",
+        "choices": [
+          [
+            "post",
+            "Post"
+          ],
+          [
+            "get",
+            "Get"
+          ]
+        ]
+      },
+      {
+        "key": "enctype",
+        "label": "Encoding type",
+        "kind": "Select",
+        "group": "Form",
+        "attr": "enctype",
+        "choices": [
+          [
+            "",
+            "Default"
+          ],
+          [
+            "application/x-www-form-urlencoded",
+            "Url encoded (default)"
+          ],
+          [
+            "multipart/form-data",
+            "Multipart (for file upload)"
+          ],
+          [
+            "text/plain",
+            "Text plain"
+          ]
+        ]
+      }
+    ],
+    "html/tablerow": [
+      {
+        "key": "type",
+        "label": "Type",
+        "kind": "Select",
+        "group": "Table Row",
+        "attr": "class",
+        "choices": [
+          [
+            "",
+            "Default"
+          ],
+          [
+            "success",
+            "Success"
+          ],
+          [
+            "error",
+            "Error"
+          ],
+          [
+            "warning",
+            "Warning"
+          ],
+          [
+            "active",
+            "Active"
+          ]
+        ],
+        "allowed": [
+          "",
+          "success",
+          "danger",
+          "warning",
+          "active"
+        ]
+      }
+    ],
+    "html/tablecell": [],
+    "html/tableheadercell": [],
+    "html/tablebody": [],
+    "html/tablefooter": [],
+    "html/tablehead": [
+      {
+        "key": "type",
+        "label": "Type",
+        "kind": "Select",
+        "group": "Table Head",
+        "attr": "class",
+        "choices": [
+          [
+            "",
+            "Default"
+          ],
+          [
+            "success",
+            "Success"
+          ],
+          [
+            "anger",
+            "Error"
+          ],
+          [
+            "warning",
+            "Warning"
+          ],
+          [
+            "info",
+            "Info"
+          ]
+        ],
+        "allowed": [
+          "",
+          "success",
+          "danger",
+          "warning",
+          "info"
+        ]
+      }
+    ],
+    "html/table": [
+      {
+        "key": "type",
+        "label": "Type",
+        "kind": "Select",
+        "group": "Table",
+        "attr": "class",
+        "choices": [
+          [
+            "",
+            "Default"
+          ],
+          [
+            "table-primary",
+            "Primary"
+          ],
+          [
+            "table-secondary",
+            "Secondary"
+          ],
+          [
+            "table-success",
+            "Success"
+          ],
+          [
+            "table-danger",
+            "Danger"
+          ],
+          [
+            "table-warning",
+            "Warning"
+          ],
+          [
+            "table-info",
+            "Info"
+          ],
+          [
+            "table-light",
+            "Light"
+          ],
+          [
+            "table-dark",
+            "Dark"
+          ],
+          [
+            "table-white",
+            "White"
+          ]
+        ],
+        "allowed": [
+          "table-primary",
+          "table-secondary",
+          "table-success",
+          "table-danger",
+          "table-warning",
+          "table-info",
+          "table-light",
+          "table-dark",
+          "table-white"
+        ]
+      },
+      {
+        "key": "responsive",
+        "label": "Responsive",
+        "kind": "Toggle",
+        "group": "Table",
+        "attr": "class",
+        "on": "table-responsive",
+        "off": "",
+        "allowed": [
+          "table-responsive"
+        ]
+      },
+      {
+        "key": "small",
+        "label": "Small",
+        "kind": "Toggle",
+        "group": "Table",
+        "attr": "class",
+        "on": "table-sm",
+        "off": "",
+        "allowed": [
+          "table-sm"
+        ]
+      },
+      {
+        "key": "hover",
+        "label": "Hover",
+        "kind": "Toggle",
+        "group": "Table",
+        "attr": "class",
+        "on": "table-hover",
+        "off": "",
+        "allowed": [
+          "table-hover"
+        ]
+      },
+      {
+        "key": "bordered",
+        "label": "Bordered",
+        "kind": "Toggle",
+        "group": "Table",
+        "attr": "class",
+        "on": "table-bordered",
+        "off": "",
+        "allowed": [
+          "table-bordered"
+        ]
+      },
+      {
+        "key": "striped",
+        "label": "Striped",
+        "kind": "Toggle",
+        "group": "Table",
+        "attr": "class",
+        "on": "table-striped",
+        "off": "",
+        "allowed": [
+          "table-striped"
+        ]
+      },
+      {
+        "key": "inverse",
+        "label": "Inverse",
+        "kind": "Toggle",
+        "group": "Table",
+        "attr": "class",
+        "on": "table-inverse",
+        "off": "",
+        "allowed": [
+          "table-inverse"
+        ]
+      },
+      {
+        "key": "head",
+        "label": "Head options",
+        "kind": "Select",
+        "group": "Table",
+        "attr": "class",
+        "child": "thead",
+        "choices": [
+          [
+            "",
+            "None"
+          ],
+          [
+            "thead-default",
+            "Default"
+          ],
+          [
+            "thead-inverse",
+            "Inverse"
+          ]
+        ],
+        "allowed": [
+          "",
+          "thead-dark",
+          "thead-light"
+        ]
+      }
+    ],
+    "html/audio": [
+      {
+        "key": "src",
+        "label": "Src",
+        "kind": "Link",
+        "group": "Audio",
+        "attr": "src",
+        "child": "audio"
+      },
+      {
+        "key": "autoplay",
+        "label": "Autoplay",
+        "kind": "Checkbox",
+        "group": "Options",
+        "attr": "autoplay",
+        "child": "audio"
+      },
+      {
+        "key": "loop",
+        "label": "Loop",
+        "kind": "Checkbox",
+        "group": "Options",
+        "attr": "loop",
+        "child": "audio"
+      }
+    ],
+    "html/pdf": [
+      {
+        "key": "data",
+        "label": "Data",
+        "kind": "Text",
+        "group": "Pdf embed",
+        "attr": "data"
+      }
+    ],
+    "html/embed": [
+      {
+        "key": "data",
+        "label": "Data",
+        "kind": "Text",
+        "group": "Embed",
+        "attr": "data"
+      }
+    ],
+    "html/html": [
+      {
+        "key": "title",
+        "label": "Title",
+        "kind": "Text",
+        "group": "Html Page",
+        "attr": "innerHTML",
+        "child": "title"
+      },
+      {
+        "key": "description",
+        "label": "Meta description",
+        "kind": "Text",
+        "group": "Html Page",
+        "attr": "content",
+        "child": "meta[name=description]"
+      },
+      {
+        "key": "keywords",
+        "label": "Meta keywords",
+        "kind": "Text",
+        "group": "Html Page",
+        "attr": "content",
+        "child": "meta[name=keywords]"
+      }
+    ],
+    "html/iframe": [
+      {
+        "key": "src",
+        "label": "Src",
+        "kind": "Text",
+        "group": "Iframe",
+        "attr": "src",
+        "child": "iframe"
+      },
+      {
+        "key": "width",
+        "label": "Width",
+        "kind": "CssUnit",
+        "group": "Iframe",
+        "attr": "width",
+        "child": "iframe"
+      },
+      {
+        "key": "height",
+        "label": "Height",
+        "kind": "CssUnit",
+        "group": "Iframe",
+        "attr": "height",
+        "child": "iframe"
+      }
+    ],
+    "html/container": [
+      {
+        "key": "type",
+        "label": "Type",
+        "kind": "Select",
+        "group": "Container",
+        "attr": "class",
+        "choices": [
+          [
+            "container",
+            "Default"
+          ],
+          [
+            "container-fluid",
+            "Fluid"
+          ]
+        ],
+        "allowed": [
+          "container",
+          "container-fluid"
+        ]
+      },
+      {
+        "key": "background",
+        "label": "Background",
+        "kind": "Select",
+        "group": "Container",
+        "attr": "class",
+        "choices": [
+          [
+            "",
+            "Default"
+          ],
+          [
+            "bg-primary",
+            "Primary"
+          ],
+          [
+            "bg-secondary",
+            "Secondary"
+          ],
+          [
+            "bg-success",
+            "Success"
+          ],
+          [
+            "bg-danger",
+            "Danger"
+          ],
+          [
+            "bg-warning",
+            "Warning"
+          ],
+          [
+            "bg-info",
+            "Info"
+          ],
+          [
+            "bg-body-secondary",
+            "Light"
+          ],
+          [
+            "bg-dark",
+            "Dark"
+          ],
+          [
+            "bg-white",
+            "White"
+          ]
+        ],
+        "allowed": [
+          "bg-primary",
+          "bg-secondary",
+          "bg-success",
+          "bg-danger",
+          "bg-warning",
+          "bg-info",
+          "bg-body-secondary",
+          "bg-dark",
+          "bg-white"
+        ]
+      },
+      {
+        "key": "background-color",
+        "label": "Background Color",
+        "kind": "Color",
+        "group": "Container",
+        "attr": "style"
+      },
+      {
+        "key": "color",
+        "label": "Text Color",
+        "kind": "Color",
+        "group": "Container",
+        "attr": "style"
+      }
+    ],
+    "html/btn": [
+      {
+        "key": "background",
+        "label": "Background",
+        "kind": "Select",
+        "group": "Button",
+        "attr": "class",
+        "choices": [
+          [
+            "btn-default",
+            "Default"
+          ],
+          [
+            "btn-primary",
+            "Primary"
+          ],
+          [
+            "btn-info",
+            "Info"
+          ],
+          [
+            "btn-success",
+            "Success"
+          ],
+          [
+            "btn-warning",
+            "Warning"
+          ],
+          [
+            "btn-light",
+            "Light"
+          ],
+          [
+            "btn-dark",
+            "Dark"
+          ],
+          [
+            "btn-outline-primary",
+            "Primary outline"
+          ],
+          [
+            "btn-outline-info",
+            "Info outline"
+          ],
+          [
+            "btn-outline-success",
+            "Success outline"
+          ],
+          [
+            "btn-outline-warning",
+            "Warning outline"
+          ],
+          [
+            "btn-outline-light",
+            "Light outline"
+          ],
+          [
+            "btn-outline-dark",
+            "Dark outline"
+          ],
+          [
+            "btn-link",
+            "Link"
+          ]
+        ],
+        "allowed": [
+          "btn-default",
+          "btn-primary",
+          "btn-info",
+          "btn-success",
+          "btn-warning",
+          "btn-info",
+          "btn-light",
+          "btn-dark",
+          "btn-outline-primary",
+          "btn-outline-info",
+          "btn-outline-success",
+          "btn-outline-warning",
+          "btn-outline-info",
+          "btn-outline-light",
+          "btn-outline-dark",
+          "btn-link"
+        ]
+      },
+      {
+        "key": "size",
+        "label": "Size",
+        "kind": "Select",
+        "group": "Button",
+        "attr": "class",
+        "choices": [
+          [
+            "",
+            "Default"
+          ],
+          [
+            "btn-lg",
+            "Large"
+          ],
+          [
+            "btn-sm",
+            "Small"
+          ]
+        ],
+        "allowed": [
+          "btn-lg",
+          "btn-sm"
+        ]
+      },
+      {
+        "key": "autofocus",
+        "label": "Autofocus",
+        "kind": "Checkbox",
+        "group": "Button",
+        "attr": "autofocus"
+      },
+      {
+        "key": "disabled",
+        "label": "Disabled",
+        "kind": "Toggle",
+        "group": "Button",
+        "attr": "class",
+        "on": "disabled",
+        "off": null,
+        "allowed": [
+          "disabled"
+        ]
+      },
+      {
+        "key": "href",
+        "label": "URL",
+        "kind": "Link",
+        "group": "Link",
+        "attr": "href"
+      },
+      {
+        "key": "rel",
+        "label": "Rel",
+        "kind": "Link",
+        "group": "Link",
+        "attr": "rel"
+      },
+      {
+        "key": "innerHTML",
+        "label": "Text",
+        "kind": "Textarea",
+        "group": "Link",
+        "attr": "innerHTML"
+      },
+      {
+        "key": "target",
+        "label": "Target",
+        "kind": "Select",
+        "group": "Link",
+        "attr": "target",
+        "choices": [
+          [
+            "",
+            "Default"
+          ],
+          [
+            "_blank",
+            "Blank"
+          ],
+          [
+            "_parent",
+            "Parent"
+          ],
+          [
+            "_self",
+            "Self"
+          ],
+          [
+            "_top",
+            "Top"
+          ]
+        ]
+      },
+      {
+        "key": "download",
+        "label": "Download",
+        "kind": "Checkbox",
+        "group": "Link",
+        "attr": "download"
+      }
+    ],
+    "html/buttongroup": [
+      {
+        "key": "size",
+        "label": "Size",
+        "kind": "Select",
+        "group": "Button Group",
+        "attr": "class",
+        "choices": [
+          [
+            "",
+            "Default"
+          ],
+          [
+            "btn-group-lg",
+            "Large"
+          ],
+          [
+            "btn-group-sm",
+            "Small"
+          ]
+        ],
+        "allowed": [
+          "btn-group-lg",
+          "btn-group-sm"
+        ]
+      },
+      {
+        "key": "alignment",
+        "label": "Alignment",
+        "kind": "Select",
+        "group": "Button Group",
+        "attr": "class",
+        "choices": [
+          [
+            "",
+            "Default"
+          ],
+          [
+            "btn-group",
+            "Horizontal"
+          ],
+          [
+            "btn-group-vertical",
+            "Vertical"
+          ]
+        ],
+        "allowed": [
+          "btn-group",
+          "btn-group-vertical"
+        ]
+      }
+    ],
+    "html/buttontoolbar": [],
+    "html/alert": [
+      {
+        "key": "type",
+        "label": "Type",
+        "kind": "Select",
+        "group": "Alert",
+        "attr": "class",
+        "choices": [
+          [
+            "alert-primary",
+            "Default"
+          ],
+          [
+            "alert-secondary",
+            "Secondary"
+          ],
+          [
+            "alert-success",
+            "Success"
+          ],
+          [
+            "alert-danger",
+            "Danger"
+          ],
+          [
+            "alert-warning",
+            "Warning"
+          ],
+          [
+            "alert-info",
+            "Info"
+          ],
+          [
+            "alert-light",
+            "Light"
+          ],
+          [
+            "alert-dark",
+            "Dark"
+          ]
+        ],
+        "allowed": [
+          "alert-primary",
+          "alert-secondary",
+          "alert-success",
+          "alert-danger",
+          "alert-warning",
+          "alert-info",
+          "alert-light",
+          "alert-dark"
+        ]
+      }
+    ],
+    "html/badge": [
+      {
+        "key": "color",
+        "label": "Color",
+        "kind": "Select",
+        "group": "Badge",
+        "attr": "class",
+        "choices": [
+          [
+            "",
+            "Default"
+          ],
+          [
+            "bg-primary",
+            "Primary"
+          ],
+          [
+            "bg-secondary",
+            "Secondary"
+          ],
+          [
+            "bg-success",
+            "Success"
+          ],
+          [
+            "bg-warning",
+            "Warning"
+          ],
+          [
+            "bg-danger",
+            "Danger"
+          ],
+          [
+            "bg-info",
+            "Info"
+          ],
+          [
+            "bg-body-secondary",
+            "Light"
+          ],
+          [
+            "bg-dark",
+            "Dark"
+          ]
+        ],
+        "allowed": [
+          "bg-primary",
+          "bg-secondary",
+          "bg-success",
+          "bg-danger",
+          "bg-warning",
+          "bg-info",
+          "bg-body-secondary",
+          "bg-dark"
+        ]
+      }
+    ],
+    "html/card": [],
+    "html/listgroup": [
+      {
+        "key": "flush",
+        "label": "Flush",
+        "kind": "Toggle",
+        "group": "List Group",
+        "attr": "class",
+        "on": "list-group-flush",
+        "off": "",
+        "allowed": [
+          "",
+          "list-group-flush"
+        ]
+      },
+      {
+        "key": "numbered",
+        "label": "Numbered",
+        "kind": "Toggle",
+        "group": "List Group",
+        "attr": "class",
+        "on": "list-group-numbered",
+        "off": "",
+        "allowed": [
+          "",
+          "list-group-numbered"
+        ]
+      },
+      {
+        "key": "horizontal",
+        "label": "Horizontal",
+        "kind": "Toggle",
+        "group": "List Group",
+        "attr": "class",
+        "on": "list-group-horizontal",
+        "off": "",
+        "allowed": [
+          "",
+          "list-group-horizontal"
+        ]
+      }
+    ],
+    "html/listitem": [
+      {
+        "key": "background",
+        "label": "Background",
+        "kind": "Select",
+        "group": "List Item",
+        "attr": "class",
+        "choices": [
+          [
+            "",
+            "Default"
+          ],
+          [
+            "list-group-item-primary",
+            "Primary"
+          ],
+          [
+            "list-group-item-secondary",
+            "Secondary"
+          ],
+          [
+            "list-group-item-success",
+            "Success"
+          ],
+          [
+            "list-group-item-warning",
+            "Warning"
+          ],
+          [
+            "list-group-item-danger",
+            "Danger"
+          ],
+          [
+            "list-group-item-info",
+            "Info"
+          ],
+          [
+            "list-group-item-light",
+            "Light"
+          ],
+          [
+            "list-group-item-dark",
+            "Dark"
+          ]
+        ],
+        "allowed": [
+          "list-group-item-primary",
+          "list-group-item-secondary",
+          "list-group-item-success",
+          "list-group-item-danger",
+          "list-group-item-warning",
+          "list-group-item-info",
+          "list-group-item-light",
+          "list-group-item-dark"
+        ]
+      },
+      {
+        "key": "active",
+        "label": "Active",
+        "kind": "Toggle",
+        "group": "List Item",
+        "attr": "class",
+        "on": "active",
+        "off": "",
+        "allowed": [
+          "",
+          "active"
+        ]
+      },
+      {
+        "key": "disabled",
+        "label": "Disabled",
+        "kind": "Toggle",
+        "group": "List Item",
+        "attr": "class",
+        "on": "disabled",
+        "off": "",
+        "allowed": [
+          "",
+          "disabled"
+        ]
+      }
+    ],
+    "html/breadcrumbs": [
+      {
+        "key": "--bs-breadcrumb-divider",
+        "label": "Divider",
+        "kind": "Text",
+        "group": "Breadcrumbs",
+        "attr": "style"
+      }
+    ],
+    "html/breadcrumbitem": [
+      {
+        "key": "active",
+        "label": "Active",
+        "kind": "Toggle",
+        "group": "Breadcrumb Item",
+        "attr": "class",
+        "on": "active",
+        "off": "",
+        "allowed": [
+          "",
+          "active"
+        ]
+      }
+    ],
+    "html/pagination": [
+      {
+        "key": "size",
+        "label": "Size",
+        "kind": "Select",
+        "group": "Pagination",
+        "attr": "class",
+        "choices": [
+          [
+            "",
+            "Default"
+          ],
+          [
+            "pagination-lg",
+            "Large"
+          ],
+          [
+            "pagination-sm",
+            "Small"
+          ]
+        ],
+        "allowed": [
+          "pagination-lg",
+          "pagination-sm"
+        ]
+      },
+      {
+        "key": "alignment",
+        "label": "Alignment",
+        "kind": "Select",
+        "group": "Pagination",
+        "attr": "class",
+        "choices": [
+          [
+            "",
+            "Default"
+          ],
+          [
+            "justify-content-center",
+            "Center"
+          ],
+          [
+            "justify-content-end",
+            "Right"
+          ]
+        ],
+        "allowed": [
+          "justify-content-center",
+          "justify-content-end"
+        ]
+      }
+    ],
+    "html/pageitem": [
+      {
+        "key": "href",
+        "label": "URL",
+        "kind": "Link",
+        "group": "Pagination Item",
+        "attr": "href",
+        "child": ".page-link"
+      },
+      {
+        "key": "active",
+        "label": "Active",
+        "kind": "Toggle",
+        "group": "Pagination Item",
+        "attr": "class",
+        "on": "active",
+        "off": "",
+        "allowed": [
+          "active"
+        ]
+      },
+      {
+        "key": "disabled",
+        "label": "Disabled",
+        "kind": "Toggle",
+        "group": "Pagination Item",
+        "attr": "class",
+        "on": "disabled",
+        "off": "",
+        "allowed": [
+          "disabled"
+        ]
+      }
+    ],
+    "html/progress": [
+      {
+        "key": "background",
+        "label": "Background",
+        "kind": "Select",
+        "group": "Progress Bar",
+        "attr": "class",
+        "choices": [
+          [
+            "",
+            "Default"
+          ],
+          [
+            "bg-primary",
+            "Primary"
+          ],
+          [
+            "bg-secondary",
+            "Secondary"
+          ],
+          [
+            "bg-success",
+            "Success"
+          ],
+          [
+            "bg-danger",
+            "Danger"
+          ],
+          [
+            "bg-warning",
+            "Warning"
+          ],
+          [
+            "bg-info",
+            "Info"
+          ],
+          [
+            "bg-body-secondary",
+            "Light"
+          ],
+          [
+            "bg-dark",
+            "Dark"
+          ],
+          [
+            "bg-white",
+            "White"
+          ]
+        ],
+        "allowed": [
+          "bg-primary",
+          "bg-secondary",
+          "bg-success",
+          "bg-danger",
+          "bg-warning",
+          "bg-info",
+          "bg-body-secondary",
+          "bg-dark",
+          "bg-white"
+        ]
+      },
+      {
+        "key": "background",
+        "label": "Progress",
+        "kind": "Select",
+        "group": "Progress Bar",
+        "attr": "class",
+        "child": ".progress-bar",
+        "choices": [
+          [
+            "",
+            "None"
+          ],
+          [
+            "w-25",
+            "25%"
+          ],
+          [
+            "w-50",
+            "50%"
+          ],
+          [
+            "w-75",
+            "75%"
+          ],
+          [
+            "w-100",
+            "100%"
+          ]
+        ],
+        "allowed": [
+          "",
+          "w-25",
+          "w-50",
+          "w-75",
+          "w-100"
+        ]
+      },
+      {
+        "key": "background",
+        "label": "Progress background",
+        "kind": "Select",
+        "group": "Progress Bar",
+        "attr": "class",
+        "child": ".progress-bar",
+        "choices": [
+          [
+            "",
+            "Default"
+          ],
+          [
+            "bg-primary",
+            "Primary"
+          ],
+          [
+            "bg-secondary",
+            "Secondary"
+          ],
+          [
+            "bg-success",
+            "Success"
+          ],
+          [
+            "bg-danger",
+            "Danger"
+          ],
+          [
+            "bg-warning",
+            "Warning"
+          ],
+          [
+            "bg-info",
+            "Info"
+          ],
+          [
+            "bg-body-secondary",
+            "Light"
+          ],
+          [
+            "bg-dark",
+            "Dark"
+          ],
+          [
+            "bg-white",
+            "White"
+          ]
+        ],
+        "allowed": [
+          "bg-primary",
+          "bg-secondary",
+          "bg-success",
+          "bg-danger",
+          "bg-warning",
+          "bg-info",
+          "bg-body-secondary",
+          "bg-dark",
+          "bg-white"
+        ]
+      },
+      {
+        "key": "striped",
+        "label": "Striped",
+        "kind": "Toggle",
+        "group": "Progress Bar",
+        "attr": "class",
+        "child": ".progress-bar",
+        "on": "progress-bar-striped",
+        "off": "",
+        "allowed": [
+          "",
+          "progress-bar-striped"
+        ]
+      },
+      {
+        "key": "animated",
+        "label": "Animated",
+        "kind": "Toggle",
+        "group": "Progress Bar",
+        "attr": "class",
+        "child": ".progress-bar",
+        "on": "progress-bar-animated",
+        "off": "",
+        "allowed": [
+          "",
+          "progress-bar-animated"
+        ]
+      }
+    ],
+    "html/navbar": [
+      {
+        "key": "color",
+        "label": "Color theme",
+        "kind": "Select",
+        "group": "Nav Bar",
+        "attr": "class",
+        "choices": [
+          [
+            "",
+            "Default"
+          ],
+          [
+            "navbar-light",
+            "Light"
+          ],
+          [
+            "navbar-dark",
+            "Dark"
+          ]
+        ],
+        "allowed": [
+          "navbar-light",
+          "navbar-dark"
+        ]
+      },
+      {
+        "key": "background",
+        "label": "Background color",
+        "kind": "Select",
+        "group": "Nav Bar",
+        "attr": "class",
+        "choices": [
+          [
+            "",
+            "Default"
+          ],
+          [
+            "bg-primary",
+            "Primary"
+          ],
+          [
+            "bg-secondary",
+            "Secondary"
+          ],
+          [
+            "bg-success",
+            "Success"
+          ],
+          [
+            "bg-danger",
+            "Danger"
+          ],
+          [
+            "bg-warning",
+            "Warning"
+          ],
+          [
+            "bg-info",
+            "Info"
+          ],
+          [
+            "bg-body-secondary",
+            "Light"
+          ],
+          [
+            "bg-dark",
+            "Dark"
+          ],
+          [
+            "bg-white",
+            "White"
+          ]
+        ],
+        "allowed": [
+          "bg-primary",
+          "bg-secondary",
+          "bg-success",
+          "bg-danger",
+          "bg-warning",
+          "bg-info",
+          "bg-body-secondary",
+          "bg-dark",
+          "bg-white"
+        ]
+      },
+      {
+        "key": "placement",
+        "label": "Placement",
+        "kind": "Select",
+        "group": "Nav Bar",
+        "attr": "class",
+        "choices": [
+          [
+            "",
+            "Default"
+          ],
+          [
+            "fixed-top",
+            "Fixed Top"
+          ],
+          [
+            "fixed-bottom",
+            "Fixed Bottom"
+          ],
+          [
+            "sticky-top",
+            "Sticky top"
+          ]
+        ],
+        "allowed": [
+          "fixed-top",
+          "fixed-bottom",
+          "sticky-top"
+        ]
+      }
+    ],
+    "html/gridcolumn": [],
+    "html/gridrow": [
+      {
+        "key": "direction",
+        "label": "Direction",
+        "kind": "RadioButton",
+        "group": "Grid Row",
+        "attr": "class",
+        "choices": [
+          [
+            "",
+            "Default"
+          ],
+          [
+            "flex-row",
+            "Row - horizontal"
+          ],
+          [
+            "flex-column",
+            "Column - vertical"
+          ],
+          [
+            "flex-row-reverse",
+            "Row - reversed"
+          ],
+          [
+            "flex-column-reverse",
+            "Column - reversed"
+          ]
+        ],
+        "allowed": [
+          "",
+          "flex-row",
+          "flex-row-reverse",
+          "flex-column",
+          "flex-column-reverse"
+        ]
+      },
+      {
+        "key": "vertical-align",
+        "label": "Vertical align",
+        "kind": "RadioButton",
+        "group": "Grid Row",
+        "attr": "class",
+        "choices": [
+          [
+            "",
+            "None"
+          ],
+          [
+            "align-items-start",
+            "Start"
+          ],
+          [
+            "align-items-center",
+            "Center"
+          ],
+          [
+            "align-items-end",
+            "End"
+          ],
+          [
+            "align-items-baseline",
+            "Baseline"
+          ],
+          [
+            "align-items-stretch",
+            "Stretch"
+          ]
+        ],
+        "allowed": [
+          "",
+          "align-items-start",
+          "align-items-center",
+          "align-items-end",
+          "align-items-baseline",
+          "align-items-stretch"
+        ]
+      },
+      {
+        "key": "horizontal-align",
+        "label": "Horizontal align",
+        "kind": "RadioButton",
+        "group": "Grid Row",
+        "attr": "class",
+        "choices": [
+          [
+            "",
+            "None"
+          ],
+          [
+            "justify-content-start",
+            "Start"
+          ],
+          [
+            "justify-content-center",
+            "Center"
+          ],
+          [
+            "justify-content-end",
+            "End"
+          ],
+          [
+            "justify-content-around",
+            "Around"
+          ],
+          [
+            "justify-content-between",
+            "Between"
+          ],
+          [
+            "justify-content-evenly",
+            "Evenly"
+          ]
+        ],
+        "allowed": [
+          "",
+          "justify-content-start",
+          "justify-content-center",
+          "justify-content-end",
+          "justify-content-around",
+          "justify-content-between",
+          "justify-content-evenly"
+        ]
+      },
+      {
+        "key": "wrap",
+        "label": "Wrap",
+        "kind": "RadioButton",
+        "group": "Grid Row",
+        "attr": "class",
+        "choices": [
+          [
+            "",
+            "None"
+          ],
+          [
+            "flex-wrap",
+            "Wrap"
+          ],
+          [
+            "flex-nowrap",
+            "No wrap"
+          ]
+        ],
+        "allowed": [
+          "",
+          "flex-wrap",
+          "flex-nowrap"
+        ]
+      }
+    ]
+  }
+}

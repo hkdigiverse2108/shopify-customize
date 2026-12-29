@@ -1,0 +1,327 @@
+{
+  "notice": "Adapted for BlockNest Phase D from VvvebJs and Landing, Copyright 2017 Ziadin Givan and contributors. Apache-2.0. See docs/LICENSES.md.",
+  "entries": {
+    "widgets/googlemaps": [
+      {
+        "key": "q",
+        "label": "Address",
+        "kind": "Text",
+        "group": "Google Maps"
+      },
+      {
+        "key": "t",
+        "label": "Map type",
+        "kind": "Select",
+        "group": "Google Maps",
+        "choices": [
+          [
+            "q",
+            "Roadmap"
+          ],
+          [
+            "w",
+            "Satellite"
+          ]
+        ]
+      },
+      {
+        "key": "z",
+        "label": "Zoom",
+        "kind": "Range",
+        "group": "Google Maps",
+        "min": 1,
+        "max": 20,
+        "step": 1
+      }
+    ],
+    "widgets/openstreetmap": [
+      {
+        "key": "bbox",
+        "label": "Map",
+        "kind": "Text",
+        "group": "Open Street Map"
+      }
+    ],
+    "widgets/embed-video": [
+      {
+        "key": "t",
+        "label": "Provider",
+        "kind": "Select",
+        "group": "Embed Video",
+        "choices": [
+          [
+            "y",
+            "Youtube"
+          ],
+          [
+            "v",
+            "Vimeo"
+          ],
+          [
+            "h",
+            "HTML5"
+          ]
+        ]
+      },
+      {
+        "key": "video_id",
+        "label": "Video",
+        "kind": "Text",
+        "group": "Embed Video"
+      },
+      {
+        "key": "poster",
+        "label": "Poster",
+        "kind": "Image",
+        "group": "Embed Video",
+        "attr": "poster"
+      },
+      {
+        "key": "url",
+        "label": "Url",
+        "kind": "Text",
+        "group": "Embed Video"
+      },
+      {
+        "key": "width",
+        "label": "Width",
+        "kind": "CssUnit",
+        "group": "Embed Video",
+        "attr": "style"
+      },
+      {
+        "key": "height",
+        "label": "Height",
+        "kind": "CssUnit",
+        "group": "Embed Video",
+        "attr": "style"
+      },
+      {
+        "key": "autoplay",
+        "label": "Auto play",
+        "kind": "Checkbox",
+        "group": "Options",
+        "attr": "autoplay"
+      },
+      {
+        "key": "playsinline",
+        "label": "Plays inline",
+        "kind": "Checkbox",
+        "group": "Options",
+        "attr": "playsinline"
+      },
+      {
+        "key": "controls",
+        "label": "Controls",
+        "kind": "Checkbox",
+        "group": "Options",
+        "attr": "controls"
+      },
+      {
+        "key": "loop",
+        "label": "Loop",
+        "kind": "Checkbox",
+        "group": "Options",
+        "attr": "loop"
+      },
+      {
+        "key": "mute",
+        "label": "Mute",
+        "kind": "Checkbox",
+        "group": "Options",
+        "attr": "mute"
+      }
+    ],
+    "widgets/facebookcomments": [
+      {
+        "key": "business",
+        "label": "Href",
+        "kind": "Text",
+        "group": "Facebook Comments",
+        "attr": "data-href",
+        "child": ".fb-comments"
+      },
+      {
+        "key": "item_name",
+        "label": "Item name",
+        "kind": "Text",
+        "group": "Facebook Comments",
+        "attr": "data-numposts",
+        "child": ".fb-comments"
+      },
+      {
+        "key": "colorscheme",
+        "label": "Color scheme",
+        "kind": "Text",
+        "group": "Facebook Comments",
+        "attr": "data-colorscheme",
+        "child": ".fb-comments"
+      },
+      {
+        "key": "order-by",
+        "label": "Order by",
+        "kind": "Text",
+        "group": "Facebook Comments",
+        "attr": "data-order-by",
+        "child": ".fb-comments"
+      },
+      {
+        "key": "width",
+        "label": "Currency code",
+        "kind": "Text",
+        "group": "Facebook Comments",
+        "attr": "data-width",
+        "child": ".fb-comments"
+      }
+    ],
+    "widgets/twitter": [
+      {
+        "key": "tweet",
+        "label": "Tweet",
+        "kind": "Text",
+        "group": "Twitter"
+      }
+    ],
+    "widgets/paypal": [
+      {
+        "key": "business",
+        "label": "Email",
+        "kind": "Text",
+        "group": "Paypal",
+        "attr": "value",
+        "child": "input[name='business']"
+      },
+      {
+        "key": "item_name",
+        "label": "Item name",
+        "kind": "Text",
+        "group": "Paypal",
+        "attr": "value",
+        "child": "input[name='item_name']"
+      },
+      {
+        "key": "item_number",
+        "label": "Item number",
+        "kind": "Text",
+        "group": "Paypal",
+        "attr": "value",
+        "child": "input[name='item_number']"
+      },
+      {
+        "key": "currency_code",
+        "label": "Currency code",
+        "kind": "Text",
+        "group": "Paypal",
+        "attr": "value",
+        "child": "input[name='currency_code']"
+      }
+    ],
+    "widgets/facebookpage": [
+      {
+        "key": "small-header",
+        "label": "Small header",
+        "kind": "Text",
+        "group": "Facebook Page Plugin",
+        "attr": "data-small-header",
+        "child": ".fb-page"
+      },
+      {
+        "key": "adapt-container-width",
+        "label": "Adapt container width",
+        "kind": "Text",
+        "group": "Facebook Page Plugin",
+        "attr": "data-adapt-container-width",
+        "child": ".fb-page"
+      },
+      {
+        "key": "hide-cover",
+        "label": "Hide cover",
+        "kind": "Text",
+        "group": "Facebook Page Plugin",
+        "attr": "data-hide-cover",
+        "child": ".fb-page"
+      },
+      {
+        "key": "show-facepile",
+        "label": "Show facepile",
+        "kind": "Text",
+        "group": "Facebook Page Plugin",
+        "attr": "data-show-facepile",
+        "child": ".fb-page"
+      },
+      {
+        "key": "appid",
+        "label": "App Id",
+        "kind": "Text",
+        "group": "Facebook Page Plugin",
+        "attr": "data-appId",
+        "child": ".fb-page"
+      }
+    ],
+    "widgets/chartjs": [
+      {
+        "key": "type",
+        "label": "Type",
+        "kind": "Select",
+        "group": "Chart.js",
+        "choices": [
+          [
+            "line",
+            "Line"
+          ],
+          [
+            "bar",
+            "Bar"
+          ],
+          [
+            "pie",
+            "Pie"
+          ],
+          [
+            "doughnut",
+            "Doughnut"
+          ],
+          [
+            "polarArea",
+            "Polar Area"
+          ],
+          [
+            "bubble",
+            "Bubble"
+          ],
+          [
+            "scatter",
+            "Scatter"
+          ],
+          [
+            "radar",
+            "Radar"
+          ]
+        ]
+      }
+    ],
+    "widgets/lottie": [
+      {
+        "key": "path",
+        "label": "Path",
+        "kind": "Text",
+        "group": "Lottie",
+        "attr": "data-path"
+      },
+      {
+        "key": "autoplay",
+        "label": "Autoplay",
+        "kind": "Checkbox",
+        "group": "Lottie",
+        "attr": "data-autoplay"
+      },
+      {
+        "key": "loop",
+        "label": "Loop",
+        "kind": "Checkbox",
+        "group": "Lottie",
+        "attr": "data-loop"
+      }
+    ]
+  }
+}

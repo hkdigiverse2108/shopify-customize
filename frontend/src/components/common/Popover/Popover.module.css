@@ -1,0 +1,24 @@
+.popover { position: relative; flex: none; display: flex; align-items: center; }
+.menu {
+  position: absolute; top: calc(100% + var(--s2)); right: 0; z-index: 10;
+  width: max-content; min-width: 184px; max-width: min(280px, 88vw);
+  max-height: calc(100dvh - var(--s12)); overflow: auto;
+  padding: var(--gap); background: var(--canvas); border: 1px solid var(--line);
+  box-shadow: var(--float); border-radius: var(--radius);
+}
+.menu[data-align="left"] { right: auto; left: 0; }
+.menu[data-above="true"] { bottom: calc(100% + var(--s2)); top: auto; }
+.menu button, .menu a {
+  width: 100%; min-height: 35px; padding: var(--s2) var(--inset); display: flex; align-items: center;
+  gap: var(--inset); background: none; border: 0; font: 500 var(--ui) var(--body); border-radius: var(--radius-sm);
+  color: var(--ink); text-align: left;
+}
+.menu a:hover, .menu button:enabled:hover { background: var(--hover-ui); text-decoration: none; }
+.menu button[aria-pressed="true"], .menu [aria-current="page"] { background: var(--tint); color: var(--accent); }
+.menu button:disabled { color: var(--faint); cursor: not-allowed; }
+.menu small { color: var(--subtle); margin-left: auto; font-size: var(--tiny); }
+.menu hr { border: 0; border-top: 1px solid var(--edge); margin: var(--gap) 0; }
+@media (max-width: 680px) {
+  .menu:not([data-above="true"]) { position: fixed; top: var(--bar); right: var(--s2); left: auto; }
+  .menu[data-align="left"] { left: var(--s2); right: auto; }
+}

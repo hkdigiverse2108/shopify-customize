@@ -1,0 +1,11 @@
+import { createRoot, hydrateRoot } from 'react-dom/client';
+import App from './App/App.jsx';
+import pages from './pages.json';
+
+const modules = import.meta.glob('./pages/*/*.jsx');
+const route = pages.find(page => page.name === document.body.dataset.reactPage);
+const { default: Page } = await modules['./pages/' + route.name + '/' + route.name + '.jsx']();
+const app = <App Page={Page} scripts={route.scripts} />;
+
+if (import.meta.env.PROD) hydrateRoot(document.body, app);
+else createRoot(document.body).render(app);

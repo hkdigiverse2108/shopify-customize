@@ -1,0 +1,13 @@
+// Load local Bootstrap and widget scripts only after React has committed the page.
+export async function startWidgets(scripts) {
+  for (const { src, pixel } of scripts) {
+    await new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = src;
+      if (pixel) script.dataset.pixel = pixel;
+      script.onload = resolve;
+      script.onerror = () => reject(Error('Could not load ' + src));
+      document.head.append(script);
+    });
+  }
+}

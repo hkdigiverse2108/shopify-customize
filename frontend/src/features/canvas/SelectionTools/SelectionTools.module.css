@@ -1,0 +1,38 @@
+.outline, .hover, .marker {
+  position: absolute; outline: 1.5px solid var(--frame-line); pointer-events: none;
+}
+.outline[data-designer="true"] { outline-style: dashed; }
+.hover { outline-width: 1px; background: var(--frame-wash); }
+.tag, .ghost, .size, .add, .mode {
+  display: flex; align-items: center; gap: var(--gap); position: absolute; color: var(--paper);
+  background: var(--action); white-space: nowrap; padding: 3px var(--s2); font-size: var(--tiny);
+  font-weight: 550; border-radius: var(--s1); border: none;
+}
+.tag { bottom: 100%; left: -1px; padding: 0 0 0 var(--s2); border-radius: var(--s1) var(--s1) 0 0; }
+.tag button { background: var(--hover); color: inherit; padding: var(--s1); border: 0; pointer-events: auto; }
+.size { left: 50%; transform: translateX(-50%); top: calc(100% + var(--s2)); }
+.add { bottom: var(--s4); left: 50%; transform: translateX(-50%); padding: var(--s2) var(--s3); box-shadow: var(--float); font-size: var(--small); border-radius: var(--radius-sm); }
+.mode { top: var(--s2); right: var(--s2); pointer-events: none; }
+.ghost { z-index: 5; box-shadow: var(--float); padding: var(--s2); max-width: 165px; overflow: hidden; pointer-events: none; }
+.marker { outline: 0; }
+.marker::before { content: ''; position: absolute; inset: -2px 0 auto; height: 4px; background: var(--drop); }
+.marker[data-placement="after"]::before { inset: auto 0 -2px; }
+.marker[data-placement="inside"]::before { inset: 0; height: auto; background: var(--focus); border: 2px solid var(--drop); }
+.toolbar {
+  display: flex; align-items: center; position: absolute; z-index: 3; padding: 3px; box-shadow: var(--float);
+  background: var(--canvas); border: 1px solid var(--edge); border-radius: var(--radius); max-width: calc(100% - var(--inset)); overflow-x: auto;
+  scrollbar-width: none; user-select: none; font-size: var(--small);
+}
+.toolbar button[aria-label="Drag element"] { cursor: grab; touch-action: none; color: var(--accent); }
+.toolbar button[aria-label="Delete element"]:hover { background: var(--issue-bg); color: var(--issue); }
+.toolbar button[aria-label="Insert element"] { color: var(--accent); background: var(--tint); }
+.handle { position: absolute; background: var(--paper); width: 10px; height: 10px; padding: 0; border: 1.5px solid var(--frame-line); border-radius: 2px; pointer-events: auto; touch-action: none; }
+.handle[data-handle*="n"] { top: -5px; cursor: ns-resize; }
+.handle[data-handle*="s"] { bottom: -5px; cursor: ns-resize; }
+.handle[data-handle*="w"] { left: -5px; cursor: ew-resize; }
+.handle[data-handle*="e"] { right: -5px; cursor: ew-resize; }
+.handle[data-handle="n"], .handle[data-handle="s"] { left: calc(50% - 5px); }
+.handle[data-handle="e"], .handle[data-handle="w"] { top: calc(50% - 5px); }
+.handle[data-handle="ne"], .handle[data-handle="sw"] { cursor: nesw-resize; }
+.handle[data-handle="se"], .handle[data-handle="nw"] { cursor: nwse-resize; }
+@media (max-width: 500px) { .toolbar > button { width: 29px; } }

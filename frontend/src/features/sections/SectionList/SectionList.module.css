@@ -1,0 +1,9 @@
+.part { margin:0 var(--s3) var(--s1); color:var(--subtle); }
+.part[data-drop=true] { outline:2px solid var(--accent); border-radius:var(--radius-sm); }
+.row { display:flex; align-items:center; }
+.row span { cursor:grab; display:flex; }
+.part .row button { margin:0; padding:0 var(--s2); min-width:0; overflow:hidden; }
+.part .row button:last-child { flex:none; width:var(--s8); }
+.part summary { cursor:pointer; font-size:var(--small); display:flex; align-items:center; padding-left:var(--s5); }
+.part details[open] summary svg { transform:rotate(90deg); }
+.part details { margin-left:var(--s2); }

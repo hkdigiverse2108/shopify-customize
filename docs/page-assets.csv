@@ -1,0 +1,74 @@
+﻿Class,Local path or external host,File status,Page count,Page IDs
+media,demo/landing/demo/img/blue.gif,present,1,product-product
+media,demo/landing/demo/img/green.gif,present,1,product-product
+media,demo/landing/demo/img/hero-3.webp,present,9,content-archive | content-category | content-index | content-post | content-tag | content-user | index | index-blog | product-category
+media,demo/landing/demo/img/logo-white.png,present,38,blank | cart-cart | checkout-checkout | checkout-confirm | checkout-order | contact | content-archive | content-category | content-index | content-page | content-post | content-post-image-header | content-post-image-hero | content-tag | content-user | error404 | error500 | index | index-blog | index-landing | index.coming-soon | index.maintenance | product-category | product-index | product-manufacturer | product-product | product-vendor | search-index | user-address | user-comments | user-downloads | user-edit | user-index | user-login | user-orders | user-profile | user-reset | user-signup
+media,demo/landing/demo/img/logo.png,present,38,blank | cart-cart | checkout-checkout | checkout-confirm | checkout-order | contact | content-archive | content-category | content-index | content-page | content-post | content-post-image-header | content-post-image-hero | content-tag | content-user | error404 | error500 | index | index-blog | index-landing | index.coming-soon | index.maintenance | product-category | product-index | product-manufacturer | product-product | product-vendor | search-index | user-address | user-comments | user-downloads | user-edit | user-index | user-login | user-orders | user-profile | user-reset | user-signup
+media,demo/landing/demo/img/navy.gif,present,1,product-product
+media,demo/landing/demo/img/product-2.webp,present,7,index | product-category | product-index | product-manufacturer | product-product | product-vendor | search-index
+media,demo/landing/demo/img/product.webp,present,38,blank | cart-cart | checkout-checkout | checkout-confirm | checkout-order | contact | content-archive | content-category | content-index | content-page | content-post | content-post-image-header | content-post-image-hero | content-tag | content-user | error404 | error500 | index | index-blog | index-landing | index.coming-soon | index.maintenance | product-category | product-index | product-manufacturer | product-product | product-vendor | search-index | user-address | user-comments | user-downloads | user-edit | user-index | user-login | user-orders | user-profile | user-reset | user-signup
+media,demo/landing/demo/img/sections/team/1.webp,present,5,content-post | content-post-image-header | content-post-image-hero | index | product-product
+media,demo/landing/demo/img/sections/team/2.webp,present,1,index
+media,demo/landing/demo/img/sections/team/3.webp,present,1,index
+media,demo/landing/demo/img/team-1.webp,present,1,index
+media,demo/landing/demo/img/team-2.webp,present,1,index
+media,demo/landing/demo/img/video-1.webp,present,38,blank | cart-cart | checkout-checkout | checkout-confirm | checkout-order | contact | content-archive | content-category | content-index | content-page | content-post | content-post-image-header | content-post-image-hero | content-tag | content-user | error404 | error500 | index | index-blog | index-landing | index.coming-soon | index.maintenance | product-category | product-index | product-manufacturer | product-product | product-vendor | search-index | user-address | user-comments | user-downloads | user-edit | user-index | user-login | user-orders | user-profile | user-reset | user-signup
+media,demo/landing/img/cache.webp,absent,1,index-landing
+media,demo/landing/img/ecommerce.webp,absent,1,index-landing
+media,demo/landing/img/html.webp,absent,1,index-landing
+media,demo/landing/img/install.webp,absent,1,index-landing
+media,demo/landing/img/languages.webp,absent,1,index-landing
+media,demo/landing/img/multisite.webp,absent,1,index-landing
+media,demo/landing/img/open_source.webp,absent,1,index-landing
+media,demo/landing/img/role.webp,absent,1,index-landing
+media,demo/landing/img/security.webp,absent,1,index-landing
+media,demo/landing/img/seo.webp,absent,1,index-landing
+media,demo/landing/img/themes.webp,absent,1,index-landing
+media,demo/landing/video/drag.m4v,present,1,index-landing
+media,getbootstrap.com,external host,2,offcanvas | pricing
+media,image-cache/product/4-1-150x0.webp,absent,1,product-product
+media,image-cache/product/5-1-150x0.webp,absent,1,product-product
+media,media/15.jpg,present,1,narrow-jumbotron
+media,media/2.jpg,present,1,narrow-jumbotron
+media,media/4.jpg,present,1,narrow-jumbotron
+media,media/5.jpg,present,1,narrow-jumbotron
+media,media/6.jpg,present,1,narrow-jumbotron
+media,media/7.jpg,present,1,narrow-jumbotron
+media,media/placeholder.svg,absent,10,content-post | content-post-image-header | content-post-image-hero | index | product-category | product-index | product-manufacturer | product-product | product-vendor | search-index
+media,media/sample.webm,present,1,narrow-jumbotron
+media,media/sample.webp,present,1,narrow-jumbotron
+media,media/vvveb.svg,absent,38,blank | cart-cart | checkout-checkout | checkout-confirm | checkout-order | contact | content-archive | content-category | content-index | content-page | content-post | content-post-image-header | content-post-image-hero | content-tag | content-user | error404 | error500 | index | index-blog | index-landing | index.coming-soon | index.maintenance | product-category | product-index | product-manufacturer | product-product | product-vendor | search-index | user-address | user-comments | user-downloads | user-edit | user-index | user-login | user-orders | user-profile | user-reset | user-signup
+media,placeholdit.com,external host,6,content-page | content-post | content-post-image-header | content-post-image-hero | index-blog | product-product
+media,plugins.vvveb.com,external host,1,index-landing
+media,source.unsplash.com,external host,1,narrow-jumbotron
+media,www.vvveb.com,external host,1,index-landing
+script,cdn.jsdelivr.net,external host,5,album | carousel | offcanvas | pricing | product
+script,code.jquery.com,external host,5,album | carousel | offcanvas | pricing | product
+script,demo/landing/js/aos.js,present,38,blank | cart-cart | checkout-checkout | checkout-confirm | checkout-order | contact | content-archive | content-category | content-index | content-page | content-post | content-post-image-header | content-post-image-hero | content-tag | content-user | error404 | error500 | index | index-blog | index-landing | index.coming-soon | index.maintenance | product-category | product-index | product-manufacturer | product-product | product-vendor | search-index | user-address | user-comments | user-downloads | user-edit | user-index | user-login | user-orders | user-profile | user-reset | user-signup
+script,demo/landing/js/bootstrap.min.js,present,38,blank | cart-cart | checkout-checkout | checkout-confirm | checkout-order | contact | content-archive | content-category | content-index | content-page | content-post | content-post-image-header | content-post-image-hero | content-tag | content-user | error404 | error500 | index | index-blog | index-landing | index.coming-soon | index.maintenance | product-category | product-index | product-manufacturer | product-product | product-vendor | search-index | user-address | user-comments | user-downloads | user-edit | user-index | user-login | user-orders | user-profile | user-reset | user-signup
+script,demo/landing/js/popper.min.js,absent,38,blank | cart-cart | checkout-checkout | checkout-confirm | checkout-order | contact | content-archive | content-category | content-index | content-page | content-post | content-post-image-header | content-post-image-hero | content-tag | content-user | error404 | error500 | index | index-blog | index-landing | index.coming-soon | index.maintenance | product-category | product-index | product-manufacturer | product-product | product-vendor | search-index | user-address | user-comments | user-downloads | user-edit | user-index | user-login | user-orders | user-profile | user-reset | user-signup
+script,demo/offcanvas/offcanvas.js,present,1,offcanvas
+script,js/app.js,absent,38,blank | cart-cart | checkout-checkout | checkout-confirm | checkout-order | contact | content-archive | content-category | content-index | content-page | content-post | content-post-image-header | content-post-image-hero | content-tag | content-user | error404 | error500 | index | index-blog | index-landing | index.coming-soon | index.maintenance | product-category | product-index | product-manufacturer | product-product | product-vendor | search-index | user-address | user-comments | user-downloads | user-edit | user-index | user-login | user-orders | user-profile | user-reset | user-signup
+script,js/app/cart.js,absent,38,blank | cart-cart | checkout-checkout | checkout-confirm | checkout-order | contact | content-archive | content-category | content-index | content-page | content-post | content-post-image-header | content-post-image-hero | content-tag | content-user | error404 | error500 | index | index-blog | index-landing | index.coming-soon | index.maintenance | product-category | product-index | product-manufacturer | product-product | product-vendor | search-index | user-address | user-comments | user-downloads | user-edit | user-index | user-login | user-orders | user-profile | user-reset | user-signup
+script,js/app/checkout.js,absent,1,checkout-checkout
+script,js/app/filter.js,absent,3,product-category | product-index | product-manufacturer
+script,js/app/theme.js,absent,38,blank | cart-cart | checkout-checkout | checkout-confirm | checkout-order | contact | content-archive | content-category | content-index | content-page | content-post | content-post-image-header | content-post-image-hero | content-tag | content-user | error404 | error500 | index | index-blog | index-landing | index.coming-soon | index.maintenance | product-category | product-index | product-manufacturer | product-product | product-vendor | search-index | user-address | user-comments | user-downloads | user-edit | user-index | user-login | user-orders | user-profile | user-reset | user-signup
+script,js/bootstrap.min.js,present,5,album | carousel | offcanvas | pricing | product
+script,js/libs/glightbox/glightbox.min.js,absent,38,blank | cart-cart | checkout-checkout | checkout-confirm | checkout-order | contact | content-archive | content-category | content-index | content-page | content-post | content-post-image-header | content-post-image-hero | content-tag | content-user | error404 | error500 | index | index-blog | index-landing | index.coming-soon | index.maintenance | product-category | product-index | product-manufacturer | product-product | product-vendor | search-index | user-address | user-comments | user-downloads | user-edit | user-index | user-login | user-orders | user-profile | user-reset | user-signup
+script,js/popper.min.js,present,3,album | offcanvas | product
+script,js/vendor/popper.min.js,absent,2,carousel | pricing
+script,libs/aos/aos.js,present,1,narrow-jumbotron
+style,css/editor.css,present,7,album | blog | carousel | narrow-jumbotron | offcanvas | pricing | product
+style,demo/blog/blog.css,present,1,blog
+style,demo/carousel/carousel.css,present,1,carousel
+style,demo/landing/css/custom.css,present,38,blank | cart-cart | checkout-checkout | checkout-confirm | checkout-order | contact | content-archive | content-category | content-index | content-page | content-post | content-post-image-header | content-post-image-hero | content-tag | content-user | error404 | error500 | index | index-blog | index-landing | index.coming-soon | index.maintenance | product-category | product-index | product-manufacturer | product-product | product-vendor | search-index | user-address | user-comments | user-downloads | user-edit | user-index | user-login | user-orders | user-profile | user-reset | user-signup
+style,demo/landing/css/fonts.css,absent,38,blank | cart-cart | checkout-checkout | checkout-confirm | checkout-order | contact | content-archive | content-category | content-index | content-page | content-post | content-post-image-header | content-post-image-hero | content-tag | content-user | error404 | error500 | index | index-blog | index-landing | index.coming-soon | index.maintenance | product-category | product-index | product-manufacturer | product-product | product-vendor | search-index | user-address | user-comments | user-downloads | user-edit | user-index | user-login | user-orders | user-profile | user-reset | user-signup
+style,demo/landing/css/style.bundle.css,present,38,blank | cart-cart | checkout-checkout | checkout-confirm | checkout-order | contact | content-archive | content-category | content-index | content-page | content-post | content-post-image-header | content-post-image-hero | content-tag | content-user | error404 | error500 | index | index-blog | index-landing | index.coming-soon | index.maintenance | product-category | product-index | product-manufacturer | product-product | product-vendor | search-index | user-address | user-comments | user-downloads | user-edit | user-index | user-login | user-orders | user-profile | user-reset | user-signup
+style,demo/landing/js/aos.css,present,38,blank | cart-cart | checkout-checkout | checkout-confirm | checkout-order | contact | content-archive | content-category | content-index | content-page | content-post | content-post-image-header | content-post-image-hero | content-tag | content-user | error404 | error500 | index | index-blog | index-landing | index.coming-soon | index.maintenance | product-category | product-index | product-manufacturer | product-product | product-vendor | search-index | user-address | user-comments | user-downloads | user-edit | user-index | user-login | user-orders | user-profile | user-reset | user-signup
+style,demo/narrow-jumbotron/narrow-jumbotron.css,present,1,narrow-jumbotron
+style,demo/offcanvas/offcanvas.css,present,1,offcanvas
+style,demo/pricing/pricing.css,present,1,pricing
+style,demo/product/product.css,present,1,product
+style,fonts.googleapis.com,external host,1,blog
+style,js/libs/glightbox/glightbox.css,absent,38,blank | cart-cart | checkout-checkout | checkout-confirm | checkout-order | contact | content-archive | content-category | content-index | content-page | content-post | content-post-image-header | content-post-image-hero | content-tag | content-user | error404 | error500 | index | index-blog | index-landing | index.coming-soon | index.maintenance | product-category | product-index | product-manufacturer | product-product | product-vendor | search-index | user-address | user-comments | user-downloads | user-edit | user-index | user-login | user-orders | user-profile | user-reset | user-signup
+style,libs/aos/aos.css,present,1,narrow-jumbotron

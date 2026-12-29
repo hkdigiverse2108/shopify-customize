@@ -1,0 +1,12 @@
+.panel { border:var(--prop-border); border-radius:var(--radius); padding:var(--s4); min-width:0; margin:0; }
+.panel legend { display:flex; align-items:center; gap:var(--s2); padding:0 var(--s2); font:650 var(--label) var(--heading); }
+.panel legend svg { color:var(--accent); }
+.fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--s4); }
+.fields > * { min-width:0; }
+.panel p { color:var(--subtle); font-size:var(--small); line-height:1.55; }
+.panel > p { margin:var(--s3) 0 0; }
+@media(max-width:600px) { .fields { grid-template-columns:minmax(0,1fr); } }
+
+.panel summary { cursor:pointer; font-size:var(--label); font-weight:600; color:var(--accent); }
+.panel details { margin-top:var(--s3); }
+.panel details > div { margin-top:var(--s3); }

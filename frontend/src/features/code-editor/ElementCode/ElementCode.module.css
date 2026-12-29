@@ -1,0 +1,4 @@
+.frame { display:flex; height:min(45dvh,440px); border-radius:var(--radius); overflow:hidden; }
+.actions { display:flex; gap:var(--s3); justify-content:flex-end; --control-height:var(--s9); }
+.actions button { width:auto; }
+.error { color:var(--issue); }

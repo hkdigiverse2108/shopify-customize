@@ -1,0 +1,7 @@
+.screen { background:var(--soft); min-height:100svh; display:grid; place-items:center; padding:var(--s5); }
+.card { width:min(100%,450px); min-width:0; display:grid; gap:var(--s5); background:var(--canvas); border:1px solid var(--line); padding:clamp(18px,5vw,42px); border-radius:var(--radius-lg); box-shadow:var(--faint-shadow); }
+.card h1 { font-size:1.7rem; margin-top:var(--s3); }
+.card form { display:grid; gap:var(--s4); }
+.card p { color:var(--subtle); }
+.card [role=alert] { color:var(--issue); }
+.card a { font-size:var(--label); justify-self:center; }

@@ -1,0 +1,4 @@
+.bar { position: absolute; height: 100%; top: 0; width: var(--gap); z-index: 3; cursor: ew-resize; touch-action: none; }
+.bar[data-side="left"] { right: -3px; }
+.bar[data-side="right"] { left: -3px; }
+.bar:hover, .bar:focus-visible { background: var(--focus); }

@@ -1,0 +1,5 @@
+.format { display: flex; align-items: center; gap: 1px; }
+.format button:first-child { background: var(--action); color: var(--paper); }
+.format label { display: grid; font-weight: bold; justify-items: center; width: 28px; position: relative; }
+.format input { width: var(--s5); height: 10px; background: transparent; padding: 0; border: none; cursor: pointer; }
+.format select { font: var(--small) var(--body); padding: var(--s1); height: 29px; border: 1px solid var(--line); background: var(--canvas); color: var(--ink); border-radius: var(--radius-sm); max-width: 80px; }

@@ -1,0 +1,7 @@
+.header, .header button { display: flex; align-items: center; gap: var(--s2); }
+.header { padding: 0 var(--s4); height: var(--s11); flex: none; border-bottom: 1px solid var(--edge); font-size: var(--label); font-weight: 650; }
+.header button { margin-left: auto; gap: var(--s1); font-size: var(--tiny); color: var(--subtle); font-weight: 460; }
+.content { flex: 1; overflow: auto; }
+
+.header button { cursor:pointer; padding:var(--gap); border:0; background:var(--soft); border-radius:var(--radius-sm); color:var(--accent); }
+.header button:hover { background:var(--tint); }

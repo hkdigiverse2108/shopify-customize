@@ -1,0 +1,17 @@
+.choose { display:flex; align-items:center; justify-content:space-between; gap:var(--s2); height:var(--prop-h); width:100%; background:var(--canvas); color:var(--ink); padding:0 var(--s2); border:var(--prop-border); border-radius:var(--radius-sm); font:500 var(--small) var(--body); }
+.choose span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.choose small { color:var(--accent); font-size:var(--ui); }
+.search { font:inherit; color:var(--ink); width:100%; background:var(--canvas); padding:var(--s2); border:var(--prop-border); border-radius:var(--radius-sm); }
+.note { color:var(--subtle); font-size:var(--small); }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(88px,1fr)); gap:var(--gap); max-height:43dvh; overflow:auto; }
+.grid[data-font=true] { grid-template-columns:1fr 1fr; }
+.grid button { display:grid; place-items:center; font:500 var(--small) var(--body); color:var(--ink); padding:var(--s2); height:var(--s10); background:var(--soft); border:0; border-radius:var(--radius-sm); overflow-wrap:anywhere; }
+.grid button:hover { background:var(--tint); color:var(--accent); }
+@font-face { font-family:"Nest Solid"; src:url("/landing/fonts/line-awesome/la-solid-900.woff2") format("woff2"); font-display:swap; }
+@font-face { font-family:"Nest Brands"; src:url("/landing/fonts/line-awesome/la-brands-400.woff2") format("woff2"); font-display:swap; }
+@font-face { font-family:"Nest Regular"; src:url("/landing/fonts/line-awesome/la-regular-400.woff2") format("woff2"); font-display:swap; }
+.grid[data-font=false] button { height:auto; min-height:var(--s10); min-width:0; gap:var(--s1); }
+.grid .more { grid-column:1/-1; color:var(--accent); }
+.icon { font:normal 24px "Nest Solid","Nest Regular","Nest Brands"; }
+.icon[data-brand=true] { font-family:"Nest Brands","Nest Solid"; }
+.caption { max-width:100%; white-space:nowrap; text-overflow:ellipsis; overflow:hidden; }

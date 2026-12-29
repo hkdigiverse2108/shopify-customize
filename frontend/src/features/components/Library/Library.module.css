@@ -1,0 +1,25 @@
+.library { font-size: var(--small); }
+.tools { display: grid; gap: var(--s2); padding: var(--s3); color: var(--subtle); }
+.tools select { color: var(--ink); font: 600 var(--ui) var(--body); border-radius: var(--radius-sm); padding: var(--inset); border: 1px solid var(--line); background: var(--canvas); }
+.tools input { padding: var(--s2) 0; font-size: var(--ui); }
+.tools > div > div { min-height: 36px; border-radius: var(--radius-sm); }
+.library ul { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--s2); padding: 0 var(--s3); margin: 0; list-style: none; }
+.library li button {
+  padding: var(--s2); display: flex; flex-direction: column; gap: var(--s2); align-items: center;
+  justify-content: center; width: 100%; height: 100%; min-height: 74px;
+  background: var(--canvas); border: 1px solid var(--edge); border-radius: var(--radius-sm);
+  text-align: center; overflow-wrap: anywhere; font-weight: 510; line-height: 1.3;
+}
+.library button svg { color: var(--subtle); pointer-events: none; }
+.library li button[data-drag="true"] { cursor: grab; touch-action: none; user-select: none; }
+.library li button:enabled:hover { border-color: var(--accent); color: var(--accent); background: var(--tint); }
+.library button:hover svg { color: inherit; }
+.library button:disabled { cursor: default; }
+.library[data-picker="true"] ul { grid-template-columns: repeat(auto-fill, minmax(94px, 1fr)); }
+@media(min-width: 520px) { .library[data-picker="true"] .tools { grid-template-columns: 1fr 2fr; } }
+.library li { min-width:0; display:flex; flex-direction:column; gap:var(--s1); }
+.library li img { width:100%; object-fit:contain; max-height:var(--s12); pointer-events:none; }
+.filters { display:flex; gap:var(--s1); flex-wrap:wrap; justify-content:space-between; }
+.library .filters button { border:0; background:none; color:var(--accent); font:500 var(--small) var(--body); padding:var(--s1) 0; min-height:0; width:auto; height:auto; }
+.library .filters button:hover { text-decoration:underline; }
+.library li button:disabled { opacity:.7; }

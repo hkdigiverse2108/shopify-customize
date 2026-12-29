@@ -1,0 +1,11 @@
+.devices {
+  position: absolute; left: 50%; transform: translateX(-50%);
+  display: flex; align-items: center; gap: var(--s1);
+  border-radius: var(--radius); padding: 3px; background: var(--soft);
+}
+.devices button[aria-pressed="true"] { background: var(--canvas); box-shadow: var(--faint-shadow); }
+.mobile { display: none; }
+@media (max-width: 880px) {
+  .devices { display: none; }
+  .mobile { display: block; margin-left: auto; }
+}

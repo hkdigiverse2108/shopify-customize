@@ -1,0 +1,20 @@
+.summary { display:flex; gap:var(--s4); align-items:flex-start; background:var(--soft); padding:var(--s5); border-radius:var(--radius); }
+.summary svg { flex:none; color:var(--accent); }
+.summary strong { overflow-wrap:anywhere; font:700 var(--text) var(--heading); }
+.summary p,.note,.report { color:var(--subtle); font-size:var(--label); line-height:1.6; overflow-wrap:anywhere; }
+.summary p { margin:var(--gap) 0; }
+.summary label,.check { display:flex; align-items:center; gap:var(--s2); font-size:var(--label); font-weight:600; cursor:pointer; }
+.summary label { margin-top:var(--s4); }
+.summary input,.check input { accent-color:var(--action); }
+.preview { width:100%; height:50dvh; border:var(--prop-border); border-radius:var(--radius); background:var(--paper); }
+.code { overflow:auto; max-height:46dvh; background:var(--code-bg); color:var(--code-fg); padding:var(--s4); border-radius:var(--radius); font:var(--small)/1.6 var(--code-font); }
+.actions { display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:var(--s2); }
+.actions button { width:auto; min-height:var(--s9); font-size:var(--label); }
+.error { color:var(--issue); font-size:var(--label); }
+.report { max-height:22dvh; overflow:auto; font-size:var(--small); }
+.report summary { cursor:pointer; color:var(--accent); }
+.summary .path { color:var(--accent); font:var(--small) var(--code-font); margin-bottom:var(--s3); }
+/* BlockNest React export: keep all four format choices readable on phones. */
+@media(max-width:500px) {
+  :global([aria-label="Export format"]) button { flex-direction:column; }
+}

@@ -1,0 +1,13 @@
+.bar, .crumbs, .crumbs > div, .percent { display: flex; align-items: center; }
+.bar { padding: 0 var(--s3); height: var(--foot); flex: none; gap: var(--s1); color: var(--subtle); border-top: 1px solid var(--edge); font-size: var(--small); }
+.crumbs { margin-left: var(--s2); padding-left: var(--s2); border-left: 1px solid var(--edge); }
+.crumbs > div > button, .crumbs > div > div > button, .percent {
+  padding: var(--s1) var(--s2); border: 0; border-radius: var(--s1); background: transparent; white-space: nowrap;
+}
+.crumbs > div:last-child > button { color: var(--accent); font-weight: 600; }
+.crumbs button:hover, .percent:hover { background: var(--hover-ui); }
+.percent { gap: var(--s1); font-weight: 550; }
+.size { margin-left: auto; border-right: 1px solid var(--edge); padding-right: var(--s4); }
+@media (max-width: 840px) { .crumbs > div:not(:last-child) { display: none; } }
+@media (max-width: 570px) { .crumbs { display: none; } .bar { padding: 0 var(--s1); gap: 0; } .size { padding-right: var(--s1); font-size: var(--tiny); } }
+@media (max-width: 365px) { .size { font-size: 0; border: none; } }

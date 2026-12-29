@@ -1,0 +1,84 @@
+{
+  "Bootstrap": [
+    [
+      "bootstrap4/product-card",
+      "Product Cards with Transition"
+    ],
+    [
+      "bootstrap4/user-online",
+      "User online"
+    ],
+    [
+      "bootstrap4/our-team",
+      "Our team"
+    ],
+    [
+      "bootstrap4/login-form",
+      "Login form"
+    ],
+    [
+      "bootstrap4/about-team",
+      "About and Team Section"
+    ],
+    [
+      "bootstrap4/pricing-1",
+      "Pricing table"
+    ],
+    [
+      "bootstrap4/loading-circle",
+      "Loading circle"
+    ],
+    [
+      "bootstrap4/block-quote",
+      "Block quote"
+    ],
+    [
+      "bootstrap4/subscribe-newsletter",
+      "Subscribe newsletter"
+    ]
+  ],
+  "Contact form": [
+    [
+      "contact-form/contact-form-1",
+      "Contact form 1"
+    ],
+    [
+      "contact-form/contact-form-appointment",
+      "Contact form appointment"
+    ],
+    [
+      "contact-form/contact-form-reservation",
+      "Contact form reservation"
+    ]
+  ],
+  "Post": [
+    [
+      "post/post-1",
+      "Post 1"
+    ],
+    [
+      "post/posts-1",
+      "Posts 1"
+    ]
+  ],
+  "Product": [
+    [
+      "product/product-1",
+      "Product 1"
+    ],
+    [
+      "product/products-1",
+      "Products 1"
+    ]
+  ],
+  "Subscribe": [
+    [
+      "subscribe/notify-1",
+      "Notify 1"
+    ],
+    [
+      "subscribe/subscribe-1",
+      "Subscribe 1"
+    ]
+  ]
+}

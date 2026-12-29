@@ -1,0 +1,16 @@
+.row, .stacked { display: flex; gap: var(--s1); flex: none; }
+.row { background: var(--soft); border-radius: var(--radius-sm); padding: 3px; }
+.row button, .stacked button {
+  background: none; border: 0; font: 530 var(--small) var(--body); color: var(--subtle);
+  min-width: 0; flex: 1; cursor: pointer; padding: var(--s2) 0;
+}
+.row button { display:flex; align-items:center; justify-content:center; gap:var(--gap); border-radius: calc(var(--radius-sm) - 2px); }
+.row button[aria-selected="true"] { background: var(--canvas); color: var(--ink); box-shadow: var(--faint-shadow); }
+.stacked { border-bottom: 1px solid var(--edge); }
+.stacked button {
+  display: grid; justify-items: center; align-content: center; gap: var(--gap); height: var(--s11);
+  border-bottom: 2px solid transparent; padding-bottom: var(--gap);
+}
+.stacked button[aria-selected="true"] { color: var(--accent); border-color: var(--accent); }
+.stacked button:hover, .row button:hover { color: var(--accent); }
+.stacked button:focus-visible, .row button:focus-visible { outline-offset: -3px; }

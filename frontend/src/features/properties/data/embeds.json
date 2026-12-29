@@ -1,0 +1,30 @@
+{
+  "notice": "Adapted for BlockNest Phase D from VvvebJs and Landing, Copyright 2017 Ziadin Givan and contributors. Apache-2.0. See docs/LICENSES.md.",
+  "entries": {
+    "embeds/embed": [
+      {
+        "key": "url",
+        "label": "URL",
+        "kind": "Text",
+        "group": "Embed",
+        "attr": "data-url"
+      },
+      {
+        "key": "width",
+        "label": "Width",
+        "kind": "CssUnit",
+        "group": "Embed",
+        "attr": "width",
+        "child": "iframe"
+      },
+      {
+        "key": "height",
+        "label": "Height",
+        "kind": "CssUnit",
+        "group": "Embed",
+        "attr": "height",
+        "child": "iframe"
+      }
+    ]
+  }
+}

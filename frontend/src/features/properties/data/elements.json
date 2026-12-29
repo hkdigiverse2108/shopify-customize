@@ -1,0 +1,1003 @@
+{
+  "notice": "Adapted for BlockNest Phase D from VvvebJs and Landing, Copyright 2017 Ziadin Givan and contributors. Apache-2.0. See docs/LICENSES.md.",
+  "entries": {
+    "elements/figure": [
+      {
+        "key": "src",
+        "label": "Image",
+        "kind": "Image",
+        "group": "Figure",
+        "attr": "src",
+        "child": "img"
+      },
+      {
+        "key": "width",
+        "label": "Width",
+        "kind": "CssUnit",
+        "group": "Figure",
+        "attr": "width",
+        "child": "img"
+      },
+      {
+        "key": "height",
+        "label": "Height",
+        "kind": "CssUnit",
+        "group": "Figure",
+        "attr": "height",
+        "child": "img"
+      },
+      {
+        "key": "alt",
+        "label": "Alt text",
+        "kind": "Text",
+        "group": "Figure",
+        "attr": "alt",
+        "child": "img"
+      },
+      {
+        "key": "caption",
+        "label": "Caption",
+        "kind": "Textarea",
+        "group": "Figure",
+        "attr": "innerHTML",
+        "child": "figcaption"
+      }
+    ],
+    "elements/font-icon": [
+      {
+        "key": "icon",
+        "label": "Icon",
+        "kind": "HtmlListSelect",
+        "group": "Font Icon"
+      },
+      {
+        "key": "type",
+        "label": "Size",
+        "kind": "Select",
+        "group": "Font Icon",
+        "attr": "class",
+        "choices": [
+          [
+            "",
+            "Normal"
+          ],
+          [
+            "la-lg",
+            "Large"
+          ],
+          [
+            "la-2x",
+            "2x"
+          ]
+        ],
+        "allowed": [
+          "",
+          "la-lg",
+          "la-2x"
+        ]
+      }
+    ],
+    "elements/svg-image": [
+      {
+        "key": "icon",
+        "label": "Icon",
+        "kind": "HtmlListSelect",
+        "group": "Svg Image"
+      },
+      {
+        "key": "width",
+        "label": "Width",
+        "kind": "Range",
+        "group": "Svg Image",
+        "attr": "width",
+        "min": 6,
+        "max": 640,
+        "step": 1
+      },
+      {
+        "key": "height",
+        "label": "Height",
+        "kind": "Range",
+        "group": "Svg Image",
+        "attr": "height",
+        "min": 6,
+        "max": 640,
+        "step": 1
+      },
+      {
+        "key": "stroke-width",
+        "label": "Stroke width",
+        "kind": "Range",
+        "group": "Svg Image",
+        "attr": "stroke-width",
+        "min": 1,
+        "max": 512,
+        "step": 1
+      },
+      {
+        "key": "code",
+        "label": "Code",
+        "kind": "Textarea",
+        "group": "Svg Image",
+        "attr": "outerHTML"
+      },
+      {
+        "key": "fill",
+        "label": "Fill",
+        "kind": "Color",
+        "group": "Svg colors",
+        "attr": "fill"
+      },
+      {
+        "key": "color",
+        "label": "Color",
+        "kind": "Color",
+        "group": "Svg colors",
+        "attr": "color"
+      },
+      {
+        "key": "Stroke",
+        "label": "Stroke",
+        "kind": "Color",
+        "group": "Svg colors",
+        "attr": "stroke"
+      }
+    ],
+    "elements/svg-element": [
+      {
+        "key": "fill",
+        "label": "Fill Color",
+        "kind": "Color",
+        "group": "Svg element",
+        "attr": "fill"
+      },
+      {
+        "key": "color",
+        "label": "Color",
+        "kind": "Color",
+        "group": "Svg element",
+        "attr": "color"
+      },
+      {
+        "key": "Stroke",
+        "label": "Stroke",
+        "kind": "Color",
+        "group": "Svg element",
+        "attr": "stroke"
+      },
+      {
+        "key": "stroke-width",
+        "label": "Stroke width",
+        "kind": "Range",
+        "group": "Svg element",
+        "attr": "stroke-width",
+        "min": 1,
+        "max": 512,
+        "step": 1
+      }
+    ],
+    "elements/gallery": [
+      {
+        "key": "masonry",
+        "label": "Layout",
+        "kind": "RadioButton",
+        "group": "Gallery",
+        "attr": "class",
+        "choices": [
+          [
+            "masonry",
+            "Masonry"
+          ],
+          [
+            "flex",
+            "Flex"
+          ],
+          [
+            "grid",
+            "Grid"
+          ]
+        ],
+        "allowed": [
+          "masonry",
+          "flex",
+          "grid"
+        ]
+      },
+      {
+        "key": "cover",
+        "label": "Fit images",
+        "kind": "Toggle",
+        "group": "Gallery",
+        "attr": "class",
+        "on": "cover",
+        "off": "",
+        "allowed": [
+          "",
+          "cover"
+        ]
+      },
+      {
+        "key": "shadow",
+        "label": "Image shadow",
+        "kind": "Toggle",
+        "group": "Gallery",
+        "attr": "class",
+        "on": "has-shadow",
+        "off": "",
+        "allowed": [
+          "",
+          "has-shadow"
+        ]
+      },
+      {
+        "key": "grid-auto-rows",
+        "label": "Equal rows",
+        "kind": "Toggle",
+        "group": "Gallery",
+        "attr": "style",
+        "when": "grid",
+        "on": "1fr",
+        "off": ""
+      },
+      {
+        "key": "hover-effect",
+        "label": "Hover effect",
+        "kind": "Toggle",
+        "group": "Gallery",
+        "attr": "class",
+        "on": "hover-effect",
+        "off": "",
+        "allowed": [
+          "",
+          "hover-effect"
+        ]
+      },
+      {
+        "key": "column-gap",
+        "label": "Horizontal gap",
+        "kind": "CssUnit",
+        "group": "Gallery",
+        "attr": "style",
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      {
+        "key": "margin-bottom",
+        "label": "Vertical gap",
+        "kind": "CssUnit",
+        "group": "Gallery",
+        "attr": "style",
+        "child": ".item",
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      {
+        "key": "column-count",
+        "label": "Images per row masonry",
+        "kind": "Range",
+        "group": "Gallery",
+        "attr": "style",
+        "when": "masonry",
+        "min": 1,
+        "max": 12,
+        "step": 1
+      },
+      {
+        "key": "flex-basis",
+        "label": "Images per row flex",
+        "kind": "Range",
+        "group": "Gallery",
+        "attr": "style",
+        "child": ".item",
+        "when": "flex",
+        "min": 1,
+        "max": 12,
+        "step": 1
+      },
+      {
+        "key": "grid-template-columns",
+        "label": "Images per row grid",
+        "kind": "Range",
+        "group": "Gallery",
+        "attr": "style",
+        "when": "grid",
+        "min": 1,
+        "max": 12,
+        "step": 1
+      }
+    ],
+    "elements/tab": [
+      {
+        "key": "id",
+        "label": "Id",
+        "kind": "Text",
+        "group": "Tab",
+        "attr": "id"
+      },
+      {
+        "key": "class",
+        "label": "Class",
+        "kind": "Text",
+        "group": "Tab",
+        "attr": "class"
+      },
+      {
+        "key": "active",
+        "label": "Active",
+        "kind": "Toggle",
+        "group": "Tab",
+        "attr": "class",
+        "on": "active",
+        "off": "",
+        "allowed": [
+          "",
+          "active"
+        ]
+      }
+    ],
+    "elements/tabs": [],
+    "elements/accordion": [
+      {
+        "key": "flush",
+        "label": "Flush",
+        "kind": "Toggle",
+        "group": "Accordeon",
+        "attr": "class",
+        "on": "accordion-flush",
+        "off": "",
+        "allowed": [
+          "accordion-flush"
+        ]
+      }
+    ],
+    "elements/flip-box": [
+      {
+        "key": "width",
+        "label": "Width",
+        "kind": "CssUnit",
+        "group": "Flip box",
+        "attr": "style"
+      },
+      {
+        "key": "height",
+        "label": "Height",
+        "kind": "CssUnit",
+        "group": "Flip box",
+        "attr": "style"
+      },
+      {
+        "key": "enabled",
+        "label": "Enabled",
+        "kind": "Toggle",
+        "group": "Flip box",
+        "attr": "class",
+        "on": "enabled",
+        "off": "",
+        "allowed": [
+          "enabled"
+        ]
+      },
+      {
+        "key": "back",
+        "label": "Show back",
+        "kind": "Toggle",
+        "group": "Flip box",
+        "attr": "class",
+        "on": "back",
+        "off": "",
+        "allowed": [
+          "back"
+        ]
+      },
+      {
+        "key": "vertical",
+        "label": "Vertical",
+        "kind": "Toggle",
+        "group": "Flip box",
+        "attr": "class",
+        "on": "vertical",
+        "off": "",
+        "allowed": [
+          "vertical"
+        ]
+      }
+    ],
+    "elements/counter": [],
+    "elements/testimonial": [],
+    "elements/social-icons": [
+      {
+        "key": "list-inline",
+        "label": "Inline",
+        "kind": "Toggle",
+        "group": "Social icons",
+        "attr": "class",
+        "on": "list-inline",
+        "off": "",
+        "allowed": [
+          "list-inline"
+        ]
+      },
+      {
+        "key": "list-unstyled",
+        "label": "Unstyled",
+        "kind": "Toggle",
+        "group": "Social icons",
+        "attr": "class",
+        "on": "list-unstyled",
+        "off": "",
+        "allowed": [
+          "list-unstyled"
+        ]
+      }
+    ],
+    "elements/carousel": [
+      {
+        "key": "slidesPerView",
+        "label": "Slides per view",
+        "kind": "Number",
+        "group": "Carousel",
+        "attr": "data-slides-per-view"
+      },
+      {
+        "key": "spaceBetween",
+        "label": "Space between",
+        "kind": "Number",
+        "group": "Carousel",
+        "attr": "data-space-between"
+      },
+      {
+        "key": "speed",
+        "label": "Speed",
+        "kind": "Number",
+        "group": "Carousel",
+        "attr": "data-speed",
+        "step": 100
+      },
+      {
+        "key": "delay",
+        "label": "Delay",
+        "kind": "Number",
+        "group": "Carousel",
+        "attr": "data-delay",
+        "step": 100
+      },
+      {
+        "key": "effect",
+        "label": "Effect",
+        "kind": "Select",
+        "group": "Carousel",
+        "attr": "data-effect",
+        "choices": [
+          [
+            "",
+            "None"
+          ],
+          [
+            "fade",
+            "Fade"
+          ],
+          [
+            "flip",
+            "Flip"
+          ],
+          [
+            "cube",
+            "Cube"
+          ],
+          [
+            "cards",
+            "Cards"
+          ],
+          [
+            "creative",
+            "Creative"
+          ]
+        ]
+      },
+      {
+        "key": "simulateTouch",
+        "label": "Simulate touch",
+        "kind": "Checkbox",
+        "group": "Options",
+        "attr": "data-simulate-touch"
+      },
+      {
+        "key": "autoplay",
+        "label": "Autoplay",
+        "kind": "Checkbox",
+        "group": "Options",
+        "attr": "data-autoplay"
+      },
+      {
+        "key": "autoHeight",
+        "label": "Auto height",
+        "kind": "Checkbox",
+        "group": "Options",
+        "attr": "data-auto-height"
+      },
+      {
+        "key": "centeredSlides",
+        "label": "Centered slides",
+        "kind": "Checkbox",
+        "group": "Options",
+        "attr": "data-centered-slides"
+      },
+      {
+        "key": "centerInsufficientSlides",
+        "label": "Center insufficient",
+        "kind": "Checkbox",
+        "group": "Options",
+        "attr": "data-center-insufficient-slides"
+      },
+      {
+        "key": "loop",
+        "label": "Loop",
+        "kind": "Checkbox",
+        "group": "Options",
+        "attr": "data-loop"
+      },
+      {
+        "key": "mousewheel",
+        "label": "Mouse wheel",
+        "kind": "Checkbox",
+        "group": "Options",
+        "attr": "data-mousewheel"
+      },
+      {
+        "key": "pagination",
+        "label": "Pagination",
+        "kind": "Checkbox",
+        "group": "Options",
+        "attr": "data-pagination"
+      },
+      {
+        "key": "rewind",
+        "label": "Rewind",
+        "kind": "Checkbox",
+        "group": "Options",
+        "attr": "data-rewind"
+      },
+      {
+        "key": "scrollbar",
+        "label": "Scrollbar",
+        "kind": "Checkbox",
+        "group": "Options",
+        "attr": "data-scrollbar"
+      },
+      {
+        "key": "direction",
+        "label": "direction",
+        "kind": "RadioButton",
+        "group": "Options",
+        "attr": "data-direction",
+        "choices": [
+          [
+            "horizontal",
+            "Horizontal"
+          ],
+          [
+            "vertical",
+            "Vertical"
+          ]
+        ]
+      },
+      {
+        "key": "sm.view",
+        "label": "Slides mobile",
+        "kind": "Number",
+        "group": "Breakpoints",
+        "attr": "data-sm-view",
+        "when": "breakpoints"
+      },
+      {
+        "key": "sm.space",
+        "label": "Space mobile",
+        "kind": "Number",
+        "group": "Breakpoints",
+        "attr": "data-sm-space",
+        "when": "breakpoints"
+      },
+      {
+        "key": "md.view",
+        "label": "Slides tablet",
+        "kind": "Number",
+        "group": "Breakpoints",
+        "attr": "data-md-view",
+        "when": "breakpoints"
+      },
+      {
+        "key": "md.space",
+        "label": "Space tablet",
+        "kind": "Number",
+        "group": "Breakpoints",
+        "attr": "data-md-space",
+        "when": "breakpoints"
+      },
+      {
+        "key": "lg.view",
+        "label": "Slides landscape",
+        "kind": "Number",
+        "group": "Breakpoints",
+        "attr": "data-lg-view",
+        "when": "breakpoints"
+      },
+      {
+        "key": "lg.space",
+        "label": "Space landscape",
+        "kind": "Number",
+        "group": "Breakpoints",
+        "attr": "data-lg-space",
+        "when": "breakpoints"
+      },
+      {
+        "key": "xl.view",
+        "label": "Slides laptop",
+        "kind": "Number",
+        "group": "Breakpoints",
+        "attr": "data-xl-view",
+        "when": "breakpoints"
+      },
+      {
+        "key": "xl.space",
+        "label": "Space laptop",
+        "kind": "Number",
+        "group": "Breakpoints",
+        "attr": "data-xl-space",
+        "when": "breakpoints"
+      },
+      {
+        "key": "xxl.view",
+        "label": "Slides desktop",
+        "kind": "Number",
+        "group": "Breakpoints",
+        "attr": "data-xxl-view",
+        "when": "breakpoints"
+      },
+      {
+        "key": "xxl.space",
+        "label": "Space desktop",
+        "kind": "Number",
+        "group": "Breakpoints",
+        "attr": "data-xxl-space",
+        "when": "breakpoints"
+      }
+    ],
+    "elements/slider": [],
+    "elements/icon-list": [],
+    "elements/divider": [],
+    "elements/separator": [],
+    "elements/Image box": [],
+    "elements/Icon box": [],
+    "elements/animated-headline": [],
+    "elements/price-table": [],
+    "elements/price-list": [],
+    "elements/reviews": [],
+    "elements/code": [
+      {
+        "key": "text",
+        "label": "Text",
+        "kind": "Textarea",
+        "group": "Code",
+        "attr": "innerHTML"
+      }
+    ],
+    "elements/image-compare": [],
+    "elements/rating": [],
+    "elements/section": [
+      {
+        "key": "label",
+        "label": "Label",
+        "kind": "Text",
+        "group": "Section",
+        "attr": "aria-label"
+      },
+      {
+        "key": "container-width",
+        "label": "Container width",
+        "kind": "RadioButton",
+        "group": "Section",
+        "attr": "class",
+        "child": ":scope > .container, :scope > .container-fluid",
+        "choices": [
+          [
+            "container",
+            "Boxed"
+          ],
+          [
+            "container-fluid",
+            "Full"
+          ]
+        ],
+        "allowed": [
+          "container",
+          "container-fluid"
+        ]
+      },
+      {
+        "key": "container-height",
+        "label": "Container height",
+        "kind": "RadioButton",
+        "group": "Section",
+        "attr": "class",
+        "child": ":scope > .container:first-child, :scope > .container-fluid:first-child",
+        "choices": [
+          [
+            "",
+            "Auto"
+          ],
+          [
+            "vh-100",
+            "Full"
+          ]
+        ],
+        "allowed": [
+          "",
+          "vh-100"
+        ]
+      },
+      {
+        "key": "section-bg",
+        "label": "Source",
+        "kind": "RadioButton",
+        "group": "Background",
+        "choices": [
+          [
+            "none",
+            "None"
+          ],
+          [
+            "bg-image",
+            "Image"
+          ],
+          [
+            "bg-video",
+            "Video"
+          ],
+          [
+            "bg-yt",
+            "Youtube"
+          ]
+        ]
+      },
+      {
+        "key": "src",
+        "label": "Image",
+        "kind": "Image",
+        "group": "Background",
+        "attr": "src",
+        "child": ":scope > .background-container > img",
+        "when": "bg-image"
+      },
+      {
+        "key": "src",
+        "label": "Video",
+        "kind": "Video",
+        "group": "Background",
+        "attr": "src",
+        "child": ":scope > .background-container > video",
+        "when": "bg-video"
+      },
+      {
+        "key": "poster",
+        "label": "Poster",
+        "kind": "Image",
+        "group": "Background",
+        "attr": "poster",
+        "child": ":scope > .background-container > video",
+        "when": "bg-video"
+      },
+      {
+        "key": "src",
+        "label": "Video",
+        "kind": "Text",
+        "group": "Background",
+        "attr": "src",
+        "child": ":scope > .background-container > .iframe-container > iframe",
+        "when": "bg-yt"
+      },
+      {
+        "key": "parallax",
+        "label": "Parallax",
+        "kind": "Toggle",
+        "group": "Background",
+        "attr": "class",
+        "child": ":scope > .background-container",
+        "on": "parallax",
+        "off": "",
+        "allowed": [
+          "",
+          "parallax"
+        ]
+      },
+      {
+        "key": "overlay",
+        "label": "Enable overlay",
+        "kind": "Toggle",
+        "group": "Overlay",
+        "on": "true",
+        "off": "false"
+      },
+      {
+        "key": "background-color",
+        "label": "Color",
+        "kind": "Color",
+        "group": "Overlay",
+        "attr": "style",
+        "child": ":scope > .overlay",
+        "when": "overlay"
+      },
+      {
+        "key": "opacity",
+        "label": "Opacity",
+        "kind": "Range",
+        "group": "Overlay",
+        "attr": "style",
+        "child": ":scope > .overlay",
+        "when": "overlay",
+        "min": 0,
+        "max": 1,
+        "step": 0.1
+      },
+      {
+        "key": "top_separator",
+        "label": "Top divider",
+        "kind": "Toggle",
+        "group": "Top Separator",
+        "on": "true",
+        "off": "false"
+      },
+      {
+        "key": "icon",
+        "label": "Icon",
+        "kind": "HtmlListSelect",
+        "group": "Top Separator",
+        "child": ".separator.top > svg",
+        "when": "top_separator"
+      },
+      {
+        "key": "width",
+        "label": "Width",
+        "kind": "Range",
+        "group": "Top Separator",
+        "attr": "width",
+        "child": ".separator.top > svg",
+        "when": "top_separator",
+        "min": 6,
+        "max": 640,
+        "step": 1
+      },
+      {
+        "key": "height",
+        "label": "Height",
+        "kind": "Range",
+        "group": "Top Separator",
+        "attr": "height",
+        "child": ".separator.top > svg",
+        "when": "top_separator",
+        "min": 6,
+        "max": 640,
+        "step": 1
+      },
+      {
+        "key": "stroke-width",
+        "label": "Stroke width",
+        "kind": "Range",
+        "group": "Top Separator",
+        "attr": "stroke-width",
+        "child": ".separator.top > svg",
+        "when": "top_separator",
+        "min": 1,
+        "max": 512,
+        "step": 1
+      },
+      {
+        "key": "fill",
+        "label": "Fill Color",
+        "kind": "Color",
+        "group": "Top Separator",
+        "attr": "fill",
+        "child": ".separator.top > svg",
+        "when": "top_separator"
+      },
+      {
+        "key": "color",
+        "label": "Color",
+        "kind": "Color",
+        "group": "Top Separator",
+        "attr": "color",
+        "child": ".separator.top > svg",
+        "when": "top_separator"
+      },
+      {
+        "key": "stroke",
+        "label": "Stroke",
+        "kind": "Color",
+        "group": "Top Separator",
+        "attr": "stroke",
+        "child": ".separator.top > svg",
+        "when": "top_separator"
+      },
+      {
+        "key": "bottom_separator",
+        "label": "Bottom divider",
+        "kind": "Toggle",
+        "group": "Bottom Separator",
+        "on": "true",
+        "off": "false"
+      },
+      {
+        "key": "icon",
+        "label": "Icon",
+        "kind": "HtmlListSelect",
+        "group": "Bottom Separator",
+        "child": ".separator.bottom > svg",
+        "when": "bottom_separator"
+      },
+      {
+        "key": "width",
+        "label": "Width",
+        "kind": "Range",
+        "group": "Bottom Separator",
+        "attr": "width",
+        "child": ".separator.bottom > svg",
+        "when": "bottom_separator",
+        "min": 6,
+        "max": 640,
+        "step": 1
+      },
+      {
+        "key": "height",
+        "label": "Height",
+        "kind": "Range",
+        "group": "Bottom Separator",
+        "attr": "height",
+        "child": ".separator.bottom > svg",
+        "when": "bottom_separator",
+        "min": 6,
+        "max": 640,
+        "step": 1
+      },
+      {
+        "key": "stroke-width",
+        "label": "Stroke width",
+        "kind": "Range",
+        "group": "Bottom Separator",
+        "attr": "stroke-width",
+        "child": ".separator.bottom > svg",
+        "when": "bottom_separator",
+        "min": 1,
+        "max": 512,
+        "step": 1
+      },
+      {
+        "key": "fill",
+        "label": "Fill Color",
+        "kind": "Color",
+        "group": "Bottom Separator",
+        "attr": "fill",
+        "child": ".separator.bottom > svg",
+        "when": "bottom_separator"
+      },
+      {
+        "key": "color",
+        "label": "Color",
+        "kind": "Color",
+        "group": "Bottom Separator",
+        "attr": "color",
+        "child": ".separator.bottom > svg",
+        "when": "bottom_separator"
+      },
+      {
+        "key": "stroke",
+        "label": "Stroke",
+        "kind": "Color",
+        "group": "Bottom Separator",
+        "attr": "stroke",
+        "child": ".separator.bottom > svg",
+        "when": "bottom_separator"
+      }
+    ]
+  }
+}

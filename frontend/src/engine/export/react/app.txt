@@ -1,0 +1,10 @@
+import { useEffect } from 'react';
+import { startWidgets } from '../services/widgets.js';
+
+export default function App({ Page, scripts }) {
+  useEffect(() => {
+    startWidgets(scripts).catch(console.error);
+  }, [scripts]);
+
+  return <Page />;
+}

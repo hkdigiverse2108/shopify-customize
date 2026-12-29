@@ -1,0 +1,12 @@
+import { defineConfig } from 'vite';
+import pages from './src/pages.json' with { type: 'json' };
+
+export default defineConfig({
+  base: './',
+  appType: 'mpa',
+  esbuild: { jsx: 'automatic' },
+  build: {
+    target: 'esnext',
+    rollupOptions: { input: pages.map(p => p.file) }
+  }
+});

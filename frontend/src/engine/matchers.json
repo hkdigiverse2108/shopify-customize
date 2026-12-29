@@ -1,0 +1,632 @@
+{
+  "notice": "Modified for BlockNest Phase C, 28 December 2026. Derived from VvvebJs and Landing by Ziadin Givan and contributors, Copyright 2017 Ziadin Givan. Apache-2.0. See docs/LICENSES.md.",
+  "entries": [
+    {
+      "key": "html/heading",
+      "name": "Heading",
+      "nodes": [
+        "h1",
+        "h2",
+        "h3",
+        "h4",
+        "h5",
+        "h6"
+      ]
+    },
+    {
+      "key": "html/link",
+      "name": "Link",
+      "nodes": [
+        "a"
+      ]
+    },
+    {
+      "key": "html/image",
+      "name": "Image",
+      "nodes": [
+        "img"
+      ],
+      "resize": "attribute"
+    },
+    {
+      "key": "html/hr",
+      "name": "Horizontal Rule",
+      "nodes": [
+        "hr"
+      ]
+    },
+    {
+      "key": "html/label",
+      "name": "Label",
+      "nodes": [
+        "label"
+      ]
+    },
+    {
+      "key": "html/textinput",
+      "name": "Input",
+      "nodes": [
+        "input"
+      ]
+    },
+    {
+      "key": "html/selectinput",
+      "name": "Select Input",
+      "nodes": [
+        "select"
+      ]
+    },
+    {
+      "key": "html/textareainput",
+      "name": "Text Area",
+      "nodes": [
+        "textarea"
+      ]
+    },
+    {
+      "key": "html/radiobutton",
+      "name": "Radio Button",
+      "attributes": {
+        "type": "radio"
+      }
+    },
+    {
+      "key": "html/checkbox",
+      "name": "Checkbox",
+      "attributes": {
+        "type": "checkbox"
+      }
+    },
+    {
+      "key": "html/video",
+      "name": "Video",
+      "nodes": [
+        "video"
+      ],
+      "resize": "attribute"
+    },
+    {
+      "key": "html/button",
+      "name": "Html Button",
+      "nodes": [
+        "button"
+      ]
+    },
+    {
+      "key": "html/paragraph",
+      "name": "Paragraph",
+      "nodes": [
+        "p"
+      ]
+    },
+    {
+      "key": "html/blockquote",
+      "name": "Blockquote",
+      "nodes": [
+        "blockquote"
+      ]
+    },
+    {
+      "key": "html/list-item",
+      "name": "List item",
+      "nodes": [
+        "li"
+      ]
+    },
+    {
+      "key": "html/list",
+      "name": "List",
+      "nodes": [
+        "ul",
+        "ol"
+      ]
+    },
+    {
+      "key": "html/preformatted",
+      "name": "Preformatted",
+      "nodes": [
+        "pre"
+      ]
+    },
+    {
+      "key": "html/form",
+      "name": "Form",
+      "nodes": [
+        "form"
+      ]
+    },
+    {
+      "key": "html/tablerow",
+      "name": "Table Row",
+      "nodes": [
+        "tr"
+      ]
+    },
+    {
+      "key": "html/tablecell",
+      "name": "Table Cell",
+      "nodes": [
+        "td"
+      ]
+    },
+    {
+      "key": "html/tableheadercell",
+      "name": "Table Header Cell",
+      "nodes": [
+        "th"
+      ]
+    },
+    {
+      "key": "html/tablebody",
+      "name": "Table Body",
+      "nodes": [
+        "tbody"
+      ]
+    },
+    {
+      "key": "html/tablefooter",
+      "name": "Table Footer",
+      "nodes": [
+        "tfooter"
+      ]
+    },
+    {
+      "key": "html/tablehead",
+      "name": "Table Head",
+      "nodes": [
+        "thead"
+      ]
+    },
+    {
+      "key": "html/table",
+      "name": "Table",
+      "nodes": [
+        "table"
+      ],
+      "classes": [
+        "table"
+      ]
+    },
+    {
+      "key": "html/audio",
+      "name": "Audio",
+      "nodes": [
+        "audio"
+      ],
+      "attributes": [
+        "data-component-audio"
+      ]
+    },
+    {
+      "key": "html/pdf",
+      "name": "Pdf embed",
+      "attributes": [
+        "data-component-pdf"
+      ]
+    },
+    {
+      "key": "html/embed",
+      "name": "Embed",
+      "attributes": [
+        "data-component-embed"
+      ]
+    },
+    {
+      "key": "html/html",
+      "name": "Html Page",
+      "nodes": [
+        "html"
+      ]
+    },
+    {
+      "key": "html/iframe",
+      "name": "Iframe",
+      "attributes": [
+        "data-component-iframe"
+      ]
+    },
+    {
+      "key": "elements/figure",
+      "name": "Figure",
+      "nodes": [
+        "figure"
+      ],
+      "resize": "attribute"
+    },
+    {
+      "key": "elements/font-icon",
+      "name": "Font Icon",
+      "classes": [
+        "la",
+        "lab"
+      ]
+    },
+    {
+      "key": "elements/svg-image",
+      "name": "Svg Image",
+      "nodes": [
+        "svg"
+      ]
+    },
+    {
+      "key": "elements/svg-element",
+      "name": "Svg element",
+      "nodes": [
+        "path",
+        "line",
+        "polyline",
+        "polygon",
+        "rect",
+        "circle",
+        "ellipse",
+        "g"
+      ]
+    },
+    {
+      "key": "elements/gallery",
+      "name": "Gallery",
+      "attributes": [
+        "data-component-gallery"
+      ]
+    },
+    {
+      "key": "elements/tab",
+      "name": "Tab",
+      "classes": [
+        "tab-pane"
+      ]
+    },
+    {
+      "key": "elements/tabs",
+      "name": "Tabs",
+      "attributes": [
+        "data-component-tabs"
+      ]
+    },
+    {
+      "key": "elements/accordion",
+      "name": "Accordeon",
+      "classes": [
+        "accordion"
+      ]
+    },
+    {
+      "key": "elements/flip-box",
+      "name": "Flip box",
+      "classes": [
+        "flip-box"
+      ]
+    },
+    {
+      "key": "elements/counter",
+      "name": "Counter",
+      "nodes": [
+        ".counter"
+      ]
+    },
+    {
+      "key": "elements/testimonial",
+      "name": "Testimonial",
+      "nodes": [
+        ".counter"
+      ]
+    },
+    {
+      "key": "elements/social-icons",
+      "name": "Social icons",
+      "classes": [
+        "social-icons"
+      ]
+    },
+    {
+      "key": "elements/carousel",
+      "name": "Carousel",
+      "classes": [
+        "swiper"
+      ]
+    },
+    {
+      "key": "elements/icon-list",
+      "name": "Icon list",
+      "nodes": [
+        ".counter"
+      ]
+    },
+    {
+      "key": "elements/divider",
+      "name": "Divider",
+      "nodes": [
+        ".counter"
+      ]
+    },
+    {
+      "key": "elements/separator",
+      "name": "Separator",
+      "nodes": [
+        ".counter"
+      ]
+    },
+    {
+      "key": "elements/Image box",
+      "name": "Image Box",
+      "nodes": [
+        ".counter"
+      ]
+    },
+    {
+      "key": "elements/Icon box",
+      "name": "Image Box",
+      "nodes": [
+        ".counter"
+      ]
+    },
+    {
+      "key": "elements/animated-headline",
+      "name": "Animated headline",
+      "nodes": [
+        ".counter"
+      ]
+    },
+    {
+      "key": "elements/price-table",
+      "name": "Price table",
+      "nodes": [
+        ".counter"
+      ]
+    },
+    {
+      "key": "elements/price-list",
+      "name": "Price list",
+      "nodes": [
+        ".counter"
+      ]
+    },
+    {
+      "key": "elements/reviews",
+      "name": "Reviews",
+      "nodes": [
+        ".counter"
+      ]
+    },
+    {
+      "key": "elements/code",
+      "name": "Code",
+      "nodes": [
+        "code"
+      ]
+    },
+    {
+      "key": "elements/image-compare",
+      "name": "Image Compare",
+      "nodes": [
+        ".counter"
+      ]
+    },
+    {
+      "key": "elements/rating",
+      "name": "Rating stars",
+      "nodes": [
+        ".rating"
+      ]
+    },
+    {
+      "key": "elements/section",
+      "name": "Section",
+      "nodes": [
+        "section"
+      ]
+    },
+    {
+      "key": "elements/header",
+      "name": "Header",
+      "nodes": [
+        "header"
+      ]
+    },
+    {
+      "key": "elements/footer",
+      "name": "Footer",
+      "nodes": [
+        "footer"
+      ]
+    },
+    {
+      "key": "html/container",
+      "name": "Container",
+      "classes": [
+        "container",
+        "container-fluid"
+      ]
+    },
+    {
+      "key": "html/btn",
+      "name": "Button",
+      "nodes": null,
+      "classes": [
+        "btn"
+      ]
+    },
+    {
+      "key": "html/buttongroup",
+      "name": "Button Group",
+      "classes": [
+        "btn-group"
+      ]
+    },
+    {
+      "key": "html/buttontoolbar",
+      "name": "Button Toolbar",
+      "classes": [
+        "btn-toolbar"
+      ]
+    },
+    {
+      "key": "html/alert",
+      "name": "Alert",
+      "classes": [
+        "alert"
+      ]
+    },
+    {
+      "key": "html/badge",
+      "name": "Badge",
+      "classes": [
+        "badge"
+      ]
+    },
+    {
+      "key": "html/card",
+      "name": "Card",
+      "classes": [
+        "card"
+      ]
+    },
+    {
+      "key": "html/listgroup",
+      "name": "List Group",
+      "classes": [
+        "list-group"
+      ]
+    },
+    {
+      "key": "html/listitem",
+      "name": "List Item",
+      "classes": [
+        "list-group-item"
+      ]
+    },
+    {
+      "key": "html/breadcrumbs",
+      "name": "Breadcrumbs",
+      "classes": [
+        "breadcrumb"
+      ]
+    },
+    {
+      "key": "html/breadcrumbitem",
+      "name": "Breadcrumb Item",
+      "classes": [
+        "breadcrumb-item"
+      ]
+    },
+    {
+      "key": "html/pagination",
+      "name": "Pagination",
+      "classes": [
+        "pagination"
+      ]
+    },
+    {
+      "key": "html/pageitem",
+      "name": "Pagination Item",
+      "classes": [
+        "page-item"
+      ]
+    },
+    {
+      "key": "html/progress",
+      "name": "Progress Bar",
+      "classes": [
+        "progress"
+      ]
+    },
+    {
+      "key": "html/navbar",
+      "name": "Nav Bar",
+      "classes": [
+        "navbar"
+      ]
+    },
+    {
+      "key": "html/gridcolumn",
+      "name": "Grid Column",
+      "classes": [
+        "col"
+      ],
+      "regex": [
+        "col-"
+      ]
+    },
+    {
+      "key": "html/gridrow",
+      "name": "Grid Row",
+      "classes": [
+        "row"
+      ]
+    },
+    {
+      "key": "widgets/googlemaps",
+      "name": "Google Maps",
+      "attributes": [
+        "data-component-maps"
+      ],
+      "resize": "css"
+    },
+    {
+      "key": "widgets/openstreetmap",
+      "name": "Open Street Map",
+      "attributes": [
+        "data-component-openstreetmap"
+      ],
+      "resize": "css"
+    },
+    {
+      "key": "widgets/embed-video",
+      "name": "Embed Video",
+      "attributes": [
+        "data-component-video"
+      ],
+      "resize": "css"
+    },
+    {
+      "key": "widgets/facebookcomments",
+      "name": "Facebook Comments",
+      "attributes": [
+        "data-component-facebookcomments"
+      ]
+    },
+    {
+      "key": "widgets/twitter",
+      "name": "Twitter",
+      "attributes": [
+        "data-component-twitter"
+      ],
+      "resize": "css"
+    },
+    {
+      "key": "widgets/paypal",
+      "name": "Paypal",
+      "attributes": [
+        "data-component-paypal"
+      ]
+    },
+    {
+      "key": "widgets/facebookpage",
+      "name": "Facebook Page Plugin",
+      "attributes": [
+        "data-component-facebookpage"
+      ]
+    },
+    {
+      "key": "widgets/chartjs",
+      "name": "Chart.js",
+      "attributes": [
+        "data-component-chartjs"
+      ]
+    },
+    {
+      "key": "widgets/lottie",
+      "name": "Lottie",
+      "attributes": [
+        "data-component-lottie"
+      ]
+    },
+    {
+      "key": "embeds/embed",
+      "name": "Embed",
+      "attributes": [
+        "data-component-oembed"
+      ]
+    }
+  ]
+}

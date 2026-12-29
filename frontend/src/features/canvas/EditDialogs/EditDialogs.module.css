@@ -1,0 +1,6 @@
+.actions { display: flex; gap: var(--inset); align-items: center; justify-content: flex-end; --control-height: var(--s9); }
+.actions > div[data-danger="true"] { --action: var(--danger); --hover: var(--danger-hover); }
+.error { color: var(--issue); }
+.text { width: 100%; color: var(--ink); font: var(--ui)/1.6 var(--code-font); border: 1px solid var(--line); border-radius: var(--radius-sm); min-height: 160px; padding: var(--s3); background: var(--soft); resize: vertical; }
+.picker { max-height: 50dvh; overflow: auto; }
+.choices { display: grid; gap: var(--s2); }

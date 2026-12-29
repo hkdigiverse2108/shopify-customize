@@ -1,0 +1,4 @@
+.size { display:flex; min-width:0; align-items:center; border:var(--prop-border); border-radius:var(--radius-sm); overflow:hidden; }
+.size input { height:calc(var(--prop-h) - 2px); border:0; box-shadow:none; }
+.size select { border:none; border-left:1px solid var(--edge); font:500 var(--tiny) var(--body); width:47px; color:var(--subtle); background:var(--soft); flex:none; height:100%; padding-left:var(--s1); }
+.size:focus-within { border-color:var(--accent); box-shadow:var(--prop-ring); }

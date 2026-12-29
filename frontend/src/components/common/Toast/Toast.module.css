@@ -1,0 +1,7 @@
+.toast {
+  position: fixed; z-index: 12; bottom: var(--s11); left: 50%; transform: translateX(-50%);
+  display: flex; align-items: center; gap: var(--s3); padding: var(--s2) var(--s2) var(--s2) var(--s4);
+  border-radius: var(--radius); border: 1px solid var(--line); background: var(--canvas); box-shadow: var(--float);
+  width: max-content; max-width: 94vw; font-size: var(--ui);
+}
+.toast[role="alert"] { color: var(--issue); }

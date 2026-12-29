@@ -1,0 +1,31 @@
+import { build } from 'vite';
+import { readFile, writeFile, rm } from 'node:fs/promises';
+import { renderToString } from 'react-dom/server';
+import { createElement } from 'react';
+import pages from '../src/pages.json' with { type: 'json' };
+
+// Build the interactive browser bundle, then render the same components for crawlers.
+await build();
+try {
+  await build({
+    configFile: false,
+    publicDir: false,
+    esbuild: { jsx: 'automatic' },
+    build: {
+      ssr: 'src/render.jsx',
+      outDir: '.render',
+      rollupOptions: { output: { entryFileNames: 'render.mjs' } }
+    }
+  });
+  const { components } = await import('../.render/render.mjs');
+  for (const { name, file } of pages) {
+    const html = await readFile('dist/' + file, 'utf8');
+    const markup = renderToString(createElement(components[name]));
+    if (!html.includes('</body>')) throw Error('Missing page body in ' + file);
+    const output = html.replace(/(<body\b[^>]*>)[\s\S]*?<\/body>/i,
+      (_, start) => start + markup + '</body>');
+    await writeFile('dist/' + file, output);
+  }
+} finally {
+  await rm('.render', { recursive: true, force: true });
+}

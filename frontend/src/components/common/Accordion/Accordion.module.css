@@ -1,0 +1,9 @@
+.group { padding: var(--s2) 0 var(--s3); border-bottom: 1px solid var(--edge); }
+.group summary {
+  display: flex; gap: var(--s2); align-items: center; padding: var(--inset) var(--s4);
+  font-size: var(--ui); font-weight: 650; cursor:pointer; list-style:none;
+}
+.group summary::-webkit-details-marker { display: none; }
+.group summary svg { color: var(--subtle); }
+.group:not([open]) summary svg { transform: rotate(-90deg); }
+.group summary small { color: var(--subtle); font-size: var(--tiny); margin-left:auto; font-weight: 500; }
