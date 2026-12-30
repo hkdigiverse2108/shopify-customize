@@ -30,6 +30,18 @@ const color = z.string().regex(/^#[a-fA-F0-9]{6}$/);
 
 const text = z.string().trim().min(1).max(800);
 
+const hrefSchema = z.string()
+  .regex(/^(?:#[\w-]*|[a-z0-9_-]+\.html(?:#[\w-]+)?)$/);
+
+const imageSchema = z.string()
+  .max(500)
+  .refine(
+    value =>
+      /^https:\/\/\S+$/.test(value) ||
+      /^\/api\/media\/[a-f0-9]{24}\/content$/.test(value),
+    'Use an HTTPS URL or an uploaded /api/media/<id>/content URL.'
+  );
+
 const item = z.strictObject({
   id: z.string().refine(
     id => library.has(id),
@@ -38,13 +50,19 @@ const item = z.strictObject({
 
   heading: text.optional(),
 
+  headings: z.array(text).min(1).max(16).optional(),
+
   text: text.optional(),
+
+  texts: z.array(text).min(1).max(16).optional(),
 
   button: text.optional(),
 
-  href: z.string()
-    .regex(/^(?:#[\w-]*|[a-z0-9_-]+\.html(?:#[\w-]+)?)$/)
-    .optional(),
+  buttons: z.array(text).min(1).max(8).optional(),
+
+  href: hrefSchema.optional(),
+
+  hrefs: z.array(hrefSchema).min(1).max(8).optional(),
 
   background: color.optional(),
 
@@ -52,13 +70,19 @@ const item = z.strictObject({
 
   accent: color.optional(),
 
-  image: z.string()
-    .url()
-    .regex(/^https:\/\//)
-    .max(500)
-    .optional(),
+  secondary: color.optional(),
 
-  alt: text.optional()
+  cardBackground: color.optional(),
+
+  borderColor: color.optional(),
+
+  image: imageSchema.optional(),
+
+  images: z.array(imageSchema).min(1).max(12).optional(),
+
+  alt: text.optional(),
+
+  alts: z.array(text).min(1).max(12).optional()
 });
 
 export const brandSpec = z.strictObject({
@@ -67,6 +91,14 @@ export const brandSpec = z.strictObject({
     .regex(/^[^<>\p{Cc}]+$/u),
 
   accent: color,
+
+  secondary: color.optional(),
+
+  muted: color.optional(),
+
+  card: color.optional(),
+
+  border: color.optional(),
 
   ink: color,
 
@@ -103,8 +135,11 @@ const schema = z.strictObject({
    3. UNIVERSAL AI WEBSITE GENERATION PROMPT
 ========================================================= */
 
-export function designPrompt(brief = '') {
+export function designPrompt(brief = '', userImages = []) {
   const requirement = brief.trim();
+  const suppliedImages = Array.isArray(userImages)
+    ? userImages.filter(img => img?.url)
+    : [];
 
   return [
     'You are a senior website architect, professional UI/UX designer, branding expert and conversion-focused web designer.',
@@ -541,17 +576,29 @@ export function designPrompt(brief = '') {
     '9. IMAGE AND MEDIA RULES',
     '==================================================',
 
-    'Use images only when appropriate for the website.',
+    'Never leave or reference default template images.',
 
-    'Use only HTTPS image URLs supplied by the user.',
+    'Use the USER SUPPLIED IMAGES below (or HTTPS image URLs supplied in the website requirement) via image or images.',
+
+    ...(suppliedImages.length
+      ? [
+        '',
+        'USER SUPPLIED IMAGES (use these exact URLs in block image / images fields):',
+        ...suppliedImages.map(
+          (img, idx) =>
+            `${idx + 1}. ${img.url}${img.name ? ' (' + img.name + ')' : ''}`
+        ),
+        ''
+      ]
+      : [
+        'If no image URL is supplied, omit image/images so BlockNest renders clean branded visual placeholders instead of unrelated stock photos.'
+      ]),
 
     'Never invent image URLs.',
 
     'Never generate broken image links.',
 
-    'Do not include an image property when no suitable image URL has been supplied.',
-
-    'Provide meaningful alt text for supplied images.',
+    'Provide meaningful alt / alts text for supplied images.',
 
     'Keep image selection consistent with the business and brand identity.',
 
@@ -607,9 +654,13 @@ export function designPrompt(brief = '') {
 
         brand: {
           name: '<generated business name>',
-          accent: '<valid hexadecimal color>',
-          ink: '<valid hexadecimal color>',
-          surface: '<valid hexadecimal color>',
+          accent: '<primary brand hex color>',
+          secondary: '<secondary accent hex color>',
+          muted: '<soft section tint hex color>',
+          card: '<card surface hex color>',
+          border: '<subtle border hex color>',
+          ink: '<main text hex color>',
+          surface: '<main background hex color>',
           type: '<modern or editorial>'
         },
 
@@ -622,13 +673,23 @@ export function designPrompt(brief = '') {
             blocks: [
               {
                 id: '<exact library ID>',
-                heading: '<relevant heading>',
-                text: '<relevant description>',
-                button: '<relevant action>',
+                heading: '<primary heading>',
+                headings: ['<heading 1>', '<heading 2>', '<heading 3>'],
+                text: '<primary description>',
+                texts: ['<paragraph 1>', '<paragraph 2>', '<paragraph 3>'],
+                button: '<primary button label>',
+                buttons: ['<primary CTA>', '<secondary CTA>'],
                 href: '<existing page filename>',
-                background: '<valid hexadecimal color>',
-                color: '<valid hexadecimal color>',
-                accent: '<valid hexadecimal color>'
+                hrefs: ['<page 1.html>', '<page 2.html>'],
+                image: '<supplied image URL>',
+                images: ['<supplied image URL 1>', '<supplied image URL 2>'],
+                alt: '<image description>',
+                background: '<section background hex color>',
+                color: '<section text hex color>',
+                accent: '<primary button/highlight hex color>',
+                secondary: '<secondary button/highlight hex color>',
+                cardBackground: '<card background hex color>',
+                borderColor: '<card border hex color>'
               }
             ]
           }
@@ -662,13 +723,17 @@ export function designPrompt(brief = '') {
 
     'The format property must be exactly blocknest/v1.',
 
-    'The brand object must contain only:',
+    'The brand object may contain:',
 
-    '- name',
-    '- accent',
-    '- ink',
-    '- surface',
-    '- type',
+    '- name (required)',
+    '- accent (required)',
+    '- ink (required)',
+    '- surface (required)',
+    '- type (required: modern or editorial)',
+    '- secondary (optional hex color for secondary buttons & highlights)',
+    '- muted (optional hex color for alternating sections)',
+    '- card (optional hex color for card surfaces)',
+    '- border (optional hex color for subtle borders)',
 
     'The brand type must be either modern or editorial.',
 
@@ -684,16 +749,25 @@ export function designPrompt(brief = '') {
 
     '- id',
     '- heading',
+    '- headings (array of strings for multi-heading/multi-card sections — populate all headings so no default template text remains)',
     '- text',
+    '- texts (array of strings for multi-paragraph/multi-card sections)',
     '- button',
+    '- buttons (array of strings for multi-button sections)',
     '- href',
-    '- image',
+    '- hrefs (array of internal .html or #anchor strings)',
+    '- image (HTTPS URL or /api/media/<id>/content)',
+    '- images (array of image URLs for multi-image sections)',
     '- alt',
+    '- alts (array of strings)',
     '- background',
     '- color',
     '- accent',
+    '- secondary',
+    '- cardBackground',
+    '- borderColor',
 
-    'All provided block properties must be strings.',
+    'String fields must be strings and array fields (headings, texts, buttons, hrefs, images, alts) must be arrays of strings.',
 
     'Every block id must exist in the supplied library.',
 
@@ -804,6 +878,12 @@ function put(node, selector, value) {
 
   if (!target || !value) return;
 
+  putElementText(target, value);
+}
+
+function putElementText(target, value) {
+  if (!target || !value) return;
+
   const walker = target.ownerDocument.createTreeWalker(
     target,
     NodeFilter.SHOW_TEXT
@@ -829,12 +909,37 @@ function put(node, selector, value) {
   }
 }
 
+function matchAll(node, selector) {
+  return [
+    ...(node.matches(selector) ? [node] : []),
+    ...node.querySelectorAll(selector)
+  ];
+}
+
+function putAll(node, selector, singleValue, arrayValues) {
+  const targets = matchAll(node, selector);
+
+  if (!targets.length) return targets;
+
+  if (Array.isArray(arrayValues) && arrayValues.length) {
+    targets.forEach((target, idx) => {
+      if (arrayValues[idx]) {
+        putElementText(target, arrayValues[idx]);
+      }
+    });
+  } else if (singleValue) {
+    putElementText(targets[0], singleValue);
+  }
+
+  return targets;
+}
+
 /* =========================================================
    5. RENDER BLOCKNEST COMPONENTS
 ========================================================= */
 
-function render(doc, b) {
-  const node = makeNode(
+function render(doc, b, brand = null, imagePool = [], imageCursor = { value: 0 }) {
+  let node = makeNode(
     doc,
     library.get(b.id)
   );
@@ -855,10 +960,12 @@ function render(doc, b) {
 
   // Text color
 
-  if (b.color) {
+  const textColor = b.color || brand?.ink;
+
+  if (textColor) {
     node.style.setProperty(
       'color',
-      b.color,
+      textColor,
       'important'
     );
   }
@@ -866,83 +973,156 @@ function render(doc, b) {
   // Dynamic store components
 
   if (node.dataset.store) {
-    if (b.accent) {
-      node.dataset.accent = b.accent;
+    if (b.accent || brand?.accent) {
+      node.dataset.accent = b.accent || brand.accent;
     }
 
     return node;
+  }
+
+  // Card styling
+
+  const cardBg = b.cardBackground || brand?.card;
+  const borderCol = b.borderColor || brand?.border;
+
+  if (cardBg || borderCol) {
+    for (const card of matchAll(node, '.card')) {
+      if (cardBg) {
+        card.style.setProperty('background-color', cardBg, 'important');
+      }
+
+      if (borderCol) {
+        card.style.setProperty('border-color', borderCol, 'important');
+      }
+    }
   }
 
   // Headings
 
   const heading = 'h1,h2,h3,h4,h5,h6';
 
-  put(
+  putAll(
     node,
     heading,
-    b.heading || (node.matches(heading) ? b.text : '')
+    b.heading || (node.matches(heading) ? b.text : ''),
+    b.headings
   );
 
   // Paragraphs
 
-  put(
+  putAll(
     node,
     'p,blockquote,figcaption',
-    b.text
+    b.text,
+    b.texts
   );
 
-  // Buttons
+  // Buttons and internal navigation
 
-  put(
+  const buttonSelector = 'a.btn,button,[role=button]';
+  const buttons = putAll(
     node,
-    'a.btn,button,[role=button]',
-    b.button
+    buttonSelector,
+    b.button,
+    b.buttons
   );
 
   if (node.matches('a,button')) {
     put(
       node,
       'a,button',
-      b.button || b.text
+      b.buttons?.[0] || b.button || b.text
     );
   }
 
-  // Internal navigation
+  const hrefList = Array.isArray(b.hrefs) && b.hrefs.length
+    ? b.hrefs
+    : b.href
+      ? [b.href]
+      : [];
 
-  const action = node.matches('a,button')
-    ? node
-    : node.querySelector('a.btn,button,a');
+  const actionTargets = buttons.length
+    ? buttons
+    : matchAll(node, 'a.btn,button,a');
 
-  if (action && b.href) {
+  hrefList.forEach((href, idx) => {
+    const action = actionTargets[idx];
+
+    if (!action || !href) return;
+
     if (action.localName === 'a') {
-      action.setAttribute('href', b.href);
+      action.setAttribute('href', href);
     } else {
       const link = doc.createElement('a');
-
       link.className = action.className;
-
       link.textContent = action.textContent;
-
-      link.setAttribute('href', b.href);
+      link.setAttribute('href', href);
 
       if (action === node) {
-        return link;
+        node = link;
+        return;
       }
 
       action.replaceWith(link);
     }
-  }
+  });
 
-  // Image handling
+  // Image handling (update all images in section; never leave default /alpine.jpg when unprovided)
 
-  const image = node.matches('img')
-    ? node
-    : node.querySelector('img');
+  const images = matchAll(node, 'img');
+  const primaryAccent = b.accent || brand?.accent || '#4f46e5';
+  const secondaryAccent = b.secondary || brand?.secondary || primaryAccent;
 
-  if (image && b.image) {
-    image.src = b.image;
-    image.alt = b.alt || '';
-  }
+  images.forEach((image, idx) => {
+    const supplied =
+      b.images?.[idx] ||
+      (idx === 0 ? b.image : '') ||
+      (imagePool.length
+        ? imagePool[imageCursor.value++ % imagePool.length].url
+        : '');
+
+    if (supplied) {
+      image.src = supplied;
+      image.alt =
+        b.alts?.[idx] ||
+        b.alt ||
+        b.headings?.[idx] ||
+        b.heading ||
+        brand?.name ||
+        '';
+      return;
+    }
+
+    const rawSrc = image.getAttribute('src') || '';
+
+    if (
+      rawSrc === '/alpine.jpg' ||
+      rawSrc.startsWith('/landing/demo/img/')
+    ) {
+      const placeholder = doc.createElement('div');
+      placeholder.className =
+        'rounded-3 d-flex flex-column align-items-center justify-content-center text-center p-4 w-100';
+      placeholder.style.minHeight = '240px';
+      placeholder.style.background =
+        `linear-gradient(135deg, ${primaryAccent}22, ${secondaryAccent}33)`;
+      placeholder.style.border =
+        `1px solid ${borderCol || primaryAccent + '44'}`;
+      placeholder.style.color = textColor || '#1f2937';
+
+      const label = doc.createElement('span');
+      label.className = 'fw-semibold fs-5';
+      label.textContent =
+        b.alts?.[idx] ||
+        b.alt ||
+        b.headings?.[idx] ||
+        b.heading ||
+        brand?.name ||
+        'Visual Showcase';
+
+      placeholder.append(label);
+      image.replaceWith(placeholder);
+    }
+  });
 
   return node;
 }
@@ -951,7 +1131,7 @@ function render(doc, b) {
    6. PARSE AND VALIDATE AI-GENERATED WEBSITE
 ========================================================= */
 
-export async function parseBlueprint(raw, api) {
+export async function parseBlueprint(raw, api, userImages = []) {
   if (typeof raw !== 'string' || !raw.trim()) {
     throw Error('Please paste a valid website JSON response.');
   }
@@ -1058,6 +1238,10 @@ export async function parseBlueprint(raw, api) {
   }
 
   const result = [];
+  const imagePool = Array.isArray(userImages)
+    ? userImages.filter(img => img?.url)
+    : [];
+  const imageCursor = { value: 0 };
 
   /* =======================================================
      CREATE EACH WEBSITE PAGE
@@ -1102,7 +1286,13 @@ export async function parseBlueprint(raw, api) {
       const nav = doc.createElement('nav');
 
       nav.className =
-        'container d-flex gap-4 py-3 flex-wrap';
+        'container-fluid px-4 d-flex gap-4 py-3 flex-wrap align-items-center';
+
+      if (brand) {
+        nav.style.backgroundColor = brand.surface;
+        nav.style.borderBottom =
+          '1px solid ' + (brand.border || brand.accent + '26');
+      }
 
       if (brand) {
         const wordmark = doc.createElement('a');
@@ -1169,7 +1359,7 @@ export async function parseBlueprint(raw, api) {
         );
       }
 
-      const part = render(doc, block);
+      const part = render(doc, block, brand, imagePool, imageCursor);
 
       /* Dynamic store accent */
 
@@ -1202,23 +1392,33 @@ export async function parseBlueprint(raw, api) {
       const actions = [
         part,
         ...part.querySelectorAll('a.btn,button')
-      ];
+      ].filter(el => el.matches('.btn,button'));
 
-      for (const action of actions) {
-        if (
-          action.matches('.btn,button') &&
-          (block.accent || brand)
-        ) {
-          const accent =
-            block.accent || brand.accent;
+      actions.forEach((action, idx) => {
+        if (!block.accent && !block.secondary && !brand) return;
 
-          action.style.backgroundColor = accent;
+        const isSecondary =
+          idx > 0 ||
+          action.classList.contains('btn-secondary') ||
+          action.classList.contains('btn-outline-primary') ||
+          action.classList.contains('btn-outline-secondary');
 
-          action.style.borderColor = accent;
+        const buttonColor = isSecondary
+          ? (block.secondary || brand?.secondary || block.accent || brand?.accent)
+          : (block.accent || brand?.accent);
 
+        if (!buttonColor) return;
+
+        if (isSecondary && action.className.includes('outline')) {
+          action.style.borderColor = buttonColor;
+          action.style.color = buttonColor;
+          action.style.backgroundColor = 'transparent';
+        } else {
+          action.style.backgroundColor = buttonColor;
+          action.style.borderColor = buttonColor;
           action.style.color = '#ffffff';
         }
-      }
+      });
 
       doc.body.append(part);
     }

@@ -7,7 +7,9 @@ import {
   Eye,
   FolderPlus,
   Undo2,
-  ExternalLink
+  ExternalLink,
+  ImagePlus,
+  X
 } from 'lucide-react';
 
 import { Button } from '../../../components/common/Button/Button';
@@ -57,14 +59,73 @@ export function PromptImport({
 
   const [brand, style] = useState(null);
 
+  const [userImages, setUserImages] = useState([]);
+
+  const [imageUrlInput, setImageUrlInput] = useState('');
+
   /* =========================================
      DYNAMIC PROMPT GENERATION
   ========================================= */
 
   const prompt = useMemo(
-    () => designPrompt(brief),
-    [brief]
+    () => designPrompt(brief, userImages),
+    [brief, userImages]
   );
+
+  async function handleImageUpload(event) {
+    const files = Array.from(event.target.files || []);
+    event.target.value = '';
+
+    if (!files.length) return;
+
+    const added = [];
+
+    for (const file of files.slice(0, 12 - userImages.length)) {
+      const body = new FormData();
+      body.append('folder', folder || 'Imported website');
+      body.append('file', file, file.name);
+      const row = await ctx.documents.api('media', 'POST', body);
+      added.push({
+        url: '/api/media/' + row._id + '/content',
+        name: file.name
+      });
+    }
+
+    if (added.length) {
+      setUserImages(prev => [...prev, ...added].slice(0, 12));
+      mark(false);
+    }
+  }
+
+  function addImageUrl() {
+    const raw = imageUrlInput.trim();
+
+    if (
+      !/^https:\/\/\S+$/.test(raw) &&
+      !/^\/api\/media\/[a-f0-9]{24}\/content$/.test(raw)
+    ) {
+      throw new Error(
+        'Enter a valid HTTPS image URL or /api/media/<id>/content path.'
+      );
+    }
+
+    if (userImages.some(item => item.url === raw)) {
+      setImageUrlInput('');
+      return;
+    }
+
+    setUserImages(prev => [
+      ...prev,
+      { url: raw, name: raw.split('/').pop()?.split('?')[0] || 'Custom image' }
+    ].slice(0, 12));
+    setImageUrlInput('');
+    mark(false);
+  }
+
+  function removeImage(url) {
+    setUserImages(prev => prev.filter(item => item.url !== url));
+    mark(false);
+  }
 
   /* =========================================
      HANDLE WEBSITE DESCRIPTION
@@ -165,7 +226,8 @@ export function PromptImport({
 
     const rows = await parseBlueprint(
       input,
-      ctx.documents.api
+      ctx.documents.api,
+      userImages
     );
 
     if (!rows || !rows.length) {
@@ -353,6 +415,79 @@ export function PromptImport({
         a reusable universal prompt.
       </small>
 
+      {/* Optional user images */}
+
+      <div className={styles.drop}>
+        <label>
+          <ImagePlus size={15} />{' '}
+          Your images (optional — included in prompt &amp; preview)
+
+          <input
+            type="file"
+            accept="image/png,image/jpeg,image/webp,image/gif"
+            multiple
+            disabled={busy || userImages.length >= 12}
+            onChange={event => run(() => handleImageUpload(event))}
+          />
+        </label>
+
+        <div style={{ display: 'flex', gap: '8px', marginTop: '8px' }}>
+          <input
+            type="url"
+            aria-label="Custom image URL"
+            value={imageUrlInput}
+            disabled={busy || userImages.length >= 12}
+            placeholder="Or paste https://... image URL"
+            onChange={event => setImageUrlInput(event.target.value)}
+          />
+          <Button
+            type="button"
+            variant="secondary"
+            disabled={busy || !imageUrlInput.trim() || userImages.length >= 12}
+            onClick={() => run(addImageUrl)}
+          >
+            Add URL
+          </Button>
+        </div>
+
+        {userImages.length > 0 && (
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: '10px' }}>
+            {userImages.map(img => (
+              <div
+                key={img.url}
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                  padding: '4px 8px',
+                  border: '1px solid var(--line)',
+                  borderRadius: '6px',
+                  background: 'var(--canvas)'
+                }}
+              >
+                <img
+                  src={img.url}
+                  alt={img.name}
+                  style={{ width: '28px', height: '28px', objectFit: 'cover', borderRadius: '4px' }}
+                />
+                <span style={{ maxWidth: '140px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                  {img.name}
+                </span>
+                <button
+                  type="button"
+                  aria-label={'Remove ' + img.name}
+                  disabled={busy}
+                  onClick={() => removeImage(img.url)}
+                  style={{ background: 'transparent', border: 0, cursor: 'pointer', color: 'var(--subtle)' }}
+                >
+                  <X size={14} />
+                </button>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+
       {/* Copy prompt button */}
 
       <Button
@@ -477,6 +612,18 @@ export function PromptImport({
               <p>
                 Primary color — {brand.accent}
               </p>
+
+              {brand.secondary && (
+                <p>
+                  Secondary color — {brand.secondary}
+                </p>
+              )}
+
+              {brand.muted && (
+                <p>
+                  Muted surface — {brand.muted}
+                </p>
+              )}
 
               <p>
                 Text color — {brand.ink}
