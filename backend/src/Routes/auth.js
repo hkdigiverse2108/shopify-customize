@@ -9,6 +9,10 @@ export function authRouter() {
   const router = Router();
   const credentials = limitRequests(20, 15 * 60_000);
   router.use(limitRequests(180, 60_000), json({ limit: '8kb', inflate: false }));
+  router.post('/create-account',credentials,validate(register),(req,res,next)=>{
+    if(req.app.locals.storefrontOnly)return res.sendStatus(404);
+    req.createBuilder=true;next();
+  },authController.register);
   router.post('/register', credentials, validate(register), authController.register);
   router.post('/login', credentials, validate(login), authController.login);
   router.post('/refresh', limitRequests(30, 60_000), validate(empty), authController.refresh);

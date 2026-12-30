@@ -148,3 +148,5 @@ Each directory is below `resources/svg/icons/`. Counts measure SVG start tags in
 ## Before shipping
 
 Keep a per-file record of provenance, license, attribution, changes and inclusion in the downloadable site. Check both the editor bundle and its exported HTML assets. A license review for the future React and Express dependencies will require their actual lockfiles. Where rights are uncertain, use a verified replacement or keep the asset unavailable. This audit makes no blanket clearance claim.
+
+GitHub Studio uses @babel/parser for literal JSX import. See [Babel parser MIT license](BABEL-PARSER-LICENSE.txt).

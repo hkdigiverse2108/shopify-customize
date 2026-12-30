@@ -1,0 +1,3 @@
+.group{display:grid;gap:var(--s3);font-size:var(--label);padding:var(--s4);background:var(--soft);border-bottom:1px solid var(--edge)}
+.group select{width:100%;background:var(--canvas);color:var(--ink);padding:var(--s2);border:1px solid var(--line);border-radius:var(--radius)}
+.group strong{color:var(--accent)}

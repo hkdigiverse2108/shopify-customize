@@ -1,3 +1,5 @@
+// Modified for BlockNest Local Studio on 29 December 2026.
+import {materialize,pageFields} from '../../design/pages.js';
 import { Page, ReusableBlock, Media, Folder } from '../../database/index.js';
 import {
   fields, pathKey, owned, findOwned, conflict, edit, insert, cleanStylesheet, cleanContent
@@ -29,18 +31,18 @@ function pageMeta({name,folder,filename}) {
   return {name,folder,filename,pathKey:pathKey(folder,filename)};
 }
 export const getContent = model => async (req,res) => {
-  const row=await findOwned(req,model,model===Page?'+html +rules +css':'+html +rules');
-  res.json({...row,ownerId:String(req.user._id)});
+  const row=await findOwned(req,model,model===Page?'+html +rules +css +design':'+html +rules');
+  res.json({...materialize(row),ownerId:String(req.user._id)});
 };
 export const newPage = (req,res) => insert(req,res,Page,{
-  ...pageMeta(req.body),template:req.body.template,css:cleanStylesheet(req.body.css),preset:req.body.preset,...cleanContent(req.body)
+  ...pageMeta(req.body),template:req.body.template,...pageFields(req.body)
 });
-export const updatePage = (req,res) => edit(req,res,Page,{...cleanContent(req.body),css:cleanStylesheet(req.body.css),preset:req.body.preset});
+export const updatePage = (req,res) => edit(req,res,Page,{...pageFields(req.body)});
 export const renamePage = (req,res) => edit(req,res,Page,pageMeta(req.body));
 export async function duplicate(req,res) {
-  const row=await findOwned(req,Page,'+html +rules +css');
+  const row=await findOwned(req,Page,'+html +rules +css +design');
   if (row.revision!==req.body.revision) return conflict(req,Page);
-  return insert(req,res,Page,{...pageMeta(req.body),html:row.html,rules:row.rules,css:row.css,preset:row.preset,template:row.template});
+  return insert(req,res,Page,{...pageMeta(req.body),...pageFields(materialize(row)),template:row.template});
 }
 export const newBlock = (req,res) => insert(req,res,ReusableBlock,{
   name:req.body.name,kind:req.body.kind,pathKey:pathKey(req.body.kind,req.body.name),...cleanContent(req.body,true)

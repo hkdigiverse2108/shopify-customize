@@ -15,7 +15,7 @@ export async function issueTicket(email,setup=false) {
     if(await User.exists({role:'owner'}))throw Error('Owner already configured. Use reset instead.');
     update.$setOnInsert={name:'Store owner',passwordHash:await hashPassword(randomBytes(40).toString('hex'))};
   }
-  const user=await User.findOneAndUpdate({email},update,{upsert:setup,returnDocument:'after'});
+  const user=await User.findOneAndUpdate({email,scope:null},update,{upsert:setup,returnDocument:'after'});
   return user?token:null;
 }
 

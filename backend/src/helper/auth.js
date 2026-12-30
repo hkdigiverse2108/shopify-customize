@@ -10,7 +10,7 @@ export async function requireUser(req, res, next) {
 }
 
 export function requireOwner(req, res, next) {
-  if (req.user?.role !== 'owner') throw new HttpError(403, 'Only the store owner can open this area.');
+  if (!['owner','creator'].includes(req.user?.role)) throw new HttpError(403, 'Only the store owner can open this area.');
   next();
 }
 

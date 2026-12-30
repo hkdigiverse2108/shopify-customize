@@ -1,0 +1,9 @@
+.modal {
+  padding: 0; width: min(490px, 94vw); max-height: 90dvh; color: var(--ink);
+  border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--canvas); box-shadow: var(--float);
+}
+.modal::backdrop { background: var(--veil); }
+.body { padding: var(--s5); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
+.body header { display: flex; align-items: center; justify-content: space-between; }
+.body h2 { font-size: 1.1rem; font-weight: 760; }
+.modal[data-wide=true] { width:min(830px,95vw); }

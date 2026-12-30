@@ -1,3 +1,8 @@
+// Modified for BlockNest Local Studio on 29 December 2026.
+// Modified for BlockNest Store Stage 2 — product catalog.
+import { connectStore } from '../services/storefront';
+import catalogCss from '../features/store/Shop/catalog.css?raw';
+import { documentModel } from './design';
 import { sourceCommands } from './source';
 import { persistence } from './storage';
 import { createStyles } from './properties/styles';
@@ -15,6 +20,7 @@ import { actions } from './actions';
 import { canEdit } from './matching';
 
 export function attach(doc, signal, emit, onKey, snapshot) {
+  const model=documentModel(doc,snapshot?.design);
   const selection = createSelection(doc, emit, signal);
   const hidden = hiddenElements(doc);
   const history = createHistory(emit);
@@ -32,6 +38,7 @@ export function attach(doc, signal, emit, onKey, snapshot) {
   });
   function update(node) {
     sheet.update();
+    model.read();
     render();
     observer.takeRecords();
     selection.rebuild(node);
@@ -87,7 +94,7 @@ export function attach(doc, signal, emit, onKey, snapshot) {
     if (type === 'preview') {
       gestures.stop();
       editor.finish();
-      if (data && !preview) previewSource = readDocument(doc,hidden,sheet.css);
+      if (data && !preview) previewSource = serialize();
       if (!data) previewSource = '';
       preview = data;
       behavior.set(data);
@@ -104,11 +111,26 @@ export function attach(doc, signal, emit, onKey, snapshot) {
     }
     if (type==='checkpoint') return storage(type,data);
     if (preview) return;
+    if(type==='bind'){
+      const node=selection.node;
+      if(!node||data.id!==selection.id||!['accent','product','props'].includes(data.key))return;
+      const attr='data-'+data.key,old=node.getAttribute(attr);
+      const undo=()=>old===null?node.removeAttribute(attr):node.setAttribute(attr,old);
+      const redo=()=>node.setAttribute(attr,data.value);
+      redo();commit('Edit binding',node,node,undo,redo);
+      return;
+    }
     if (type==='source') return source(type);
+    if (type==='designSnapshot') return model.snapshot(storage('capture'));
     if (type==='applySource') {prepare();return source(type,data);}
     if (['capture','captureBlock','preset'].includes(type)) {
       prepare();
-      return storage(type,data);
+      const snap=storage(type,data);
+      if(type==='capture'){
+        model.read();
+        return {design:model.snapshot(snap),revision:snap.revision,html:snap.html};
+      }
+      return snap;
     }
     if (type === 'reorder') {
       const source=selection.resolve(data.source), target=selection.resolve(data.target);
@@ -145,6 +167,8 @@ export function attach(doc, signal, emit, onKey, snapshot) {
   }
 
   function start() {
+    const disconnect=connectStore(doc,catalogCss,{interactive:()=>preview,onResize:()=>selection.schedule()});
+    signal.addEventListener("abort",disconnect,{once:true});
     update(doc.querySelector('h1') || doc.querySelector('main') || doc.body);
     emit('history', history.state());
     observer.observe(doc.body, { childList: true, subtree: true, characterData: true });
@@ -168,5 +192,10 @@ export function attach(doc, signal, emit, onKey, snapshot) {
     doc.addEventListener('keydown', event => { if (!editor.key(event)) onKey(event); }, { signal });
     emit('ready', doc.title);
   }
-  return { start, dispatch, serialize: () => previewSource || readDocument(doc, hidden, sheet.css) };
+  function serialize(){
+    if(previewSource)return previewSource;
+    if(hidden.active||editor.active)return readDocument(doc,hidden,sheet.css);
+    return model.html(sheet.css,storage('activePreset'));
+  }
+  return {start,dispatch,serialize};
 }

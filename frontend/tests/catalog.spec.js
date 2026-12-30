@@ -1,3 +1,5 @@
+// Modified for BlockNest Local Studio on 29 December 2026.
+// Modified for BlockNest Store Stage 2 — product catalog.
 import { test, expect } from '@playwright/test';
 import { createServer } from 'vite';
 
@@ -47,7 +49,7 @@ test('every palette item supports insertion, cloning, removal and restoration in
       return { count, errors };
     });
     expect(results.errors).toEqual([]);
-    expect(results.count).toBe(273);
+    expect(results.count).toBe(280);
   } finally {
     await server.close();
   }

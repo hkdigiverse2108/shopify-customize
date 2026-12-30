@@ -1,3 +1,4 @@
+// Modified for BlockNest Local Studio on 29 December 2026.
 import { Schema } from 'mongoose';
 
 export function ownedRecord(fields) {
@@ -8,7 +9,7 @@ export function ownedRecord(fields) {
     pathKey: String,
     revision: { type:Number, default:1 },
     ...fields
-  }, { timestamps: true, strict: 'throw' });
+  }, { timestamps: true, minimize:false, strict: 'throw' });
   schema.index({ owner: 1, updatedAt: -1, _id: -1 });
   schema.index({ owner:1, pathKey:1 }, { unique:true, partialFilterExpression:{pathKey:{$type:'string'}} });
   return schema;

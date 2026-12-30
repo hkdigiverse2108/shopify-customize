@@ -1,8 +1,14 @@
+// Modified for BlockNest Local Studio on 29 December 2026.
+// Modified for BlockNest Store Stage 2 — product catalog.
 // Modified for BlockNest React and SEO downloads.
+import { exportCustom } from './customPreview';
 import { projectRows } from '../engine/export/routes';
 import { createSeo,siteOptions } from '../engine/export/seo';
 import { reactProject } from '../engine/export/react/project';
 import pixelRuntime from '../engine/export/pixel.js?raw';
+import checkoutSource from './checkout.js?raw';
+import shopSource from './storefront.js?raw';
+import shopStyle from '../features/store/Shop/catalog.css?raw';
 import JSZip from 'jszip';
 import { collectAssets,relativePath } from '../engine/export/assets';
 import { outputDocument,outputHtml } from '../engine/export/page';
@@ -14,7 +20,7 @@ export function download(file,name){
   a.href=url;a.download=name;document.body.append(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),30000);
 }
-export async function websiteZip({source,current,documents,all,signal,progress,react=false,options={}}) {
+export async function websiteZip({source,current,documents,all,signal,progress,react=false,options={},inspect=false}) {
   const zip=new JSZip(),warnings=new Set();
   const {rows,paths}=projectRows(current,documents.pages,all,react);
   const {base,pixel}=siteOptions(options);
@@ -46,6 +52,18 @@ export async function websiteZip({source,current,documents,all,signal,progress,r
       else warnings.add('Linked page outside this archive: '+url.pathname);
     }
     await assets.rewrite(doc,file);
+    if(doc.querySelector('section[data-store]')){
+      warnings.add('Live store components require /api/store on the same host. Connect your deployed BlockNest API.');
+      if(!react){
+        const path='assets/runtime/store.js';
+        files.file(path,"(() => {\n"+checkoutSource.replace('export function','function')+'\n'+shopSource.slice(shopSource.indexOf('export function connectStore')).replace('export function connectStore','function connectStore')+
+          '\nconnectStore(document,'+JSON.stringify(shopStyle)+');\n})();');
+        const tag=doc.createElement('script');
+        tag.setAttribute('src',relativePath(file,path));
+        tag.defer=true;doc.head.append(tag);
+      }
+    }
+    await exportCustom(doc,files,documents.api,signal);
     seo.apply(doc,file,row.title||row.name,index?{}:options);
     if(pixel){
       const tag=doc.createElement('script');
@@ -74,6 +92,7 @@ export async function websiteZip({source,current,documents,all,signal,progress,r
     'Keep the included licenses. Credit Line Awesome by Icons8 (https://icons8.com/line-awesome) and verify demo and third-party media rights before publishing.',
     'Remote sources and links still require network access.','',...warnings].join('\n');
   zip.file('README.txt',report);
+  if(inspect)return zip;
   signal.throwIfAborted();progress('Compressing the website…');
   const file=await zip.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:5}});
   signal.throwIfAborted();

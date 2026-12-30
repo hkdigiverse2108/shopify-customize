@@ -1,0 +1,7 @@
+.generate{display:grid;gap:var(--s3);font-size:var(--label)}
+.generate textarea,.tabs button{padding:var(--s3);color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:var(--radius)}
+.tabs{display:flex;gap:var(--s2);flex-wrap:wrap}
+.tabs [aria-pressed=true]{background:var(--action);color:white}
+.generate p{color:var(--subtle)}
+.generate iframe{width:100%;height:32vh;border:1px solid var(--line);background:white}
+.generate [role=alert]{color:var(--issue)}

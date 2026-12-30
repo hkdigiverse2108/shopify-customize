@@ -1,6 +1,7 @@
+/* Modified for BlockNest Local Studio on 29 December 2026. */
 .tray { height: min(32dvh, 315px); display: flex; flex-direction: column; border-top: 1px solid var(--edge); }
 .head { display: flex; align-items: center; padding: var(--s1) var(--s3); gap: var(--s3); color: var(--subtle); font-size: var(--small); }
-.head > div { width: 135px; }
+.head > div { width: min(255px,52vw); }
 .head span { flex: 1; }
 .tray > pre { background: var(--code-bg); color: var(--code-fg); margin: 0; flex: 1; overflow: auto; padding: var(--s4); font: var(--small)/1.65 var(--code-font); }
 .tray[data-wide=true] { height:70dvh; }

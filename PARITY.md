@@ -1,3 +1,46 @@
+# Website administration update
+
+Browser checks covered account creation, editor entry, owner sign-in on a separate local website, product photo upload, COD charges, orders packed and shipped, disabling COD and logout. The exported Express website opened the shipped order on a mobile viewport. The server isolation test passed for two creators and separate folders. Live Razorpay, live GitHub and Windows were not tested in this update.
+
+The following sections record historical builds. See README.md for current startup and admin instructions.
+
+# BlockNest GitHub Studio verification
+
+Updated 30 December 2026. The first section records the GitHub Studio checks. The later tables include checks from earlier versions of the same project.
+
+- The local Node launcher ran on Linux with Vite on localhost port 5173, Express on port 4000, a persistent MongoDB replica set and a separate release server on port 8081. Chromium completed private owner setup, a subsequent reset, sign-in and editor access.
+- The browser imported a MERN ZIP with a React counter, CSS, a server module and an excluded .env. The sandboxed button updated, the server file was visible in the source viewer, and no .env was exported. A second literal JSX file became an editable heading. Live JSX updated while typing.
+- An isolated GitHub API test double connected the real editor to a disposable local Git repository. Adding an existing URL, selecting the default branch, reviewing files and committing preserved a hand-written file. An identical second review showed no changes. An outside commit triggered a conflict before a further push. The test used no real GitHub account. Live GitHub login, new private repository creation, empty repository initialization and branch creation still require an account test.
+- The generated project from the test commit built and prerendered with Vite. Its Express server answered health and product requests on port 8090. The new heading and interactive imported React counter worked on both ports 8090 and 8081. Installed dependencies were reused. Both editor lockfiles passed npm ci dry runs.
+- The copyable prompt lists 280 IDs. The browser previewed its two-page example, created the pages and undid that creation. It also restored a generated ZIP into editable pages in the original workspace and undid the import. Custom block IDs and existing media depend on the original workspace. A third-party AI provider was not used in these checks.
+- On Windows, verify start.bat and connect-github.bat with your own configuration. Avoid pasting access tokens into chat. Operator credentials, test doubles and test databases are excluded from this archive.
+
+## Earlier local studio checks
+
+Modified on 29 December 2026. The historical inventory below describes earlier checkpoints. See [the setup guide](README.md) for the current behavior and [change inventory](docs/CHANGES.md) for the file list.
+
+| Phase | Available locally | Checks during development |
+| --- | --- | --- |
+| 1. Design schema and generator | Versioned page tree, existing iframe commands, migration, source viewer, React and full-stack downloads | Round-trip, duplicate, save, reopen, JSX generation, build and prerender. The downloaded frontend reached checkout through the exported Express server. |
+| 2. Products and bindings | Product images, variants, stock, visibility and seven store components | Published a face wash with two sizes and a local image. Inserted product list and details, saved and reopened them. Inspector price changes reached the open site. |
+| 3. Admin | Owner access, catalog, metrics, order details, filters, CSV, customers, low stock and payment settings | Checked signed-out redirect, owner reset and sign-in, order detail and payment settings. CSV and all filter combinations were not separately exercised. |
+| 4. Checkout | Guest and customer carts, server quotes, COD, Razorpay test integration, stock transactions and optional email jobs | Placed local COD orders, checked stored totals, changes during checkout, disabled COD, repeat submission, cancellation and simulated signed webhook retries. External payments and email delivery remain untested. |
+| 5. GitHub | App authorization, repo and branch controls, review, conflict checks, protected paths and non-forced Git updates | Local file manifest and change detection tested. No live account connected or remote commit made. |
+| 6. Publishing | Local server, release history, log and rollback | Tested red to blue after Push, a second release and rollback. Local hosting only. No remote pipeline provisioned. |
+| 7. Upload | Sanitized HTML and CSS, source ZIP checks, JS and React custom blocks with primitive props | Imported HTML and TSX together. Checked the editable heading, isolated preview, published custom block and rollback. Other source formats were not each tested in a browser. |
+| 8. AI Generate | Structured site proposals and targeted follow-up edits with preview, acceptance and undo | Tested provider response validation with fixtures, invalid responses and the unconfigured state in Chromium. No real AI model invoked. |
+
+## Reproducible checks
+
+- From backend, **npm test** passed 33 tests, including transaction and payment cases, against disposable MongoDB instances.
+- From frontend, **npm test** passed 20 tests. **npm run build** completed with bundle-size and dependency annotation warnings.
+- From frontend, **npx playwright test tests/catalog.spec.js** passed insertion, cloning, removal and restoration across 86 components, 176 sections and 18 blocks. This verifies DOM operations, not every widget interaction.
+- Additional manual and automated Chromium checks used built files served by Nginx, Node, Express and a disposable MongoDB 7 replica set. The setup guide walks through the equivalent local flow.
+- Docker Compose YAML was parsed. Docker Desktop, fresh image downloads, Windows startup scripts and upgrades of a real user database were not run here. Back up both volumes before upgrading.
+- This is a local single-store build. It has no public endpoint by default. No production credentials, customer records or demo orders are included.
+
+---
+
 # BlockNest | Editor parity and acceptance plan
 
 **Store Stage 1 · Database and owner/customer login** — [Setup and acceptance checks](docs/STORE-STAGE-1.md). Previous phases describe historical access rules. Public registration now grants customer access only.

@@ -1,5 +1,6 @@
+// Modified for BlockNest Local Studio on 29 December 2026.
 import {
-  Ellipsis, RefreshCw, Maximize, Minimize, EyeOff, ExternalLink, Sun, Moon, Layers, Download, Hand, MonitorCog, Undo2, Redo2
+  Ellipsis, LogOut, Store, RefreshCw, Maximize, Minimize, EyeOff, ExternalLink, Sun, Moon, Layers, Download, Hand, MonitorCog, Undo2, Redo2
 } from 'lucide-react';
 import { useState } from 'react';
 import { useEditor } from '../../../context/EditorContext';
@@ -8,7 +9,7 @@ import { Popover } from '../../common/Popover/Popover';
 import styles from './ViewMenu.module.css';
 
 export function ViewMenu() {
-  const { layout, page, draft, setDialog, openMedia, pageId, preview, hidden, setHidden, fullscreen, toggleFullscreen, canvas, designer, setDesigner, dirty, reloadPage } = useEditor();
+  const { openAdmin,signOut,layout, page, draft, setDialog, openMedia, pageId, preview, hidden, setHidden, fullscreen, toggleFullscreen, canvas, designer, setDesigner, dirty, reloadPage } = useEditor();
   const [theme, setTheme] = useState(() => {
     try { return localStorage.getItem('blocknest.theme') || 'auto'; } catch { return 'auto'; }
   });
@@ -19,12 +20,19 @@ export function ViewMenu() {
   }
   return <Popover trigger={props =>
     <IconButton compact icon={Ellipsis} label="View options" {...props} />}>
+    <button onClick={signOut}><LogOut size={16}/>Sign out</button>
     <button onClick={reloadPage}><RefreshCw size={16} />Reload page</button>
     {!dirty && <a href={'#preview/' + pageId} target="_blank" rel="noopener noreferrer">
       <ExternalLink size={16} />Open preview in new tab</a>}
     <button onClick={toggleFullscreen}>{fullscreen ? <Minimize size={16} /> : <Maximize size={16} />}
       {fullscreen ? 'Exit fullscreen' : 'Fullscreen'}</button>
     {!preview && <>
+      <button onClick={()=>openAdmin()}><Store size={16}/>Store admin</button>
+      <button onClick={()=>setDialog('github')}>GitHub · Add repository</button>
+      <button disabled={draft} onClick={()=>setDialog('upload')}>Upload Code</button>
+      <button disabled={draft} onClick={()=>setDialog('prompt')}>Copy AI prompt</button>
+      <button disabled={draft} onClick={()=>setDialog('generate')}>AI Generate</button>
+      <button disabled={draft} onClick={()=>setDialog('publish')}>Push website</button>
       <button aria-pressed={hidden} onClick={() => setHidden(!hidden)}><EyeOff size={16} />Show hidden elements</button>
       <button onClick={layout.navigator}><Layers size={16} />Navigator <small>Ctrl ⇧ L</small></button>
       <hr />

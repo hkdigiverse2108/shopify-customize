@@ -1,3 +1,4 @@
+// Modified for BlockNest Local Studio on 29 December 2026.
 export class ApiError extends Error {
   constructor(status, message, fields) {
     super(message);
@@ -12,6 +13,10 @@ export async function request(path, body, options = {}) {
   if (body) headers['X-BlockNest']='1';
   if (body && !upload) headers['Content-Type']='application/json';
   if (options.owner) headers['X-BlockNest-Owner']=options.owner;
+  if(path.startsWith('admin/')){
+    const page=location.hash.match(/^#(?:editor|preview)\/([a-f0-9]{24})(?:$|\?)/);
+    headers['X-BlockNest-Page']=page?.[1]||'root';
+  }
   let response;
   try {
     response = await fetch('/api/' + path, {
@@ -19,7 +24,7 @@ export async function request(path, body, options = {}) {
       credentials: 'same-origin',
       headers,
       body: upload ? body : body ? JSON.stringify(body) : undefined,
-      signal: options.signal || AbortSignal.timeout(path==='ai'?51000:upload?30000:15000)
+      signal: options.signal || AbortSignal.timeout(path.includes('projects/generate')?96000:path.includes('releases/build')?600000:path==='ai'?51000:upload?30000:15000)
     });
   } catch {
     throw new ApiError(0, 'Could not reach BlockNest. Check your connection and try again.');

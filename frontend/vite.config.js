@@ -4,22 +4,16 @@ import react from '@vitejs/plugin-react';
 
 const proxy = { '/api': { target: 'http://127.0.0.1:4000', changeOrigin: false } };
 
-// Mirror the production page check in local dev and preview servers.
+// Old builder bookmarks lead back to the editor. Each storefront owns its /admin route.
 function guard(server) {
-  server.middlewares.use(async (req,res,next)=>{
-    if(!/^\/admin(?:[/?]|$)/i.test(req.url))return next();
-    try {
-      const check=await fetch(proxy['/api'].target+'/api/admin/access',{
-        headers:{cookie:req.headers.cookie||''},redirect:'error'
-      });
-      if(check.status===204){res.setHeader('Cache-Control','no-store');return next();}
-      if(check.status===401)return res.writeHead(302,{Location:'/'}).end();
-      res.writeHead(403).end('Owner access required.');
-    }catch{res.writeHead(503).end('Account service unavailable.');}
+  server.middlewares.use((req,res,next)=>{
+    if(/^\/admin(?:[/?]|$)/i.test(req.url))return res.writeHead(302,{Location:'/'}).end();
+    next();
   });
 }
 
 export default defineConfig({
+  optimizeDeps: { include: ["@babel/parser"] },
   plugins: [react(), {name:'owner-gate',configureServer:guard,configurePreviewServer:guard}],
   build: {
     rollupOptions: {

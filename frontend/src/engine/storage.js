@@ -1,3 +1,4 @@
+// Modified for BlockNest Local Studio on 29 December 2026.
 import { readDocument } from './document';
 
 const available = new Set(['','gold-dark','marcellus']);
@@ -21,6 +22,7 @@ export function persistence(doc,selection,history,sheet,hidden,commit,initial) {
   if (initial?.preset) apply(initial.preset);
   return function storage(type,data) {
     const node=selection.node;
+    if(type==='activePreset')return preset;
     if (type==='checkpoint') return history.checkpoint(data);
     if (type==='preset') {
       if (!available.has(data) || data===preset) return;

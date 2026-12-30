@@ -1,3 +1,4 @@
+// Modified for BlockNest Local Studio on 29 December 2026.
 import { useCallback, useMemo, useEffect, useRef, useState } from 'react';
 import templates from '../features/pages/pages.json';
 import { fromStarter, validateSize } from '../services/content';
@@ -47,7 +48,8 @@ export function useDocuments(api,canvas,editing,pageId,openPage,notify) {
     return perform(async()=>{
       const snap=canvas.dispatch('capture');
       validateSize(snap?.html);
-      const {revision,...body}=snap;
+      const {revision,design}=snap;
+      const body={design};
       const row=copy ? await api('pages','POST',{...body,...copy,template:'custom'}) :
         await api('pages/'+record._id,'PUT',{...body,revision:record.revision});
       if (activePage.current!==pageId) return;

@@ -17,7 +17,7 @@ export function restoreSession() {
 }
 
 export const authenticate = (values, registering) =>
-  exclusive(() => request(registering ? 'auth/register' : 'auth/login', values));
+  exclusive(() => request(registering ? 'auth/create-account' : 'auth/login', values));
 export const signOut = () => exclusive(() => request('auth/logout', {}));
 
 export async function protectedGet(path) {

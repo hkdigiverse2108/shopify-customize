@@ -1,0 +1,40 @@
+{
+  "name": "Online store",
+  "items": [
+    {
+      "id": "store/product-list",
+      "label": "Product list",
+      "html": "<section class=\"container py-5\" data-store=\"list\" aria-label=\"Product list\">Shop products</section>"
+    },
+    {
+      "id": "store/product-detail",
+      "label": "Product details",
+      "html": "<section class=\"container py-5\" data-store=\"detail\" aria-label=\"Product details\">Product details</section>"
+    },
+    {
+      "id": "store/card",
+      "label": "Product card",
+      "html": "<section class=\"container py-4\" data-store=\"card\" aria-label=\"Product card\">Product card</section>"
+    },
+    {
+      "id": "store/price",
+      "label": "Product price",
+      "html": "<section class=\"container py-4\" data-store=\"price\" aria-label=\"Product price\">Product price</section>"
+    },
+    {
+      "id": "store/add",
+      "label": "Add to cart",
+      "html": "<section class=\"container py-4\" data-store=\"add\" aria-label=\"Add to cart\">Add to cart</section>"
+    },
+    {
+      "id": "store/cart",
+      "label": "Cart",
+      "html": "<section class=\"container py-4\" data-store=\"cart\" aria-label=\"Cart\">Cart</section>"
+    },
+    {
+      "id": "store/checkout",
+      "label": "Checkout",
+      "html": "<section class=\"container py-4\" data-store=\"checkout\" aria-label=\"Checkout\">Checkout</section>"
+    }
+  ]
+}

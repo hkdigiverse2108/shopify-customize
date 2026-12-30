@@ -1,9 +1,11 @@
+// Modified for BlockNest Local Studio on 29 December 2026.
 // Modified for BlockNest Store — Stage 1, owner and customer access.
 import { consumeTicket, mailRecovery } from '../../helper/recovery.js';
 import { User } from '../../database/index.js';
 import { hashPassword, matchesPassword, HttpError } from '../../common/index.js';
 import { openSession, revokeSession, rotateSession, setCookies, clearCookies, profile } from '../../helper/index.js';
 
+const accountScope=req=>req.app.locals.storefrontOnly&&req.website?._id!=='store'?req.website?._id||null:null;
 async function signIn(req, res, user, status) {
   await revokeSession(req.cookies);
   const session = await openSession(user._id, req.app.locals.config, user.credentialVersion);
@@ -15,7 +17,7 @@ export async function register(req, res) {
   const { name, email, password } = req.body;
   let user;
   try {
-    user = await User.create({ name, email, passwordHash: await hashPassword(password) });
+    user = await User.create({ name, email, scope:accountScope(req), role:req.createBuilder?'creator':'customer', passwordHash: await hashPassword(password) });
   } catch (error) {
     if (error.code === 11000) {
       throw new HttpError(409, 'An account already uses this email. Sign in instead.');
@@ -27,8 +29,8 @@ export async function register(req, res) {
 
 export async function login(req, res) {
   const { email, password } = req.body;
-  const user = await User.findOne({ email }).select('+passwordHash').lean();
-  if (!await matchesPassword(password, user?.passwordHash)) {
+  const user = await User.findOne({ email,scope:accountScope(req) }).select('+passwordHash').lean();
+  if (!await matchesPassword(password, user?.passwordHash) || (req.app.locals.storefrontOnly && user?.role !== 'customer')) {
     throw new HttpError(401, 'Incorrect email or password.');
   }
   await signIn(req, res, user, 200);
@@ -36,6 +38,7 @@ export async function login(req, res) {
 
 export async function refresh(req, res) {
   const session = await rotateSession(req.cookies.bn_refresh, req.app.locals.config);
+  if(req.app.locals.storefrontOnly&&(session.user.role!=='customer'||(session.user.scope||null)!==accountScope(req)))throw new HttpError(401,'Sign in on this website.');
   setCookies(res, session);
   res.json({ user: profile(session.user) });
 }

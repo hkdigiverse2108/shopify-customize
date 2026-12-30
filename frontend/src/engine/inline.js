@@ -1,3 +1,4 @@
+// Modified for BlockNest GitHub Studio on 30 December 2026.
 import { canEdit } from './matching';
 import { contents } from './undo';
 import { validLink } from '../utils/validLink';
@@ -38,6 +39,7 @@ export function inlineEditor({ doc, signal, emit, commit, update }) {
     active = null;
     savedRange = null;
     selection()?.removeAllRanges();
+    emit('inlineSource', '');
     emit('editing', false);
     if (cancel || initial === node.outerHTML) {
       undo();
@@ -72,6 +74,9 @@ export function inlineEditor({ doc, signal, emit, commit, update }) {
     const text = event.clipboardData?.getData('text/plain') || '';
     if (text.length + active.textContent.length > 32000) return emit('notice', 'Paste a shorter passage.');
     doc.execCommand('insertText', false, text);
+  }, { signal });
+  doc.addEventListener('input', () => {
+    if (active) emit('inlineSource', active.outerHTML);
   }, { signal });
   doc.addEventListener('beforeinput', event => {
     if (!active || !active.contains(event.target) || event.inputType === 'insertFromDrop') event.preventDefault();

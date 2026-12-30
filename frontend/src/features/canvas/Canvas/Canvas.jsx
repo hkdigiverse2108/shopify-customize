@@ -1,3 +1,5 @@
+// Modified for BlockNest Local Studio on 29 December 2026.
+import {overlayBlocks} from '../../../services/customPreview';
 import { SelectionTools } from '../SelectionTools/SelectionTools';
 import { useLayoutEffect, useRef, useState } from 'react';
 import { FileWarning } from 'lucide-react';
@@ -8,7 +10,7 @@ import { viewportSize } from '../devices';
 import styles from './Canvas.module.css';
 
 export function Canvas() {
-  const { canvas, preview, page, device, zoom, setPercent, openPage } = useEditor();
+  const { documents, canvas, preview, page, device, zoom, setPercent, openPage } = useEditor();
   const area = useRef(null);
   const [box, setBox] = useState({ width: 800, height: 640 });
   const { width, height, scale, percent } = viewportSize(box, device, zoom);
@@ -23,6 +25,9 @@ export function Canvas() {
     canvas.dispatch('measure');
   }, [width, height, percent, canvas.dispatch, setPercent]);
   const { phase } = canvas;
+  useLayoutEffect(()=>{
+    if(preview&&phase==='ready')return overlayBlocks(canvas,documents.api,scale);
+  },[preview,phase,documents.api,scale,page?.id]);
   useLayoutEffect(() => {
     area.current.parentElement.scrollLeft = 0;
   }, [page, device, zoom, preview]);

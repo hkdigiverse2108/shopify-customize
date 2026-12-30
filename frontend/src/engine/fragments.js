@@ -1,3 +1,6 @@
+// Modified for BlockNest Local Studio on 29 December 2026.
+// Modified for BlockNest Store Stage 2 — product catalog.
+import shop from '../features/components/catalog/shop.json';
 import { validLink } from '../utils/validLink';
 import DOMPurify from 'dompurify';
 import components from '../features/components/markup/components.json';
@@ -7,7 +10,7 @@ import blocks from '../features/components/markup/blocks.json';
 const sections = import.meta.glob('../features/components/markup/sections/*.json', { eager: true, import: 'default' });
 const Sections = Object.assign({}, ...Object.values(sections).map(group => group.entries));
 
-const templates = { Components: components.entries, Blocks: blocks.entries, Sections };
+const templates = { Components: {...components.entries,...Object.fromEntries(shop.items.map(item=>[item.id,item.html]))}, Blocks: blocks.entries, Sections };
 // DOMPurify creates a body wrapper internally, the returned fragment only contains its children.
 const editableTags = 'body p div span strong em b i u a br s small sub sup mark code pre blockquote h1 h2 h3 h4 h5 h6 ol ul li hr'.split(' ');
 

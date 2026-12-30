@@ -4,6 +4,7 @@ dist/
 .env.*
 !.env.example
 uploads/
+.local/
 playwright-report/
 test-results/
 *.log

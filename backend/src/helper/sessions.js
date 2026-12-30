@@ -32,7 +32,7 @@ export async function currentUser(access) {
   const now = new Date();
   const session = await Session.findOne({
     accessHash: digest(access), accessUntil: { $gt: now }, expiresAt: { $gt: now }
-  }).populate('user', 'name email role credentialVersion').lean();
+  }).populate('user', 'name email role scope credentialVersion').lean();
   return validVersion(session) ? session.user : null;
 }
 
@@ -44,7 +44,7 @@ export async function rotateSession(refresh, config) {
   const session = await Session.findOneAndUpdate({
     refreshHash: digest(refresh), expiresAt: { $gt: new Date() }
   }, { $set: { ...tokens.hashes, accessUntil: new Date(Date.now() + config.accessMs) } },
-  { returnDocument: 'after' }).populate('user', 'name email role credentialVersion').lean();
+  { returnDocument: 'after' }).populate('user', 'name email role scope credentialVersion').lean();
   if (!validVersion(session)) throw expired;
   return { ...tokens, user: session.user, expiresAt: session.expiresAt };
 }

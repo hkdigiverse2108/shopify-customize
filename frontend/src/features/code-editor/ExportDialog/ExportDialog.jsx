@@ -1,4 +1,6 @@
+// Modified for BlockNest Local Studio on 29 December 2026.
 // Modified for BlockNest React and SEO downloads.
+import {project,downloadFull} from '../../../services/project';
 import { PublishSettings } from '../PublishSettings/PublishSettings';
 import { useState, useRef, useEffect, useMemo } from 'react';
 import { Atom, Copy, Download, FileArchive, FileCode, Play } from 'lucide-react';
@@ -12,7 +14,8 @@ import styles from './ExportDialog.module.css';
 
 const formats=[{name:'ZIP',icon:FileArchive},{name:'React',icon:Atom},{name:'HTML',icon:FileCode},{name:'Preview',icon:Play}];
 export default function ExportDialog({close}) {
-  const {canvas,page,documents}=useEditor();
+  const ctx=useEditor();
+  const {canvas,page,documents}=ctx;
   const [source]=useState(()=>canvas.serialize());
   const [format,setFormat]=useState('ZIP'),[all,setAll]=useState(false),[run,setRun]=useState(false);
   const [status,setStatus]=useState(''),[error,setError]=useState(''),[result,setResult]=useState(null);
@@ -35,6 +38,11 @@ export default function ExportDialog({close}) {
   async function copy(){
     try{await navigator.clipboard.writeText(output.html);setError('');setStatus('HTML copied.');}
     catch{setError('Clipboard unavailable. Select and copy the HTML below.');}
+  }
+  async function full(){
+   const job=new AbortController();controller.current=job;setError('');setStatus('Preparing full-stack project…');
+   try{await downloadFull(await project(ctx,job.signal,all,options));setStatus('Full-stack project ready.');}
+   catch(e){setError(e.message);}finally{controller.current=null;}
   }
   async function bundle(){
     if(controller.current)return;
@@ -76,6 +84,7 @@ export default function ExportDialog({close}) {
       {result.warnings.map(note=><p key={note}>{note}</p>)}</details>}
     <footer className={styles.actions}>
       <Button variant="secondary" onClick={close}>{busy?'Cancel':'Close'}</Button>
+      {react&&<Button disabled={busy} variant="secondary" onClick={full}>Download full stack</Button>}
       {format==='HTML' && <Button variant="secondary" disabled={!!output.error} onClick={copy}><Copy size={16}/> Copy HTML</Button>}
       {format!=='Preview' && <Button disabled={busy||!!output.error}
         onClick={bundleMode?bundle:()=>download(new Blob([output.html],{type:'text/html'}),name)}>

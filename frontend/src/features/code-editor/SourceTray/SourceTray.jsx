@@ -1,3 +1,4 @@
+// Modified for BlockNest Local Studio on 29 December 2026.
 import { lazy, Suspense, useMemo, useState, useRef, useEffect } from 'react';
 import { X, Maximize2, Minimize2 } from 'lucide-react';
 import { IconButton } from '../../../components/common/IconButton/IconButton';
@@ -6,11 +7,13 @@ import { useEditor } from '../../../context/EditorContext';
 import { applyCode } from '../../../services/tools';
 import styles from './SourceTray.module.css';
 
+const CodeView=lazy(()=>import('../../studio/CodeView/CodeView'));
 const CodeEditor=lazy(()=>import('../CodeEditor/CodeEditor'));
 export function SourceTray() {
-  const { canvas,setTray,documents,notify,draft,setDraft }=useEditor();
-  const [tab,setTab]=useState('HTML');
+  const { tray,canvas,setTray,documents,notify,draft,setDraft }=useEditor();
+  const [tab,setTab]=useState(tray==='generated'?'React / Node':'HTML');
   const [edit,setEdit]=useState(null);
+  useEffect(()=>{if(tray==='generated')setTab('React / Node');},[tray]);
   const [full,setFull]=useState(false);
   const [error,setError]=useState('');
   const [busy,setBusy]=useState(false);
@@ -45,18 +48,18 @@ export function SourceTray() {
   }
   return <section className={styles.tray} data-wide={full} aria-label="Source tray">
     <div className={styles.head}>
-      <Tabs label="Source type" items={[{name:'HTML'},{name:'CSS'}]} selected={tab}
+      <Tabs label="Source type" items={[{name:'HTML'},{name:'CSS'},{name:'React / Node'}]} selected={tab}
         onChange={t=>{if(t!==tab && reset())setTab(t);}}/>
       <span>{edit?(tab==='HTML'?'Page markup · styles managed separately':'Custom page CSS · styles and @media rules'):
-        tab==='CSS'?'Computed properties':'Page source'}</span>
+        tab==='React / Node'?'Generated files':tab==='CSS'?'Computed properties':'Page source'}</span>
       {edit && <button className={styles.cancel} onClick={reset}>Cancel</button>}
-      <button className={styles.apply} disabled={busy||canvas.phase!=='ready'} onClick={edit?apply:start}>
+      <button hidden={tab==='React / Node'} className={styles.apply} disabled={busy||canvas.phase!=='ready'} onClick={edit?apply:start}>
         {busy?'Checking…':(edit?'Apply ':'Edit ')+tab}</button>
       <IconButton compact label={full?'Shrink source':'Expand source'} icon={full?Minimize2:Maximize2} onClick={()=>setFull(!full)}/>
       <IconButton compact label="Close source" icon={X} disabled={busy} onClick={()=>setTray(false)}/>
     </div>
     {error && <p role="alert" className={styles.error}>{error}</p>}
-    {edit?<Suspense fallback={<p>Loading editor…</p>}>
+    {tab==="React / Node"?<Suspense fallback="Generating…"><CodeView/></Suspense>:edit?<Suspense fallback={<p>Loading editor…</p>}>
       <CodeEditor language={tab} initial={edit.initial} focusText={tab==='HTML'?element:null}
         onChange={text=>{setEdit({...edit,text});setDraft(text!==edit.initial);}} apply={apply} busy={busy}/>
       </Suspense>:<pre tabIndex={0}>{tab==='CSS'?css:pos<0?source:<>{source.slice(0,pos)}<mark ref={marker}>{element}</mark>{source.slice(pos+element.length)}</>}</pre>}

@@ -1,3 +1,5 @@
+// Modified for BlockNest Local Studio on 29 December 2026.
+import {decodeDesign} from '../design/pages.js';
 import { pagePresets, reusableKinds, folderAreas } from '../common/enum.js';
 import templates from '../common/templates.json' with {type:'json'};
 import { z } from 'zod';
@@ -17,9 +19,9 @@ const rule = z.strictObject({
   owner:z.string().max(100).regex(/^$|^-?[a-zA-Z_][\w-]*$/)
 });
 const content = { html:z.string().min(1), rules:z.array(rule).max(4000).default([]) };
-const pageBody = {...content,css:z.string().max(131072).default(''),preset:z.enum(pagePresets).default('')};
-export const createPage = z.strictObject({...pageMeta,...pageBody,template:z.enum([...templates,'custom'])});
-export const savePage = z.strictObject({...pageBody,revision});
+const pageBody = {nodeIds:z.array(z.string().regex(/^[a-zA-Z0-9_-]{1,64}$/)).max(45000).optional(),...content,css:z.string().max(131072).default(''),preset:z.enum(pagePresets).default('')};
+export const createPage = z.preprocess(decodeDesign,z.strictObject({...pageMeta,...pageBody,template:z.enum([...templates,'custom'])}));
+export const savePage = z.preprocess(decodeDesign,z.strictObject({...pageBody,revision}));
 export const editPage = z.strictObject({...pageMeta,revision});
 export const createBlock = z.strictObject({name,kind:z.enum(reusableKinds),...content});
 export const editBlock = z.strictObject({name,revision});

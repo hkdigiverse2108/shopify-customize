@@ -81,6 +81,15 @@ export function useEditorState(pageId, preview, routeGuard,owner) {
   const editing = useEditing(canvas, pageId, preview, notify, layout, hidden, setHidden, routeGuard,draft);
   const documents=useDocuments(api,canvas,editing,pageId,openPage,notify);
   const {page}=documents;
+  async function openAdmin(section=''){
+    const target=window.open('about:blank','_blank');
+    if(!target)return notify('Allow pop-ups to open this website’s admin.',true);
+    target.opener=null;
+    try{
+      const {adminUrl}=await api('admin/releases');
+      target.location.replace(adminUrl+(section?'#'+section:''));
+    }catch(e){target.close();notify(e.message,true);}
+  }
   useEffect(() => {
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
@@ -111,7 +120,7 @@ export function useEditorState(pageId, preview, routeGuard,owner) {
     setZoom(0);
   }
   return {
-    ...editing, ...mediaState, expired,setExpired,draft,setDraft, documents, pageId, page, preview, layout, canvas, openPage, inspect, tray, setTray, device, chooseDevice,
+    ...editing, ...mediaState, openAdmin,expired,setExpired,draft,setDraft, documents, pageId, page, preview, layout, canvas, openPage, inspect, tray, setTray, device, chooseDevice,
     percent, setPercent, zoom, setZoom, hidden, setHidden, fullscreen, toggleFullscreen,
     toast, setToast, notify, propertyTab, setPropertyTab
   };

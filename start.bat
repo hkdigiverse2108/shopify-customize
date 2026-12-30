@@ -1,9 +1,12 @@
 @echo off
+rem Modified for BlockNest GitHub Studio. Node and Vite are the Windows default.
 setlocal
 cd /d "%~dp0"
-docker compose up --build
+where node >nul 2>&1
 if errorlevel 1 (
-  echo Check that Docker Desktop is running with Linux containers enabled.
+  echo Install Node.js 24 with npm and open this file again.
   pause
   exit /b 1
 )
+node scripts\local.mjs
+if errorlevel 1 pause

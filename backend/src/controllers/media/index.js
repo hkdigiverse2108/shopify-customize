@@ -1,8 +1,10 @@
+// Modified for BlockNest Local Studio on 29 December 2026.
+// Modified for BlockNest Store Stage 2 — product catalog.
 import multer from 'multer';
 import { randomBytes } from 'node:crypto';
 import { join } from 'node:path';
 import { writeFile, unlink, readFile, constants } from 'node:fs/promises';
-import { Media } from '../../database/index.js';
+import { Media, Product } from '../../database/index.js';
 import { HttpError } from '../../common/index.js';
 import { decodeImage, edit, conflict, findOwned, owned, pathKey } from '../../helper/index.js';
 
@@ -36,6 +38,9 @@ export async function createMedia(req,res) {
 }
 export async function serveMedia(req,res) {
   const record=await findOwned(req,Media,'+storageKey');
+  return sendImage(req,res,record);
+}
+export async function sendImage(req,res,record) {
   const data=await readFile(path(req,record.storageKey),{flag:constants.O_RDONLY|constants.O_NOFOLLOW}).catch(()=>null);
   if (!data) throw new HttpError(404,'Image unavailable.');
   res.type('image/webp').set('Content-Disposition','inline; filename="image.webp"').send(data);
@@ -46,6 +51,7 @@ export function renameMedia(req,res) {
   return edit(req,res,Media,{name,folder,pathKey:pathKey(folder,name)});
 }
 export async function removeMedia(req,res) {
+  if(await Product.exists({owner:req.user._id,archived:false,images:req.params.id}))throw new HttpError(409,'Remove this image from its product first.');
   const record=await Media.findOneAndDelete({...owned(req),revision:req.body.revision}).select('+storageKey');
   if (!record) return conflict(req,Media);
   await unlink(path(req,record.storageKey)).catch(error=>{if(error.code!=='ENOENT') throw error;});

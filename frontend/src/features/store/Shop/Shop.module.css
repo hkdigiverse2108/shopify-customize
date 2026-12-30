@@ -1,0 +1,4 @@
+.shop { max-width:1220px; margin:auto; padding:var(--s7) 5% var(--s10); }
+.shop header { display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--line); padding-bottom:var(--s5); margin-bottom:var(--s10); }
+.shop a { color:var(--ink); font-size:var(--label); }
+.shop a:first-child { font:800 1.6rem var(--heading); letter-spacing:-.04em; }

@@ -1,3 +1,4 @@
+// Modified for BlockNest Local Studio on 29 December 2026.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
@@ -14,7 +15,7 @@ test('Responses API sends only the explicit prompt, and reads message output',as
   const result=await generateFragment(config,'create a hero',async(url,request)=>{
     assert.equal(url,'https://api.openai.com/v1/responses');
     const body=JSON.parse(request.body);
-    assert.equal(body.model,'gpt-6.1-terra');
+    assert.equal(body.model,'gpt-5-mini');
     assert.equal(body.input,'create a hero');assert.equal(body.store,false);
     assert.equal(request.headers.Authorization,'Bearer '+config.aiKey);
     assert.equal(request.redirect,'error');

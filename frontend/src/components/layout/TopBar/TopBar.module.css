@@ -1,3 +1,4 @@
+/* Modified for BlockNest Local Studio on 29 December 2026. */
 .bar, .group, .brand, .history, .preview, .page { display: flex; align-items: center; }
 .bar {
   position: relative; height: var(--bar); padding: 0 var(--s4); flex: none;
@@ -34,3 +35,24 @@
 .dirty { flex: none; width: 7px; height: 7px; background: var(--action); border-radius: var(--pill); }
 @media (max-width: 380px) { .page { max-width: 62px; } }
 @media (max-width: 1200px) { .export { display: none; } }
+.studio,.push{display:flex;align-items:center;gap:4px}
+.push{font-size:var(--label);border:1px solid var(--edge);border-radius:var(--radius-sm);padding:7px 10px;background:var(--soft);font-weight:650;color:var(--ink)}
+.push:hover{color:var(--accent)}
+ .github,.upload{height:34px;padding:0 var(--s2);display:inline-flex;align-items:center;justify-content:center;gap:var(--s1);color:var(--ink);border:1px solid transparent;background:transparent;font:620 var(--ui) var(--body);border-radius:var(--radius-sm);white-space:nowrap}
+.github{background:var(--soft);border-color:var(--line)}
+.github:hover,.upload:hover{background:var(--hover-ui);border-color:var(--line-hover)}
+.push{height:34px;white-space:nowrap}
+@media(max-width:1430px){.upload span{display:none}.group{gap:var(--s1)}.page{max-width:110px}}
+@media(max-width:1190px){.history{display:none}}
+@media(max-width:930px){.studio{display:none}}
+@media(max-width:720px){.publish{display:none}}
+@media(max-width:540px){.github span{display:none}.github{width:32px;padding:0}.page{max-width:80px}}
+@media(max-width:400px){.page{max-width:50px}.brand{display:none}}
+.prompt,.store{display:flex;align-items:center;justify-content:center;gap:var(--s1);height:34px;border-radius:var(--radius-sm);font:620 var(--ui) var(--body);white-space:nowrap;padding:0 var(--s2);background:var(--tint);color:var(--accent);border:1px solid transparent}
+.store{color:var(--ink);border-color:var(--line);background:var(--soft)}
+.prompt:hover,.store:hover{border-color:var(--accent)}
+@media(max-width:1590px){.upload span{display:none}.group{gap:3px}.page{max-width:92px}}
+@media(max-width:1280px){.store span,.brand span,.history,.export{display:none}.prompt,.store,.upload,.github{padding:0 6px}}
+@media(max-width:1030px){.prompt span,.push{display:none}}
+@media(max-width:530px){.store{padding:0 4px}}
+@media(max-width:380px){.store{display:none}}

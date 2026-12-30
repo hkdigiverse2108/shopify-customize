@@ -1,3 +1,5 @@
+// Modified for BlockNest Local Studio on 29 December 2026.
+import {customItem} from '../../../services/imports';
 import previews from '../catalog/previews.json';
 import { useEffect, useState } from 'react';
 import {
@@ -25,7 +27,13 @@ export function Library({ picker = false, initial = 'Components', onPick }) {
   const [retry,setRetry]=useState(0);
   const reusable=type==='Reusable';
   const browse=type==='Styles';
-  const source=reusable?Object.fromEntries(['block','section'].map(kind=>[kind==='block'?'Blocks':'Sections',
+  const [custom,setCustom]=useState([]);
+  useEffect(()=>{
+    const fetchCustom=()=>documents.api('admin/custom').then(r=>setCustom(r.items)).catch(()=>{});
+    fetchCustom();window.addEventListener('custom-library',fetchCustom);
+    return ()=>window.removeEventListener('custom-library',fetchCustom);
+  },[documents.api]);
+  const source=type==='Custom Blocks'?{Imported:custom.map(row=>[row._id,row.name,row])}:reusable?Object.fromEntries(['block','section'].map(kind=>[kind==='block'?'Blocks':'Sections',
     documents.blocks.filter(v=>v.kind===kind).map(v=>[v._id,v.name,v])])):catalog[type];
   useEffect(()=>{
     if (!reusable) return;
@@ -57,7 +65,7 @@ export function Library({ picker = false, initial = 'Components', onPick }) {
   return <div className={styles.library} data-picker={picker}>
     <div className={styles.tools}>
       <select value={type} aria-label="Library category" onChange={e => { setExpanded(null); setQuery(''); setType(e.target.value); }}>
-        {[...Object.keys(catalog),'Reusable'].filter(key => !picker || key !== 'Styles').map(key => <option key={key}>{key}</option>)}
+        {[...Object.keys(catalog),'Custom Blocks','Reusable'].filter(key => !picker || key !== 'Styles').map(key => <option key={key}>{key}</option>)}
       </select>
       <Input icon={Search} type="search" name="items" aria-label="Search library" value={query}
         onChange={e => setQuery(e.target.value)} maxLength={80} placeholder={'Search ' + type.toLowerCase()} />
@@ -72,7 +80,7 @@ export function Library({ picker = false, initial = 'Components', onPick }) {
     {groups.map(([name, entries], i) =>
       <Accordion key={type + name + !!query + expanded} label={name} count={entries.length} initial={!!query || (expanded ?? (i === 0 || reusable))}>
         <ul>{entries.map(([id, label,row]) => {
-          const saved=cache[id];
+          const saved=type==='Custom Blocks'?customItem(row):cache[id];
           const item = { type:reusable?(row.kind==='block'?'Blocks':'Sections'):type, id, label, saved };
           const thumbnail=previews[type.toLowerCase()+'/'+id];
           const unavailable=browse && !['base/gold-dark','base/marcellus'].includes(id);

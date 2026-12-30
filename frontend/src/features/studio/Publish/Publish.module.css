@@ -1,0 +1,30 @@
+/* Modified for BlockNest GitHub Studio on 30 December 2026. */
+.panel,.panel fieldset,.setup{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s3);padding:0;border:0;margin:0;min-width:0;font-size:var(--label)}
+.row,.inline,.result,.user,.title,.check,.mode,.tabs,.pair span{display:flex;align-items:center;gap:var(--s2)}
+.row,.result{flex-wrap:wrap;justify-content:space-between}
+.user{margin-right:auto}
+.user span{width:8px;height:8px;background:var(--ok);border-radius:var(--pill)}
+.row button,.mode button,.tabs button{border:0;color:var(--subtle);font:600 var(--caption) var(--body);padding:var(--s2);background:transparent;border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;gap:var(--s2)}
+.row button:hover,.mode button:hover{color:var(--accent)}
+.tabs,.setup,.result,.files,.logs{border:1px solid var(--line);border-radius:var(--radius);padding:var(--s3);background:var(--soft)}
+.tabs{padding:var(--s1)}
+.tabs button{flex:1;font-size:var(--label)}
+.tabs button[aria-pressed=true]{background:var(--canvas);color:var(--accent);box-shadow:var(--field-shadow)}
+.mode button[aria-pressed=true],.result{background:var(--tint);color:var(--accent)}
+.inline{align-items:flex-end}
+.inline>div{flex:1;min-width:0}
+.inline>button{min-height:var(--control-height)}
+.pair{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:var(--s3)}
+.pair label{display:grid;gap:var(--s2);font-weight:600;min-width:0}
+.panel select{padding:var(--s3);font:inherit;min-width:0;color:var(--ink);background:var(--canvas);border-radius:var(--radius);border:1px solid var(--line)}
+.panel summary{cursor:pointer;font-weight:650;padding:var(--s1) 0}
+.panel p,.panel small{line-height:1.6;color:var(--subtle);margin:0}
+.panel [role=alert],.remove{color:var(--issue)}
+.files{max-height:32vh;overflow:auto;overflow-wrap:anywhere;font:var(--caption)/1.7 monospace}
+.title,.result{overflow-wrap:anywhere}
+@media(max-width:620px){.inline,.pair{display:grid;grid-template-columns:minmax(0,1fr)}.mode,.tabs{flex-wrap:wrap}}
+
+.steps{margin:0;padding-left:var(--s4);line-height:1.65;color:var(--subtle)}
+.steps li+li{margin-top:var(--s2)}
+.steps strong,.steps code{color:var(--ink)}
+.steps a,.result a{color:var(--accent);font-weight:650}

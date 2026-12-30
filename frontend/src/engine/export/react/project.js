@@ -1,3 +1,8 @@
+// Modified for BlockNest Local Studio on 29 December 2026.
+// Modified for BlockNest Store Stage 2 — product catalog.
+import checkout from '../../../services/checkout.js?raw';
+import store from '../../../services/storefront.js?raw';
+import shopCss from '../../../features/store/Shop/catalog.css?raw';
 import { jsx } from './jsx';
 import buildScript from './build.txt?raw';
 import main from './main.txt?raw';
@@ -41,6 +46,7 @@ function components(zip,doc,name){
 
 export function reactProject(zip){
   const pages=[];
+  let live=false;
   function page(doc,file){
     const name='Page'+(pages.length+1)+pascal(file.replace(/\.html$/,''));
     const scripts=[];
@@ -48,6 +54,7 @@ export function reactProject(zip){
       scripts.push({src:script.getAttribute('src'),pixel:script.dataset.pixel});
       script.remove();
     }
+    if(doc.querySelector('section[data-store]'))live=true;
     components(zip,doc,name);
     pages.push({name,file,scripts});
     doc.body.replaceChildren();
@@ -72,9 +79,16 @@ export function reactProject(zip){
     zip.file('src/render.jsx',pages.map(({name})=>"import "+name+" from './pages/"+name+"/"+name+".jsx';").join('\n')+
       '\n\nexport const components = { '+pages.map(p=>p.name).join(', ')+' };\n');
     zip.file('scripts/build.mjs',buildScript);
-    zip.file('vite.config.js',config);
+    if(live){
+      zip.file('src/services/storefront.js',store);
+      zip.file('src/services/checkout.js',checkout);
+      zip.file('src/styles/catalog.css',shopCss);
+    }
+    const proxy="  server: {proxy:{'/api':process.env.BLOCKNEST_API || 'http://127.0.0.1:4000'}},\n";
+    zip.file('vite.config.js',live?config.replace('  build: {',proxy+'  build: {'):config);
     zip.file('src/main.jsx',main);
-    zip.file('src/App/App.jsx',app);
+    const storeImports="import {connectStore} from '../services/storefront.js';\nimport catalogCss from '../styles/catalog.css?raw';\n";
+    zip.file('src/App/App.jsx',live?storeImports+app.replace('  return <Page', '  useEffect(() => connectStore(document,catalogCss), []);\n  return <Page'):app);
     zip.file('src/services/widgets.js',widgets);
     zip.file('.gitignore','node_modules/\ndist/\n.render/\n.env*\n');
     zip.file('README.md',[
@@ -82,6 +96,9 @@ export function reactProject(zip){
       'Use Node.js 22.14+ or 24. From this folder run npm install, then npm run dev.',
       'Run npm run build to prerender every route. Use npm run preview to check the production site.',
       'Publish only dist/ at the site root. Keep license and attribution notices with your deployment.','',
+      ...(live?['## Live products','',
+        'Run the Node launcher on port 4000 for the local Vite proxy. In production forward /api/store to your BlockNest API on the same domain.',
+        'The project uses published products only. Keep private credentials and admin routes off the public export.','']:[]),
       '## Edit the website','',
       ...pages.map(p=>'- '+p.file+' → src/pages/'+p.name+'/'+p.name+'.jsx'),
       '', 'Each page imports its editable sections from components/. Each section pairs a JSX file with a CSS Module for local rules and print styling.',

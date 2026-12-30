@@ -1,3 +1,4 @@
+// Modified for BlockNest Local Studio on 29 December 2026.
 // Modified for BlockNest Store — Stage 1, owner and customer access.
 import { Router, json } from 'express';
 import { toolRouter } from './tools.js';
@@ -19,7 +20,7 @@ export function libraryRouter() {
   });
   router.get('/media/:id/content',limitRequests(600,60000),media.serveMedia);
   router.get('/openverse/:imageId/thumbnail',limitRequests(180,60000),openverseController.thumbnail);
-  router.use(limitRequests(300,60000),json({limit:'4mb',inflate:false}));
+  router.use(limitRequests(300,60000),json({limit:'10mb',inflate:false}));
   router.get('/library',library.overview);
   router.get('/pages',library.list(Page));
   router.get('/pages/:id',library.getContent(Page));

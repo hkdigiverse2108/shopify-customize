@@ -1,3 +1,4 @@
+// Modified for BlockNest Local Studio on 29 December 2026.
 import { accepts } from './placement';
 import { readDocument } from './document';
 import { uniqueIds } from './fragments';
@@ -52,7 +53,7 @@ export function sourceCommands(doc,selection,history,sheet,hidden,commit) {
     return {html:readDocument(doc,hidden,'',true),css:sheet.custom,element:selection.node?.outerHTML||'',
       revision:history.state().revision,id:selection.id};
   }
-  function apply({mode,source,revision,id}) {
+  function apply({mode,source,revision,id,css}) {
     check(revision===history.state().revision,'The page changed. Reopen the editor before applying.');
     const node=selection.node;
     if (mode==='css') {
@@ -65,7 +66,9 @@ export function sourceCommands(doc,selection,history,sheet,hidden,commit) {
       const parsed=new DOMParser().parseFromString(source,'text/html');
       checked(parsed);
       check(parsed.head.querySelector('link#landing-css[href="/landing/css/style.bundle.css"]'),'Keep the Landing stylesheet.');
-      const undo=snapshot(doc), redo=snapshot(doc,parsed);
+      const previous=sheet.custom,restore=snapshot(doc),applyPage=snapshot(doc,parsed);
+      const undo=()=>{restore();sheet.custom=previous;};
+      const redo=()=>{applyPage();if(css!==undefined)sheet.custom=css;};
       try {redo();} catch(err){undo();throw err;}
       const next=(node?.id && doc.getElementById(node.id))||doc.querySelector('h1,main')||doc.body;
       commit('Edit page HTML',node,next,undo,redo);

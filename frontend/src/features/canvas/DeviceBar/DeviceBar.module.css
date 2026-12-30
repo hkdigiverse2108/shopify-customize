@@ -1,11 +1,12 @@
+/* Modified for BlockNest Local Studio on 29 December 2026. */
 .devices {
-  position: absolute; left: 50%; transform: translateX(-50%);
+  position: relative; flex: none;
   display: flex; align-items: center; gap: var(--s1);
   border-radius: var(--radius); padding: 3px; background: var(--soft);
 }
 .devices button[aria-pressed="true"] { background: var(--canvas); box-shadow: var(--faint-shadow); }
 .mobile { display: none; }
-@media (max-width: 880px) {
+@media (max-width: 1190px) {
   .devices { display: none; }
   .mobile { display: block; margin-left: auto; }
 }

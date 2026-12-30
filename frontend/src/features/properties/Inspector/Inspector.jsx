@@ -1,3 +1,5 @@
+// Modified for BlockNest Local Studio on 29 December 2026.
+import { Bindings } from '../../studio/Bindings/Bindings';
 import { useMemo, useState } from 'react';
 import { ArrowUp, Box, Heading, MousePointerClick, Play, ExternalLink } from 'lucide-react';
 import { Accordion } from '../../../components/common/Accordion/Accordion';
@@ -51,6 +53,7 @@ export function Inspector() {
       </div>
     </div>
     <div role="tabpanel" aria-label={propertyTab} key={node.id+propertyTab}>
+      {node.attrs.some(([k])=>['data-store','data-custom'].includes(k))&&<Bindings node={node} key={node.id}/>}
       {!node.visible && <p className={styles.note}>Hidden at this width. Use View options to reveal hidden elements.</p>}
       {style && <StyleTools {...{view,setView,context,model,setContext}} />}
       {style && view === 'Rules' && <CssRules key={model.css + JSON.stringify(context)} css={model.css} send={send} />}

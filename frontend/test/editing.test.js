@@ -1,3 +1,5 @@
+// Modified for BlockNest Local Studio on 29 December 2026.
+// Modified for BlockNest Store Stage 2 — product catalog.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
@@ -75,7 +77,7 @@ test('drop rules protect structural parents, links, forms and descendants', () =
   assert.equal(accepts(node('div'), {...node('div'), contains: () => true}),false);
 });
 
-test('all 273 catalog keys resolve to inert insertion templates', () => {
+test('original 273 catalog keys resolve to inert insertion templates', () => {
   const base = new URL('../src/features/components/', import.meta.url);
   const json = path => JSON.parse(readFileSync(new URL(path, base), 'utf8'));
   const sections = readdirSync(new URL('markup/sections/', base)).map(file => json('markup/sections/' + file).entries);
@@ -93,4 +95,13 @@ test('all 273 catalog keys resolve to inert insertion templates', () => {
     }
   }
   assert.equal(count, 273);
+});
+
+test('store components save markers without embedded catalog data or scripts',()=>{
+  const {items}=JSON.parse(readFileSync(new URL('../src/features/components/catalog/shop.json',import.meta.url),'utf8'));
+  assert.equal(items.length,7);
+  for(const [i,item] of items.entries()){
+    assert.ok(item.html.includes('data-store="'+['list','detail','card','price','add','cart','checkout'][i]+'"'));
+    assert.doesNotMatch(item.html,/<script|on\w+=|pricePaise|stock|<img/i);
+  }
 });

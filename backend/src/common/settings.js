@@ -1,3 +1,4 @@
+// Modified for BlockNest Local Studio on 29 December 2026.
 // Modified for BlockNest Store — Stage 1, owner and customer access.
 import { z } from 'zod';
 import { resolve } from 'node:path';
@@ -11,7 +12,7 @@ const environment = z.object({
   RESEND_API_KEY: z.string().trim().max(512).default(''),
   MAIL_FROM: z.union([z.literal(''), z.string().email()]).default(''),
   OPENAI_API_KEY: z.string().trim().max(1024).default(''),
-  OPENAI_MODEL: z.string().regex(/^[a-zA-Z0-9._-]{1,100}$/).default('gpt-6.1-terra'),
+  OPENAI_MODEL: z.string().regex(/^[a-zA-Z0-9._-]{1,100}$/).default('gpt-5-mini'),
   PORT: z.coerce.number().int().min(1).max(65535).default(4000),
   MONGODB_URI: z.string().regex(/^mongodb(?:\+srv)?:\/\/[^\s]+$/).default('mongodb://127.0.0.1:27017/blocknest'),
   UPLOAD_DIR: z.string().trim().min(1).default('./uploads'),

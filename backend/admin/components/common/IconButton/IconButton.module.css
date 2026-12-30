@@ -1,0 +1,19 @@
+.outline, .plain, .compact {
+  display: inline-grid;
+  place-items: center;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  color: var(--subtle);
+  width: var(--s9);
+  height: var(--s9);
+  padding: 0;
+  flex: none;
+}
+.outline { border-color: var(--line); color: var(--ink); }
+.outline:hover, .plain:hover { background: var(--soft); color: var(--accent); }
+
+.compact { width: var(--s8); height: var(--s8); border-radius: var(--radius-sm); }
+.compact:enabled:hover { background: var(--hover-ui); color: var(--ink); }
+.compact[aria-pressed="true"] { color: var(--accent); background: var(--tint); }
+.compact:disabled { opacity: .42; cursor: not-allowed; }

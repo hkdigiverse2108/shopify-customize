@@ -48,8 +48,8 @@ export function AuthForm({ registering, onSuccess, notice }) {
     <div className={styles.wrapper}>
       <h1>{registering ? 'Create your account' : 'Welcome back'}</h1>
       <p className={styles.subtitle}>{registering
-        ? 'Create a customer account for this store.'
-        : 'Sign in to your customer or store owner account.'}</p>
+        ? 'Create your BlockNest account to start building websites.'
+        : 'Sign in to open your BlockNest editor.'}</p>
       <form onSubmit={submit} onChange={edit} noValidate aria-busy={busy}>
         {message && <p className={styles.alert} role="alert">{message}</p>}
         {registering && <Input name="name" label="Full name" placeholder="Your name" icon={UserRound}
@@ -72,7 +72,7 @@ export function AuthForm({ registering, onSuccess, notice }) {
       </form>
       {!registering && <p className={styles.switch}><a href="#forgot">Forgot password?</a></p>}
       <p className={styles.switch}>
-        {registering ? 'Already have an account?' : 'New customer?'}{' '}
+        {registering ? 'Already have an account?' : 'New to BlockNest?'}{' '}
         <a href={registering ? '#login' : '#register'} onClick={event => busy && event.preventDefault()}>
           {registering ? 'Sign in' : 'Create an account'}
         </a>
