@@ -1,4 +1,5 @@
 // Modified for BlockNest Local Studio on 29 December 2026.
+import {companyRoutes} from '../store/company.js';
 import {builderSite} from '../store/sites.js';
 import {projectRoutes} from '../design/projects.js';
 import {customRouter} from '../release/custom.js';
@@ -31,6 +32,7 @@ export function apiRouter() {
   router.use('/preview/:pageRef',preview);
   router.get('/admin/access',adminController.access);
   ownerStore(router);
+  router.use('/admin/companies',companyRoutes(true));
   router.use('/admin/projects',projectRoutes());
   router.use('/admin/custom',customRouter());
   router.use('/admin/releases',releases());

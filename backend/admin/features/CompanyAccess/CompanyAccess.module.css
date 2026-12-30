@@ -1,0 +1,15 @@
+.access{max-width:950px;min-width:0;color:var(--ink);font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.access fieldset,.access section{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;min-width:0;margin:0;border:0;padding:0}
+.access section{background:var(--canvas);border:1px solid var(--line);padding:18px;border-radius:14px;gap:10px}
+.access h3,.person,.access form,.actions,.link{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0}
+.access h3{font-size:17px}.access h3 small{padding:2px 9px;background:var(--tint);color:var(--accent);border-radius:20px}
+.access p,.access small{display:block;margin:0;color:var(--subtle);font-size:13px}
+.access a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.link,.dns{background:var(--soft);border-radius:9px;padding:10px}.link a,.person div{flex:1;min-width:100px}
+.access form{align-items:flex-end}.access .link a{font-size:13px}.access input{min-height:39px}.access label{display:grid;gap:5px;flex:1 1 150px;font-size:13px;font-weight:600}
+.access input,.access button{font:inherit;min-height:37px;border-radius:8px;border:1px solid var(--line);color:var(--ink);background:var(--canvas);padding:7px 10px}
+.access input{width:100%;min-width:0}.access button{width:auto;height:auto;margin:0;font-size:13px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center}
+.access button:hover{border-color:var(--accent)}.access button[type=submit],.dns button{background:var(--action);color:white;border:0}
+.access .remove,.access [role=alert]{color:#ce4451}.access [role=status]{color:var(--accent)}
+.person,.actions{justify-content:space-between}.person{padding:9px 0;border-bottom:1px solid var(--line)}
+.dns{display:grid;gap:9px;justify-items:start}.access [role]{padding:9px 12px;background:var(--soft);border-radius:9px;margin-bottom:12px}

@@ -1,3 +1,5 @@
+import {Website} from '../store/sites.js';
+import {adminAddress} from '../store/company.js';
 import {Preview} from './preview.js';
 import {model,Schema} from 'mongoose';
 import {join} from 'node:path';
@@ -38,7 +40,9 @@ export function startLive(config){
 }
 export async function status(site='store'){
  const [live,rows]=await Promise.all([Live.findById(liveKey(site)).lean(),Release.find(filter(site)).sort({createdAt:-1}).limit(12).lean()]);
- return {url:liveAddress(site),adminUrl:liveAddress(site)+'/admin',websiteId:site,active:live?.release,previous:live?.previous,rows:rows.map(r=>({...r,state:String(r._id)===live?.release?'Live':r.state}))};
+ const website=await Website.findById(site).lean();
+ const domain=website?.domain;
+ return {url:domain?'https://'+domain:liveAddress(site),adminUrl:domain?adminAddress(website):liveAddress(site)+'/admin',websiteId:site,active:live?.release,previous:live?.previous,rows:rows.map(r=>({...r,state:String(r._id)===live?.release?'Live':r.state}))};
 }
 export async function lastFiles(site='store'){
  const live=await Live.findById(liveKey(site));
@@ -96,6 +100,6 @@ export async function sourceFiles(websiteId,brand){
  pkg.name='blocknest-storefront';pkg.scripts={start:'node --env-file-if-exists=.env src/store/run.js',migrate:'node --env-file-if-exists=.env src/design/migrate.js check'};
  files['package.json']=JSON.stringify(pkg,null,2);
  files['package-lock.json']=await readFile(new URL('package-lock.json',base),'utf8');
- files['.env.example']='PORT=8090\nPUBLIC_URL=http://127.0.0.1:8090\nMONGODB_URI=mongodb://127.0.0.1:27931/blocknest?replicaSet=bn\nUPLOAD_DIR=./uploads\nSTORE_NAME=\nRUN_STORE_JOBS=0\nRESEND_API_KEY=\nMAIL_FROM=\nRAZORPAY_KEY_ID=\nRAZORPAY_KEY_SECRET=\nRAZORPAY_WEBHOOK_SECRET=\n';
+ files['.env.example']='PORT=8090\nPUBLIC_URL=http://127.0.0.1:8090\nMONGODB_URI=mongodb://127.0.0.1:27931/blocknest?replicaSet=bn\nUPLOAD_DIR=./uploads\nSECURE_COOKIES=false\nSTORE_NAME=\nRUN_STORE_JOBS=0\nRESEND_API_KEY=\nMAIL_FROM=\nRAZORPAY_KEY_ID=\nRAZORPAY_KEY_SECRET=\nRAZORPAY_WEBHOOK_SECRET=\n';
  return files;
 }

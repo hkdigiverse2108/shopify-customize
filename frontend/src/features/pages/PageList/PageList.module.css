@@ -29,3 +29,16 @@
 .list .row button:first-child{height:45px}.row button:first-child svg{flex-shrink:0}
 .list .tools{margin:5px 8px 12px;padding-top:5px;border-top:1px solid var(--line)}
 .list .tools button{margin:2px 0;width:100%;font-weight:550;color:var(--accent);font-size:12px}
+.list .manage{border:1px solid var(--line);background:var(--soft);color:var(--ink);font-weight:650;margin-top:12px;height:40px}
+.manage svg:last-child{margin-left:auto}.list .search{padding-top:9px}
+.company{margin:8px 9px;border-radius:11px;border:1px solid var(--line);background:var(--canvas);overflow:hidden}
+.company>summary{list-style:none;cursor:pointer;display:flex;gap:7px;padding:12px 8px;align-items:center;color:var(--ink);font-size:13px;font-weight:650;background:var(--soft)}
+.company>summary::-webkit-details-marker{display:none}
+.company>summary span{min-width:0;overflow-wrap:anywhere;line-height:1.4;flex:1}
+.company>summary svg{flex:none}.company>summary small{display:block;font-weight:500;font-size:11px;color:var(--subtle);margin-top:3px}
+.company[open]>summary svg:first-child{transform:rotate(90deg)}
+.company[data-active=true]{border-color:var(--accent)}
+.company[data-active=true]>summary{background:var(--tint);color:var(--accent)}
+.company[open]>summary{margin-bottom:5px;border-bottom:1px solid var(--line)}
+.company .row{padding-left:4px}.list .company .row button:first-child{height:41px;gap:8px}
+.list .company .tools{margin:7px 6px}.list .company .tools button{padding:0 9px;gap:8px}

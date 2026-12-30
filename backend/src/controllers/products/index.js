@@ -1,3 +1,4 @@
+import {staffMedia} from '../../store/company.js';
 import {scope} from '../../store/sites.js';
 import {changed} from '../../store/events.js';
 import {Order} from '../../store/models.js';
@@ -35,7 +36,7 @@ export async function list(req,res){
 }
 async function checkedFields(req,prior){
   const {revision,...fields}=req.body;
-  const count=await Media.countDocuments({_id:{$in:fields.images},owner:req.user._id});
+  const count=await Media.countDocuments({...await staffMedia(req),_id:{$in:fields.images},owner:req.user._id});
   if(count!==fields.images.length)throw new HttpError(422,'Select images from your own media library.');
   for(const v of fields.variants){
     if(v._id&&!prior?.variants.some(old=>String(old._id)===v._id))throw new HttpError(422,'Unknown product variant.');

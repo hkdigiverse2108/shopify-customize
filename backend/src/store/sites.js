@@ -4,9 +4,10 @@ import {Page,User} from '../database/index.js';
 import {HttpError} from '../common/httpStatus.js';
 
 const website=new Schema({
- _id:String,owner:{type:Schema.Types.ObjectId,required:true,ref:'User'},folder:String,label:String,brand:Schema.Types.Mixed
+ _id:String,owner:{type:Schema.Types.ObjectId,required:true,ref:'User'},folder:String,label:String,domain:String,pending:String,challenge:String,brand:Schema.Types.Mixed
 },{timestamps:true,strict:'throw'});
 website.index({owner:1,folder:1},{unique:true});
+website.index({domain:1},{unique:true,partialFilterExpression:{domain:{$type:'string'}}});
 export const Website=model('Website',website);
 export const creator=user=>['creator','owner'].includes(user?.role);
 export const legacy='store';
