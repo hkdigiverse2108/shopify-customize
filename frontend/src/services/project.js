@@ -56,12 +56,15 @@ export async function project(ctx,signal,all=true,options={},view=false){
  for(const id of refs){
   if(!/^[a-f0-9]{24}$/.test(id))throw Error('Invalid source reference.');
   const data=await proxy.api('admin/custom/'+id,'GET',undefined,signal);
-  for(const file of data.files||[])zip.file('imports/'+id+'/'+file.path,file.source);
+  for(const file of data.files||[])if(!/(?:^|\/)store-catalog\.json$/i.test(file.path))zip.file('imports/'+id+'/'+file.path,file.source);
  }
- zip.file('blocknest-studio.json',JSON.stringify({format:'blocknest/studio-1',pages}));
+
  for(const [key,file] of Object.entries(archive.files))if(!file.dir)zip.file('frontend/'+key,await file.async('uint8array'));
  const cache=viewedServers.get(documents.api);
  const backend=(view&&cache?.id===page.id&&cache?.files)||await documents.api('admin/releases/sources','GET',undefined,signal);
+ const brand=backend['brand.json']?JSON.parse(backend['brand.json']):undefined;
+ pages.sort((a,b)=>a.filename==='index.html'?-1:b.filename==='index.html'?1:a.filename.localeCompare(b.filename));
+ zip.file('blocknest-studio.json',JSON.stringify({format:'blocknest/studio-1',brand,pages}));
  if(view)viewedServers.set(documents.api,{id:page.id,files:backend});
  for(const [key,file] of Object.entries(backend))zip.file('backend/'+key,file);
  zip.file('README.md',guide);

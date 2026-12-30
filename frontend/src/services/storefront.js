@@ -1,7 +1,7 @@
 import {checkoutControls} from './checkout.js';
 // Shared by the public store, editor and both ZIP formats. The shadow content
 // belongs to the current catalog and is never serialized into a saved page.
-export function connectStore(doc,css,{standalone=false,interactive=()=>true,onResize=()=>{}}={}){
+export function connectStore(doc,css,{standalone=false,previewCart,routes={},interactive=()=>true,onResize=()=>{}}={}){
   const hostSelector='section[data-store]';
   const money=new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',minimumFractionDigits:0});
   const price=v=>money.format(v.pricePaise/100);
@@ -10,7 +10,12 @@ export function connectStore(doc,css,{standalone=false,interactive=()=>true,onRe
   const media=id=>apiBase+'store/images/'+id;
   const win=doc.defaultView;
   const preview=doc!==document;
-  const shop=checkoutControls({apiBase,doc,el,action,price,money,interactive,preview,products:()=>items||[],redraw:root=>render(root.host,root)});
+  function go(kind,query=''){
+    const file=routes[kind];
+    if(preview||standalone||!file||!/^[-a-z0-9_]+\.html$/i.test(file))return false;
+    location.assign(file+query);return true;
+  }
+  const shop=checkoutControls({go,previewCart,hasList:Boolean(routes.list),apiBase,doc,el,action,price,money,interactive,preview,products:()=>items||[],redraw:root=>render(root.host,root)});
   const sheet=new win.CSSStyleSheet();
   sheet.replaceSync(css);
   const roots=new Map();
@@ -38,6 +43,7 @@ export function connectStore(doc,css,{standalone=false,interactive=()=>true,onRe
   }
   function showProduct(item,root){
     if(standalone){location.assign('/shop/'+item.slug);return;}
+    if(go('detail','?product='+encodeURIComponent(item.slug)))return;
     selected=item;
     const detail=doc.querySelector('section[data-store="detail"]');
     if(detail){
@@ -47,7 +53,7 @@ export function connectStore(doc,css,{standalone=false,interactive=()=>true,onRe
   }
   function showList(root,single){
     const grid=el('div','grid');
-    root.replaceChildren(el('p','eyebrow','Collection'),el('h2','','Our products'),grid);
+    if(root.host.dataset.heading==='off')root.replaceChildren(grid);else root.replaceChildren(el('p','eyebrow','Collection'),el('h2','','Our products'),grid);
     for(const item of single?[single]:items){
       const card=el('article','card');
       const available=item.variants.filter(v=>v.stock>0);
@@ -94,7 +100,7 @@ export function connectStore(doc,css,{standalone=false,interactive=()=>true,onRe
       info.append(el('strong','','Explore more'),picker);
     }
     const [buy,error]=shop.add(root,()=>item.variants[indexNow]);
-    info.append(buy,error,action('View cart',()=>shop.showCart(root,true),'size'));
+    info.append(buy,error,action('View cart',()=>go('cart')||shop.showCart(root,true),'size'));
     if(root.host.dataset.store==='add'){root.replaceChildren(sizes,amount,buy,error);return;}
     box.append(images,info);root.replaceChildren(box);onResize();
   }

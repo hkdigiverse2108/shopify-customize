@@ -48,7 +48,7 @@ function Dashboard(){
      <header className="heading">
       <button aria-label="Toggle sidebar" onClick={()=>toggle(!drawer)}>{drawer?<X/>:<Menu/>}</button>
       <div><span>Store management</span><h1>{tab==='Placed'?'Orders placed':tab==='Shipped'?'Orders shipped':tab}</h1></div>
-      <a href="/" target="_blank" rel="noopener">View store <ArrowUpRight size={16}/></a>
+      {user.storeLink?<a href={user.storeLink} target="_blank" rel="noopener">{user.storeLink==='/'?'View store':'View preview'} <ArrowUpRight size={16}/></a>:<small>Open Browser preview in BlockNest to view the site.</small>}
      </header>
      {error&&<p role="alert">{error}</p>}
      {tab==='Products'?<Products user={user} onExpire={expire}/>:<Management key={tab} user={user} onExpire={expire} section={tab}/>}

@@ -1,10 +1,11 @@
+import {Preview} from './preview.js';
 import {model,Schema} from 'mongoose';
 import {join} from 'node:path';
 import express from 'express';
 import {access,readFile,readdir} from 'node:fs/promises';
 import {site} from '../store/site.js';
 import {HttpError} from '../common/index.js';
-import {origin,liveAddress} from '../store/sites.js';
+import {origin,liveAddress,draftAddress} from '../store/sites.js';
 import {compile,digest} from './compile.js';
 const Release=model('Release',new Schema({site:String,message:String,log:String,state:String,sha:String,website:String,
   branch:String,hashes:{type:Schema.Types.Mixed,select:false}},{timestamps:true}));
@@ -15,8 +16,19 @@ const path=(config,id)=>join(config.uploadDir,'releases',String(id));
 export function startLive(config){
  if(origin()===config.publicUrl)throw Error('Use an isolated storefront origin');
  const app=site(config,origin());
- app.locals.resolveSite=async req=> (await Live.findById(liveKey(req.website._id)).select('website').lean())?.website;
+ app.locals.storeLink=async req=>{
+   const id=req.website._id;
+   if(req.isDraft||await Live.exists({_id:liveKey(id)}))return '/';
+   return await Preview.exists({_id:id})?draftAddress(id)+'/':'';
+ };
+ app.locals.resolveSite=async req=> req.isDraft?req.website.label:(await Live.findById(liveKey(req.website._id)).select('website').lean())?.website;
  app.use(async(req,res,next)=>{
+  if(req.isDraft){
+    const draft=await Preview.findById(req.website._id).lean();
+    if(!draft)return res.status(404).send('Open Browser preview in BlockNest to build this site.');
+    res.set('X-Robots-Tag','noindex, nofollow').set('X-BlockNest-Preview',draft.build);
+    return express.static(join(config.uploadDir,'previews',draft.build),{dotfiles:'deny'})(req,res,next);
+  }
   const row=await Live.findById(liveKey(req.website._id)).lean();
   if(!row?.release)return res.status(404).send('No live release yet. Use Push in the BlockNest editor.');
   res.set('X-BlockNest-Release',row.release);
@@ -66,7 +78,7 @@ export async function rollback(config,site='store'){
  if(!live?.previous)throw new HttpError(409,'No previous release.');
  await promote(config,live.previous,site);return status(site);
 }
-export async function sourceFiles(websiteId){
+export async function sourceFiles(websiteId,brand){
  const base=new URL('../../',import.meta.url),files={};
  async function visit(path){
   for(const entry of await readdir(new URL(path,base),{withFileTypes:true})){
@@ -78,6 +90,7 @@ export async function sourceFiles(websiteId){
  }
  await visit('src/');
  await visit('admin/');
+ if(brand)files['brand.json']=JSON.stringify(brand,null,2);
  files['website.json']=JSON.stringify({websiteId},null,2);
  const pkg=JSON.parse(await readFile(new URL('package.json',base)));
  pkg.name='blocknest-storefront';pkg.scripts={start:'node --env-file-if-exists=.env src/store/run.js',migrate:'node --env-file-if-exists=.env src/design/migrate.js check'};

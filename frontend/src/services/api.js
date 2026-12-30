@@ -24,7 +24,7 @@ export async function request(path, body, options = {}) {
       credentials: 'same-origin',
       headers,
       body: upload ? body : body ? JSON.stringify(body) : undefined,
-      signal: options.signal || AbortSignal.timeout(path.includes('projects/generate')?96000:path.includes('releases/build')?600000:path==='ai'?51000:upload?30000:15000)
+      signal: options.signal || AbortSignal.timeout(path.includes('projects/generate')?96000:path.includes('releases/')?600000:path==='ai'?51000:upload?30000:15000)
     });
   } catch {
     throw new ApiError(0, 'Could not reach BlockNest. Check your connection and try again.');

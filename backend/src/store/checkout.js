@@ -79,7 +79,7 @@ export async function place(req,res){
  const existing=await Order.findOne({...scope(req),key});
  if(existing)return res.json(receipt(existing));
  const number='BN-'+randomBytes(7).toString('hex').toUpperCase();
- const website=(await req.app.locals.resolveSite?.(req))||req.app.locals.site||'BlockNest Shop';
+ const website=req.website?.brand?.name||(await req.app.locals.resolveSite?.(req))||req.app.locals.site||'BlockNest Shop';
  const source=new URL(req.storeOrigin||req.app.locals.origin||req.app.locals.config.publicUrl).host;
  await settings(siteId(req));
  let order;

@@ -46,12 +46,12 @@ function attributes(el,root){
   return props.length?' '+props.join(' '):'';
 }
 
-export function jsx(node,depth=2){
+export function jsx(node,depth=2,root=depth===2){
   if(node.nodeType===3)return '{'+literal(node.data)+'}';
   if(node.nodeType!==1)return '';
   const tag=node.localName;
   if(!/^[a-z][\w-]*$/.test(tag)||['script','style','template','object','embed'].includes(tag))return '';
-  const start='<'+tag+attributes(node,depth===2);
+  const start='<'+tag+attributes(node,root);
   if(empty.has(tag))return start+' />';
   const children=tag==='textarea'?[]:Array.from(node.childNodes).filter(n=>{
     if(n.nodeType!==3)return n.nodeType===1;
@@ -62,7 +62,7 @@ export function jsx(node,depth=2){
   });
   if(!children.length)return start+' />';
   const pad='  '.repeat(depth);
-  const parts=children.map(c=>jsx(c,depth+1));
+  const parts=children.map(c=>jsx(c,depth+1,false));
   const content=children.length===1&&children[0].nodeType===3?parts[0]:
     '\n'+parts.map(v=>pad+'  '+v).join('\n')+'\n'+pad;
   return start+'>'+content+'</'+tag+'>';

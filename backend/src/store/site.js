@@ -8,7 +8,7 @@ import {commerce,hooks} from './routes.js';
 import {storefrontRouter} from '../Routes/products.js';
 import {authRouter} from '../Routes/auth.js';
 import {mountAdmin} from './adminPortal.js';
-import {lookup,localId,liveAddress} from './sites.js';
+import {lookup,localId,liveAddress,draftAddress} from './sites.js';
 
 export function site(config,origin,fixedId){
  const app=express(),router=Router();
@@ -23,7 +23,7 @@ export function site(config,origin,fixedId){
    res.set('Cache-Control','no-store');
    req.website=await lookup(id);
    if(!req.website)return res.status(404).send('Website unavailable. Check your shared BlockNest database and website ID.');
-   req.storeOrigin=fixedId?origin:liveAddress(id);
+   req.storeOrigin=fixedId?origin:req.isDraft?draftAddress(id):liveAddress(id);
    next();
  });
  hooks(router);

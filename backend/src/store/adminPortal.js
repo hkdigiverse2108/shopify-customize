@@ -1,4 +1,5 @@
 // Shared by BlockNest local releases and the generated Express website.
+import {brandCss} from './brand.js';
 import {Router,json} from 'express';
 import {Schema,model} from 'mongoose';
 import {createHash,randomBytes} from 'node:crypto';
@@ -58,7 +59,7 @@ async function script(name){
  }
  return assets.get(name);
 }
-const html=name=>(req,res)=>res.type('html').send('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Store administration</title><link rel="stylesheet" href="/admin/'+name+'.css"></head><body><div id="root"></div><script defer src="/admin/'+name+'.js"></script></body></html>');
+const html=name=>(req,res)=>res.type('html').send('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Store administration</title><link rel="stylesheet" href="/admin/'+name+'.css"><link rel="stylesheet" href="/admin/brand.css"></head><body><div id="root"></div><script defer src="/admin/'+name+'.js"></script></body></html>');
 export function mountAdmin(app,router){
  const panel=Router();
  panel.use((req,res,next)=>{
@@ -70,6 +71,8 @@ export function mountAdmin(app,router){
    res.type(ext).send(Buffer.from((await script(name))[ext]));
   });
  }
+ panel.get('/brand.css',(req,res)=>res.type('css').send(brandCss(req.website.brand)));
+ panel.get('/brand.json',(req,res)=>res.json({name:req.website.label}));
  panel.get('/login',html('login'));
  mount('login');
  panel.use(protect);
@@ -80,7 +83,8 @@ export function mountAdmin(app,router){
  router.post('/owner-login',limitRequests(15,900000),json({limit:'4kb'}),validate(login),authenticate);
  router.use('/admin',protect);
  router.get('/admin/me',async(req,res)=>res.json({id:req.user.id||String(req.user._id),name:req.user.name,email:req.user.email,
-   website:(await req.app.locals.resolveSite?.(req))||req.app.locals.site||req.website.label}));
+   storeLink:req.app.locals.storeLink?await req.app.locals.storeLink(req):'/',
+   website:req.website.brand?.name||(await req.app.locals.resolveSite?.(req))||req.app.locals.site||req.website.label}));
  router.post('/admin/logout',async(req,res)=>{
    await AdminSession.deleteOne(current(req));
    res.clearCookie(cookie(req),cookieOpts(req)).sendStatus(204);

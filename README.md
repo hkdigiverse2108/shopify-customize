@@ -6,6 +6,17 @@ Extract this ZIP into a new folder. Install Node.js 24 with npm, stop the old se
 
 For an upgrade, back up your database and uploads first. Keep the existing MONGODB_URI in backend/.env and copy backend/uploads. If using the previous managed database, stop it and copy the private .local folder too. Database startup upgrades the email and product slug indexes to support separate websites. Keep secrets private. A replica set is required for transactions.
 
+## Try the included shampoo store
+
+1. Open Upload Code and select examples/Root-and-Ritual.zip directly. Leave the inner ZIP compressed.
+2. Check Import 2 catalog products to create the sample stock and enable cash on delivery with a ₹20 fee. Click Create 7 editable pages.
+3. Open Pages → Root-and-Ritual. Select a page, edit a heading with Edit text and save. Code shows live JSX and a searchable project tree.
+4. Preview lets you inspect the design. Browser preview builds a separate local website from the current page and its saved siblings. Reopen Browser preview after design edits. Orders placed there are real database records and reduce stock.
+5. Open Store admin and sign in with the creator account. In Orders look for the same order number. A 100 ml Daily Balance shampoo costs ₹100 in this sample. The default COD total is ₹120.
+6. For another store, edit the first line of BlockNest-AI-Prompt.txt and paste the entire prompt into your AI. Import its response through AI Prompt. Your store name, palette and typography style the built-in protected dashboard. Add products and enable payment methods in Store admin.
+
+Static HTML and literal JSX become editable elements. Dynamic components need compatible sandbox imports and expose props only. Uploaded backend scripts stay inactive. Use the generated Express backend for checkout. Review your source for private information before publishing.
+
 ## Your website and its admin
 
 1. Use drag and drop, Upload Code, or **AI Prompt**. Copy the prompt to your preferred AI, paste its JSON result, preview and create the pages.
@@ -33,7 +44,7 @@ Open **Upload Code → React / MERN**. Select files or a ZIP. Use **frontend/src
 - **Custom Block** bundles a default-exported React component or a browser entry in a sandboxed preview. Use React, React DOM, relative modules and imported CSS. Declare simple props with a comment such as **// @blocknest-props {"title":"Welcome"}**. Edit these props in the Inspector and test the block in Preview.
 - **Keep source files only** attaches text for review. Uploaded server code is never executed and third-party npm packages are not installed. Network requests from sandboxed blocks are disabled. To work with your own API, review and integrate it separately outside the generated folder. Store blocks use the generated Express API.
 - Use **Code → Generated file** to inspect generated React, CSS, Node files and the originals under **imports/**. **Live JSX** follows the selected element. Use the checkmark to finish an inline edit. Complete project files refresh after each committed design change. **Download full stack** produces the same project layout used by GitHub.
-- ZIP limit 32 MiB. Up to 180 text sources of 512 KiB each and 4 MiB combined. Supported extensions include html, css, js, jsx, ts, tsx, json, cjs and mjs. Omit dependencies, build outputs, credentials, binary assets and lockfiles. Add local images through the media library. Check your source for secrets before uploading and again before pushing. Pattern checks cannot catch every secret.
+- ZIP limit 32 MiB. Up to 180 text sources of 512 KiB each and 4 MiB combined. Supported extensions include html, css, js, jsx, ts, tsx, json, cjs and mjs. Omit dependencies, build outputs, credentials and lockfiles. Website ZIPs support up to 24 JPEG, PNG, WebP or GIF images within 5 MiB each and 20 MiB total. Check your source for secrets before uploading and again before pushing. Pattern checks cannot catch every secret.
 - To restore a generated design from this workspace, upload **blocknest-studio.json** or a generated ZIP. This restores the saved design snapshot, not subsequent manual changes to the generated files. Uploaded media and custom blocks still use the original workspace IDs.
 
 ## Use any AI with your library

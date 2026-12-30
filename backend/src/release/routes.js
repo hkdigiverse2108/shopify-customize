@@ -1,3 +1,4 @@
+import {browserPreview} from './preview.js';
 import {Router,json} from 'express';
 import {HttpError} from '../common/index.js';
 import {limitRequests} from '../helper/security.js';
@@ -11,7 +12,8 @@ export function releases(){
  r.use((req,res,next)=>{req.siteKey=req.website._id;next();});
  r.use(limitRequests(60,60000));
  r.get('/',async(req,res)=>res.json({...await status(req.siteKey),github:await connection(req.user)}));
- r.get('/sources',async(req,res)=>res.json(await sourceFiles(req.siteKey)));
+ r.get('/sources',async(req,res)=>res.json(await sourceFiles(req.siteKey,req.website.brand)));
+ r.post('/preview',limitRequests(18,60000),json({limit:'82mb',inflate:false}),browserPreview);
  r.post('/connect',connect);
  r.post('/disconnect',disconnect);
  r.post('/repos',json({limit:'4kb'}),repos);

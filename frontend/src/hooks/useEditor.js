@@ -81,6 +81,23 @@ export function useEditorState(pageId, preview, routeGuard,owner) {
   const editing = useEditing(canvas, pageId, preview, notify, layout, hidden, setHidden, routeGuard,draft);
   const documents=useDocuments(api,canvas,editing,pageId,openPage,notify);
   const {page}=documents;
+  const [building,build]=useState(false);
+  async function browserPreview(){
+    if(building||draft||!page||canvas.phase!=='ready')return;
+    const target=window.open('about:blank','_blank');
+    if(!target)return notify('Allow pop-ups to open the browser preview.',true);
+    target.opener=null;
+    target.document.title='Building storefront';
+    target.document.body.style.cssText='font:16px system-ui;padding:8vw;color:#282340;background:#f5f4fa';
+    target.document.body.textContent='Preparing your React storefront… This preview uses the store’s real inventory and orders.';
+    build(true);
+    try{
+     const {openBrowserPreview}=await import('../services/browserPreview');
+     await openBrowserPreview({canvas,page,documents,pageId},target);
+     notify('Browser preview ready. Orders update the store and inventory.');
+    }catch(e){target.close();notify(e.message,true);}
+    finally{build(false);}
+  }
   async function openAdmin(section=''){
     const target=window.open('about:blank','_blank');
     if(!target)return notify('Allow pop-ups to open this website’s admin.',true);
@@ -120,7 +137,7 @@ export function useEditorState(pageId, preview, routeGuard,owner) {
     setZoom(0);
   }
   return {
-    ...editing, ...mediaState, openAdmin,expired,setExpired,draft,setDraft, documents, pageId, page, preview, layout, canvas, openPage, inspect, tray, setTray, device, chooseDevice,
+    ...editing, ...mediaState, openAdmin,browserPreview,building,expired,setExpired,draft,setDraft, documents, pageId, page, preview, layout, canvas, openPage, inspect, tray, setTray, device, chooseDevice,
     percent, setPercent, zoom, setZoom, hidden, setHidden, fullscreen, toggleFullscreen,
     toast, setToast, notify, propertyTab, setPropertyTab
   };

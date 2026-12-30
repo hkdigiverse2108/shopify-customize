@@ -4,7 +4,7 @@ import {Page,User} from '../database/index.js';
 import {HttpError} from '../common/httpStatus.js';
 
 const website=new Schema({
- _id:String,owner:{type:Schema.Types.ObjectId,required:true,ref:'User'},folder:String,label:String
+ _id:String,owner:{type:Schema.Types.ObjectId,required:true,ref:'User'},folder:String,label:String,brand:Schema.Types.Mixed
 },{timestamps:true,strict:'throw'});
 website.index({owner:1,folder:1},{unique:true});
 export const Website=model('Website',website);
@@ -53,8 +53,15 @@ export async function lookup(id){
  const old=await User.findOne({role:'owner'}).lean();
  return old?resolveProject(old):null;
 }
+export function draftAddress(id){
+ const url=new URL(origin());
+ url.hostname='draft-'+id+'.localhost';
+ return url.origin;
+}
 export function localId(req){
  const host=req.get('host')||'';
+ const draft=/^draft-(store|[a-f0-9]{24})\.localhost(?::[0-9]+)?$/.exec(host);
+ if(draft&&host===new URL(draftAddress(draft[1])).host){req.isDraft=true;return draft[1];}
  if(host===new URL(origin()).host)return legacy;
  const id=host.split('.')[0];
  return /^[a-f\d]{24}$/.test(id)&&host===new URL(liveAddress(id)).host?id:null;

@@ -36,7 +36,7 @@ function block(doc,b){
  style(root,b);
  return root;
 }
-export async function propose(ctx,base,mode,prompt){
+export async function propose(ctx,base,mode,prompt,theme=()=>{}){
  const doc=parse(base.html);
  const elements=nodes(doc);
  const outline=mode==='site'?[]:elements.map((el,target)=>({target,label:[el.localName,el.id,
@@ -61,6 +61,7 @@ export async function propose(ctx,base,mode,prompt){
   for(const b of plan.append)doc.body.append(block(doc,b));
   return [{name:'Current page',html:await validate(doc),filename:'index.html'}];
  }
+ theme(plan.brand);
  const result=[];
  for(const page of plan.pages){
    const site=parse('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link id="landing-css" href="/landing/css/style.bundle.css" rel="stylesheet"></head><body></body></html>');
@@ -69,15 +70,25 @@ export async function propose(ctx,base,mode,prompt){
    for(const item of plan.pages){
      const link=site.createElement('a');link.textContent=item.title;link.setAttribute('href',item.filename);menu.append(link);
    }
+   if(plan.brand){
+     menu.style.backgroundColor=plan.brand.surface;
+     const label=site.createElement('strong');label.textContent=plan.brand.name;label.className='me-auto';label.style.color=plan.brand.ink;
+     for(const link of menu.children)link.style.color=plan.brand.accent;
+     menu.prepend(label);
+   }
    site.body.append(menu);
-   for(const b of page.blocks)site.body.append(block(site,b));
+   for(const b of page.blocks){
+     const node=block(site,b);
+     if(plan.brand&&node.dataset.store)node.dataset.accent=plan.brand.accent;
+     site.body.append(node);
+   }
    result.push({name:page.title,html:await validate(site),filename:page.filename});
  }
  return result;
 }
-export async function accept(ctx,base,mode,pages,folder){
+export async function accept(ctx,base,mode,pages,folder,brand){
  if(mode==='edit')return applyCode(ctx.canvas,ctx.documents.api,base,'page',pages[0].html);
- const result=await ctx.documents.api('admin/projects/create','POST',{pages:pages.map(p=>({...p,folder,template:'custom'}))});
+ const result=await ctx.documents.api('admin/projects/create','POST',{...(brand?{brand}:{}),pages:pages.map(p=>({...p,folder,template:'custom'}))});
  await ctx.documents.refresh();
  return result;
 }

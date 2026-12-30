@@ -1,0 +1,127 @@
+// Uses a fresh local workspace, real database, real inventory and COD order.
+import {test,expect} from '@playwright/test';
+import {randomUUID} from 'node:crypto';
+import {resolve} from 'node:path';
+
+test('import a React store, preview, export and order through its own admin',async ({page,context,baseURL})=>{
+ test.skip(!process.env.BN_LOCAL_IMPORT_TEST&&!process.env.BN_EXPORT,'Requires a disposable local instance on ports 5173 and 8081');
+ test.setTimeout(90000);page.setDefaultTimeout(8500);
+ const email=randomUUID()+'@example.com',password=randomUUID();
+ function watch(tab){
+  tab.on('pageerror',err=>console.log('Browser error',err.message));
+  tab.on('response',async r=>{if(r.status()>=400&&r.status()!==401)console.log(r.status(),r.url(),(await r.text().catch(()=>'' )).slice(0,300));});
+ }
+ watch(page);context.on('page',watch);
+ const register=await page.request.post('/api/auth/create-account',{headers:{Origin:baseURL,'X-BlockNest':'1'},data:{name:'Studio QA',email,password}});
+ expect(register.ok(),await register.text()).toBeTruthy();
+ const capture=async(tab,name)=>{if(process.env.BN_SHOTS)await tab.screenshot({path:resolve(process.env.BN_SHOTS,name+'.png')});};
+ const button=(p,name)=>p.getByRole('button',{name,exact:true});
+ await page.setViewportSize({width:1650,height:950});
+ await page.goto('/#editor/index');
+ await button(page,'Upload Code').click({timeout:22000});
+ await page.locator('input[type=file]').last().setInputFiles(resolve('../examples/Root-and-Ritual.zip'));
+ await page.getByLabel(/Import 2 catalog products/).check();
+ await capture(page,'review');
+ await button(page,'Create 7 editable pages').click();
+ await expect(page).toHaveURL(/#editor\/[a-f0-9]{24}/,{timeout:15000});
+ const frame=page.frameLocator('iframe[title="Website canvas"]');
+ await expect(frame.locator('h1').first()).toContainText('Care starts');
+ await expect(page.getByText('checkout.html',{exact:true}).first()).toBeVisible();
+ await capture(page,'canvas');
+ const title=frame.locator('h1').first();
+ await button(page,'Edit text').click();
+ await expect(title).toHaveAttribute('contenteditable','true');
+ await page.keyboard.press('Control+a');
+ await page.keyboard.type('Care starts here.');
+ await button(page,'Finish editing').click();
+ await expect(title).toHaveText('Care starts here.');
+ await button(page,'Preview').click();
+ await expect(button(page,'Exit preview')).toBeVisible();
+ await expect(frame.locator('h1').first()).toContainText('Care starts');
+ await button(page,'Exit preview').click();
+ await button(page,'View generated code').click();
+ await expect(page.locator('nav[aria-label="Project files"] + pre')).toContainText('Care starts here.');
+ await page.getByLabel('Find files').fill('RrHero.jsx');
+ await page.getByRole('button',{name:/RrHero.jsx$/}).click();
+ await expect(page.locator('nav[aria-label="Project files"] + pre')).toContainText('Care starts here.');
+ if(process.env.BN_EXPORT){
+  const download=page.waitForEvent('download');
+  await button(page,'Download full stack').click();
+  await (await download).saveAs(process.env.BN_EXPORT);
+  await capture(page,'code');
+ }
+ const opened=page.waitForEvent('popup');
+ await button(page,'Browser preview').first().click();
+ const shop=await opened;
+ await expect(shop).toHaveURL(/draft-.*localhost:8081/,{timeout:20000});
+ await expect(shop.locator('h1').first()).toHaveText('Care starts here.');
+ await expect.poll(()=>shop.locator('.rr-hero img').evaluate(img=>img.naturalWidth)).toBeGreaterThan(0);
+ await capture(shop,'storefront');
+ await shop.setViewportSize({width:390,height:844});
+ await capture(shop,'mobile');
+ expect(await shop.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+ await shop.getByRole('link',{name:'Shop shampoos'}).first().click();
+ await expect(button(shop,'View Daily Balance Shampoo').first()).toBeVisible();
+ await capture(shop,'catalog');
+ await button(shop,'View Daily Balance Shampoo').first().click({timeout:8000});
+ await button(shop,'Add to cart').first().click({timeout:8000});
+ await button(shop,'Checkout').first().click({timeout:8000});
+ for(const [key,value] of Object.entries({name:'Shopper Example',email:'shopper@example.com',phone:'9876543210',address:'22 Test Street',city:'Anand',pin:'388001'})){
+  await shop.locator('input[name='+key+']').fill(value,{timeout:8000});
+ }
+ const confirm=shop.getByRole('button',{name:/Confirm.*Place order/});
+ await expect(confirm).toContainText('120');
+ const adminPopup=page.waitForEvent('popup');
+ await button(page,'Store admin').first().click();
+ const admin=await adminPopup;
+ await admin.locator('input[name=email]').fill(email,{timeout:8000});
+ await admin.locator('input[name=password]').fill(password);
+ await button(admin,'Sign in').click();
+ await expect(admin).toHaveURL(/\/admin\/?$/);
+ await expect(admin.getByText(/Root & Ritual/).first()).toBeVisible();
+ await admin.getByRole('link',{name:'Payments',exact:true}).click();
+ const fee=admin.locator('input[name=codfee]');
+ await fee.fill('50');await button(admin,'Save payment settings').click();
+ await expect(confirm).toContainText('150');
+ await fee.fill('20');await button(admin,'Save payment settings').click();
+ await expect(confirm).toContainText('120');
+ await admin.getByRole('link',{name:'Overview',exact:true}).click();
+ await capture(shop,'checkout');
+ await confirm.click();
+ const order=shop.getByRole('heading',{name:/Order BN-/});
+ await expect(order).toBeVisible();
+ const id=(await order.textContent()).slice(6);
+ await expect(admin.getByText(id,{exact:false}).first()).toBeVisible({timeout:10000});
+ await capture(admin,'overview');
+ await admin.getByRole('link',{name:'Orders',exact:true}).click();
+ await admin.getByText(id,{exact:false}).first().click();
+ await expect(admin.getByText(/COD fee/)).toContainText('20');
+ await capture(admin,'order');
+ await admin.setViewportSize({width:390,height:844});
+ await capture(admin,'mobile-admin');
+ await button(page,'GitHub').click();
+ await expect(page.getByRole('button',{name:'Add repository'})).toBeVisible();
+ await button(page,'Local server').click();
+ await expect(page.getByText('No published release')).toBeVisible();
+ await button(page,'Review changes').click();
+ await button(page,'Push locally').click({timeout:18000});
+ await expect(page.getByText('Your local site is live.')).toBeVisible({timeout:16000});
+ await shop.goto(shop.url().replace(/draft-/,'').split('/checkout.html')[0]+'/');
+ await expect(shop.locator('h1').first()).toHaveText('Care starts here.');
+ await expect(shop.getByRole('button',{name:'View Daily Balance Shampoo'}).first()).toBeVisible();
+ await page.keyboard.press('Escape');
+ await button(page,'AI Prompt').click();
+ const prompt=await page.getByLabel('Library prompt').inputValue();
+ if(process.env.BN_SHOTS){
+   const {writeFile}=await import('node:fs/promises');
+   await writeFile(resolve(process.env.BN_SHOTS,'prompt.txt'),prompt+'\n');
+ }
+ const example=JSON.parse(prompt.split('\n').find(l=>l.startsWith('{')));
+ await page.getByLabel('AI response').fill(JSON.stringify(example));
+ await button(page,'Preview design').click();
+ await expect(page.getByLabel('Preview page').locator('option')).toHaveCount(5);
+ await button(page,'Create editable pages').click();
+ await expect(page.getByText(/5 pages saved/)).toBeVisible();
+ await button(page,'Undo site creation').click();
+ await expect(button(page,'Create editable pages')).toBeVisible();
+});

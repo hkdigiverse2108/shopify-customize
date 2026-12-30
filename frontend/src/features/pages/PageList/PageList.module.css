@@ -22,3 +22,10 @@
 .folder summary { display:flex; align-items:center; gap:var(--s2); cursor:pointer; padding:var(--s2); color:var(--subtle); font-size:var(--ui); overflow-wrap:anywhere; }
 .folder summary svg { flex:none; }
 .menu { padding:var(--s1); background:var(--soft); border-radius:var(--radius); margin:0 var(--s3); }
+.folder[data-active=true]{border-left:2px solid var(--accent)}
+.folder[data-active=true]>summary{color:var(--accent);font-weight:650}
+.folder summary small{margin-left:auto;margin-right:8px}
+.list .row{margin:2px 6px}.row button span small{display:block;margin-top:2px;font-size:11px;font-weight:400;color:var(--subtle);overflow:hidden;text-overflow:ellipsis}
+.list .row button:first-child{height:45px}.row button:first-child svg{flex-shrink:0}
+.list .tools{margin:5px 8px 12px;padding-top:5px;border-top:1px solid var(--line)}
+.list .tools button{margin:2px 0;width:100%;font-weight:550;color:var(--accent);font-size:12px}

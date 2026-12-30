@@ -1,4 +1,4 @@
-import {useState} from 'react';
+import {useState,useEffect} from 'react';
 import {createRoot} from 'react-dom/client';
 import {Store,LockKeyhole,Mail,ArrowRight} from 'lucide-react';
 import {Input} from './components/common/Input/Input';
@@ -10,6 +10,8 @@ import './styles/login.css';
 
 function OwnerLogin(){
  const [busy,wait]=useState(false),[error,fail]=useState('');
+ const [name,show]=useState('');
+ useEffect(()=>{fetch('/admin/brand.json').then(r=>r.json()).then(info=>{show(info.name);document.title=info.name+' · Store admin';}).catch(()=>{});},[]);
  async function submit(event){
   event.preventDefault();
   if(busy)return;
@@ -21,7 +23,7 @@ function OwnerLogin(){
  return <main className="loginPage">
    <form className="ownerLogin" onSubmit={submit}>
      <span className="storeMark"><Store size={25}/></span>
-     <div><h1>Store admin</h1><p>Sign in with the BlockNest account that created this website.</p></div>
+     <div><h1>{name||"Store admin"}</h1><p>Sign in with the BlockNest account that created this website.</p></div>
      {error&&<p role="alert">{error}</p>}
      <Input name="email" icon={Mail} type="email" autoComplete="username" label="Email address" maxLength={254} required/>
      <Input name="password" icon={LockKeyhole} type="password" autoComplete="current-password" label="Password" maxLength={128} required/>

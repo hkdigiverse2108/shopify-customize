@@ -48,7 +48,7 @@ export function reactProject(zip){
   const pages=[];
   let live=false;
   function page(doc,file){
-    const name='Page'+(pages.length+1)+pascal(file.replace(/\.html$/,''));
+    const name='Page'+file[0].toUpperCase()+file.slice(1,-5).replaceAll('_','__').replaceAll('-','_d_');
     const scripts=[];
     for(const script of doc.querySelectorAll('script[src]')){
       scripts.push({src:script.getAttribute('src'),pixel:script.dataset.pixel});
@@ -56,7 +56,7 @@ export function reactProject(zip){
     }
     if(doc.querySelector('section[data-store]'))live=true;
     components(zip,doc,name);
-    pages.push({name,file,scripts});
+    pages.push({name,file,scripts,stores:[...doc.querySelectorAll('section[data-store]')].map(node=>node.dataset.store)});
     doc.body.replaceChildren();
     doc.body.dataset.reactPage=name;
     // Place the entry in head so hydration has no script children to reconcile.
@@ -74,6 +74,7 @@ export function reactProject(zip){
     zip.file(file,'<!doctype html>\n'+doc.documentElement.outerHTML+'\n');
   }
   function finish(){
+    pages.sort((a,b)=>a.file==='index.html'?-1:b.file==='index.html'?1:a.file.localeCompare(b.file));
     zip.file('package.json',json(pkg));
     zip.file('src/pages.json',json(pages));
     zip.file('src/render.jsx',pages.map(({name})=>"import "+name+" from './pages/"+name+"/"+name+".jsx';").join('\n')+
@@ -87,8 +88,12 @@ export function reactProject(zip){
     const proxy="  server: {proxy:{'/api':process.env.BLOCKNEST_API || 'http://127.0.0.1:4000'}},\n";
     zip.file('vite.config.js',live?config.replace('  build: {',proxy+'  build: {'):config);
     zip.file('src/main.jsx',main);
+    const routes={};
+    for(const {file,stores} of pages)for(const kind of stores){
+      if(!Object.hasOwn(routes,kind)||file!=='index.html')routes[kind]=file;
+    }
     const storeImports="import {connectStore} from '../services/storefront.js';\nimport catalogCss from '../styles/catalog.css?raw';\n";
-    zip.file('src/App/App.jsx',live?storeImports+app.replace('  return <Page', '  useEffect(() => connectStore(document,catalogCss), []);\n  return <Page'):app);
+    zip.file('src/App/App.jsx',live?storeImports+app.replace('  return <Page', '  useEffect(() => connectStore(document,catalogCss,{routes:'+JSON.stringify(routes)+'}), []);\n  return <Page'):app);
     zip.file('src/services/widgets.js',widgets);
     zip.file('.gitignore','node_modules/\ndist/\n.render/\n.env*\n');
     zip.file('README.md',[

@@ -13,7 +13,7 @@ export function checkoutControls(env){
    return data;
  }
  const readyCart=async()=>{
-   if(preview){prefs=await api('store/settings');return;}
+   if(preview){cart=env.previewCart?.lines||[];prefs=await api('store/settings');return;}
    const [basket,config]=await Promise.all([api('store/cart'),api('store/settings')]);
    cart=basket.lines;user=basket.user;prefs=config;
  };
@@ -28,7 +28,7 @@ export function checkoutControls(env){
    if(busy)return;
    busy=true;
    try{
-     if(preview)cart=next;
+     if(preview){cart=next;if(env.previewCart)env.previewCart.lines=next;}
      else cart=(await api('store/cart',{lines:next},'PUT')).lines;
      for(const [root,back] of panels)if(root.host.isConnected)showCart(root,back);
      for(const root of forms.keys())if(root.host.isConnected)showCheckout(root);
@@ -43,7 +43,7 @@ export function checkoutControls(env){
        const qty=(cart.find(l=>l.variant===v._id)?.qty||0)+1;
        if(qty>v.stock||qty>99)throw Error('Not enough stock.');
        await update([...cart.filter(l=>l.variant!==v._id),{variant:v._id,qty}]);
-       showCart(root,true);
+       if(!env.go?.('cart'))showCart(root,true);
      }catch(e){error.textContent=e.message;}
    });
    return [btn,error];
@@ -73,8 +73,8 @@ export function checkoutControls(env){
        }
        row.append(action('Remove',()=>change(0),'size'));wrap.append(row);
      }
-     if(!cart.length)wrap.append(el('p','muted','Your cart is empty.'));
-     else wrap.append(el('p','price','Subtotal '+money.format(total/100)),action('Checkout',()=>showCheckout(root)),error);
+     if(!cart.length){wrap.append(el('p','muted','Your cart is empty.'));if(!preview&&env.go&&!back&&env.hasList)wrap.append(action('Continue shopping',()=>env.go('list'),'back'));}
+     else wrap.append(el('p','price','Subtotal '+money.format(total/100)),action('Checkout',()=>env.go?.('checkout')||showCheckout(root)),error);
    };
    init().then(render).catch(e=>wrap.append(el('p','issue',e.message)));
  }
@@ -117,7 +117,7 @@ export function checkoutControls(env){
  function showCheckout(root){
    const panel=el('div','cart');
    panels.delete(root);
-   const back=()=>showCart(root,root.host.dataset.store!=='cart');
+   const back=()=>env.go?.('cart')||showCart(root,root.host.dataset.store!=='cart');
    panel.append(action('← Cart',back,'back'),el('h2','','Checkout'));
    root.replaceChildren(panel);
    const state={};forms.set(root,state);
@@ -133,6 +133,7 @@ export function checkoutControls(env){
      form.append(methods,summary,error,button);
      panel.append(form);
      if(preview)panel.append(el('p','muted','Editor preview · Ordering is disabled here.'));
+     if(!preview&&location.hostname.startsWith('draft-'))panel.append(el('p','muted','Browser preview · Orders are recorded in store admin and reduce stock.'));
      let choice,quote,last,seq=0,requestId=crypto.randomUUID(),pending=false;
      const row=(label,val)=>{
        const item=el('p','line',label);item.append(el('b','',money.format(val/100)));summary.append(item);
@@ -165,7 +166,7 @@ export function checkoutControls(env){
      function done(r){
        forms.set(root,{});
        panel.replaceChildren(el('h2','','Order '+r.number),el('p','price',money.format(r.total/100)),
-         el('p','','Payment · '+r.payment+'   /   Order · '+r.status),action('Continue shopping',()=>{forms.delete(root);redraw(root);}));
+         el('p','','Payment · '+r.payment+'   /   Order · '+r.status),action('Continue shopping',()=>{forms.delete(root);if(!env.go?.('list'))redraw(root);}));
      }
      form.onsubmit=async e=>{
        e.preventDefault();

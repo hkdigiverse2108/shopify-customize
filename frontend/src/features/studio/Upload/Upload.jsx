@@ -6,6 +6,8 @@ import {Modal} from '../../../components/common/Modal/Modal';
 import {useEditor} from '../../../context/EditorContext';
 import {declared,importFiles} from '../../../services/imports';
 import {readUpload,defaultEntry,serverFile,clientModule} from '../../../services/sourceArchive';
+import {discoverWebsite,designFile} from '../../../services/websiteImport';
+import {WebsiteReview} from './WebsiteReview';
 import {PromptImport} from './PromptImport';
 import styles from './Upload.module.css';
 
@@ -13,6 +15,7 @@ export default function Upload({close,initialPrompt}){
  const ctx=useEditor(),[files,set]=useState([]),[busy,wait]=useState(false),[error,fail]=useState('');
  const [entry,pick]=useState(''),[props,edit]=useState('{}'),[mode,select]=useState('auto'),[markup,save]=useState('');
  const [skipped,ignore]=useState([]),[prompt,switchTo]=useState(Boolean(initialPrompt)),[json,paste]=useState(''),[file,inspect]=useState('');
+ const [website,setWebsite]=useState(null),[review,reviewSite]=useState(false);
  const scripts=files.filter(f=>clientModule(f.path));
  const current=files.find(f=>f.path===file);
  async function choose(f){
@@ -26,10 +29,15 @@ export default function Upload({close,initialPrompt}){
    fail('');wait(true);try{await fn();}catch(e){fail(e.message);}finally{wait(false);}
  }
  async function upload(list){
-   set([]);pick('');ignore([]);inspect('');
+   set([]);pick('');ignore([]);inspect('');setWebsite(null);reviewSite(false);
    const selected=await readUpload(list);
-   const design=selected.files.find(f=>/(^|\/)blocknest(?:-studio)?\.json$/i.test(f.path));
-   if(design){paste(design.source);switchTo(true);return;}
+   const design=designFile(selected.files);
+   const site=await discoverWebsite(selected,list[0].name,ctx.documents.api);
+   if(site){
+    setWebsite(site);
+    if(design||list.some(f=>/\.zip$/i.test(f.name))||site.pages.length>1)reviewSite(true);
+   }
+   if(design){paste(design.source);return;}
    const initial=defaultEntry(selected.files);
    await choose(initial);
    if(!initial&&!selected.files.some(f=>/\.(html?|css)$/i.test(f.path)))select('source');
@@ -41,12 +49,14 @@ export default function Upload({close,initialPrompt}){
      <button aria-pressed={!prompt} disabled={busy} onClick={()=>{switchTo(false);fail('');}}><FileUp size={16}/> React / MERN</button>
      <button aria-pressed={prompt} disabled={busy} onClick={()=>{switchTo(true);fail('');}}><ClipboardList size={16}/> AI prompt &amp; JSON</button>
     </div>
-    {prompt?<PromptImport initial={json} {...{run,busy,close}}/>:<>
+    {prompt?<PromptImport initial={json} {...{run,busy,close}}/>:review&&website?
+     <WebsiteReview data={website} {...{run,busy,close}} back={()=>{reviewSite(false);fail('');}}/>:<>
      <label className={styles.drop}>Choose a project ZIP or source files
       <input type="file" multiple accept=".zip,.html,.htm,.css,.jsx,.tsx,.js,.ts,.mjs,.cjs,.json" disabled={busy} onChange={e=>{const list=[...e.target.files];e.target.value='';if(list.length)run(()=>upload(list));}}/>
-      <small>Up to 180 source files · 512 KiB each · 4 MiB combined · ZIP up to 32 MiB</small>
+      <small>ZIP websites open in a new folder. Up to 24 JPEG, PNG, GIF or WebP images · 180 source files · 512 KiB each · 4 MiB combined · ZIP up to 32 MiB</small>
      </label>
      <p>Use frontend/ and backend/ folders in a MERN ZIP. Server files are available in Code and included under imports/ when you push. BlockNest runs the generated store API. Uploaded server modules are never executed.</p>
+     {website&&<Button variant="secondary" onClick={()=>reviewSite(true)}>Import as website · {website.pages.length} detected pages</Button>}
      {files.length>0&&<>
       {scripts.length>0&&<label>React component or browser entry<select value={entry} disabled={busy} onChange={e=>{const f=scripts.find(f=>f.path===e.target.value);inspect(f.path);run(()=>choose(f));}}>
        {scripts.map(f=><option key={f.path}>{f.path}</option>)}</select></label>}
