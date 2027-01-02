@@ -103,7 +103,7 @@ export function PageList() {
   return <>
   <div className={styles.list}>
     <div className={styles.search}>
-      <Input type="search" icon={Search} name="page-search" aria-label="Search pages and sections" placeholder="Search pages and sections"
+      <Input type="search" icon={Search} name="page-search" aria-label="Search pages and sections" placeholder="Find a company or page"
         maxLength={80} value={search} onChange={e=>setSearch(e.target.value)}/>
     </div>
     <div className={styles.create}>

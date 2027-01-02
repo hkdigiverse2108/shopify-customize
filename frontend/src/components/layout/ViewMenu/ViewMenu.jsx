@@ -9,7 +9,7 @@ import { Popover } from '../../common/Popover/Popover';
 import styles from './ViewMenu.module.css';
 
 export function ViewMenu() {
-  const { openAdmin,signOut,layout, page, draft, setDialog, openMedia, pageId, preview, hidden, setHidden, fullscreen, toggleFullscreen, canvas, designer, setDesigner, dirty, reloadPage } = useEditor();
+  const { browserPreview,building,openAdmin,signOut,layout, page, draft, setDialog, openMedia, pageId, preview, hidden, setHidden, fullscreen, toggleFullscreen, canvas, designer, setDesigner, dirty, reloadPage } = useEditor();
   const [theme, setTheme] = useState(() => {
     try { return localStorage.getItem('blocknest.theme') || 'auto'; } catch { return 'auto'; }
   });
@@ -24,6 +24,7 @@ export function ViewMenu() {
     <button onClick={reloadPage}><RefreshCw size={16} />Reload page</button>
     {!dirty && <a href={'#preview/' + pageId} target="_blank" rel="noopener noreferrer">
       <ExternalLink size={16} />Open preview in new tab</a>}
+    <button disabled={building||draft} onClick={browserPreview}><ExternalLink size={16}/>Browser preview · real orders</button>
     <button onClick={toggleFullscreen}>{fullscreen ? <Minimize size={16} /> : <Maximize size={16} />}
       {fullscreen ? 'Exit fullscreen' : 'Fullscreen'}</button>
     {!preview && <>

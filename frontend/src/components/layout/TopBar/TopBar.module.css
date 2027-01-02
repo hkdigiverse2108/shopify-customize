@@ -56,3 +56,9 @@
 @media(max-width:1030px){.prompt span,.push{display:none}}
 @media(max-width:530px){.store{padding:0 4px}}
 @media(max-width:380px){.store{display:none}}
+.browser{display:flex;align-items:center;justify-content:center;gap:var(--s1);height:34px;font:620 var(--ui) var(--body);white-space:nowrap;padding:0 var(--s2);border-radius:var(--radius-sm);background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.browser:hover{border-color:var(--accent);color:var(--accent)}
+@media(max-width:1750px){.browser span{display:none}.group{gap:3px}.page{max-width:110px}}
+@media(max-width:1520px){.brand span,.history,.export{display:none}}
+@media(max-width:1160px){.store span,.github span,.prompt span{display:none}.group button{padding-inline:5px}}
+@media(max-width:520px){.brand,.store,.github{display:none}.bar{padding-inline:5px}.group{gap:2px}}

@@ -19,7 +19,7 @@ function element(doc,node){
  const el=doc.createElement(tag);
  for(const attr of node.openingElement.attributes){
    let name=attr.name?.name;
-   check(attr.type==='JSXAttribute'&&typeof name==='string'&&!/^on|dangerouslySetInnerHTML|srcDoc|ref/i.test(name));
+   check(attr.type==='JSXAttribute'&&typeof name==='string'&&!/^(?:on|dangerouslySetInnerHTML$|srcDoc$|ref$)/i.test(name));
    if(name==='key')continue;
    if(name==='className')name='class';
    if(name==='htmlFor')name='for';

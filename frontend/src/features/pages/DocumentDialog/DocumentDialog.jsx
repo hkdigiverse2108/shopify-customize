@@ -24,7 +24,7 @@ export function DocumentDialog() {
   const isCopy=copying || (action==='saveAs' && source?._id);
   const initialName=source?.name||source?.title||'';
   const [name,setName]=useState(isCopy?initialName.slice(0,95)+' copy':initialName);
-  const [folder,setFolder]=useState(source?.folder||'');
+  const [folder,setFolder]=useState(source?.folder||(action==='new'?page?.folder:'')||'');
   const [file,setFile]=useState(copying?item.filename.slice(0,-5).slice(0,75)+'-copy.html':action==='saveAs'?'':source?.filename||'');
   const [template,setTemplate]=useState('blank');
   const [kind,setKind]=useState(['section','header','footer','main','nav'].includes(canvas.inspection?.tag)?'section':'block');

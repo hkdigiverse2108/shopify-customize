@@ -1,0 +1,26 @@
+.review{display:grid;gap:14px;min-width:0}.fields,.project,.brand,.actions,.palette,.swatch,.swatch b,.review strong,.review aside button,.brand b{display:flex;gap:12px;align-items:center}
+.fields>*,.view{flex:1;min-width:0}.project{border:1px solid var(--line);border-radius:12px;overflow:hidden;align-items:stretch;gap:0;background:var(--soft)}
+.project aside{width:184px;max-height:290px;overflow:auto;padding:10px;border-right:1px solid var(--line)}
+.project aside strong,.project aside button{padding:8px;font-size:13px;gap:8px;overflow-wrap:anywhere}
+.project aside button{color:var(--ink);background:none;border:0;width:100%;text-align:left;border-radius:7px}
+.project aside button[aria-pressed=true],.project aside button:hover{background:var(--tint);color:var(--accent)}
+.project small,.brand small{display:block;font-size:12px;margin-top:3px;overflow-wrap:anywhere}
+.project svg{flex-shrink:0}.project .view iframe{display:block;border:0;border-radius:0;height:256px;pointer-events:auto}
+.view small{padding:3px 10px}.review .check{display:flex;align-items:center;gap:9px;font-weight:550}.review .check input{width:16px;height:16px;accent-color:var(--accent)}
+.brand,.actions{justify-content:space-between;flex-wrap:wrap}.palette label{display:flex;flex-direction:column;text-transform:capitalize;font-size:12px!important}
+.palette label input{padding:2px;width:44px;height:26px}.palette select{font-size:13px;width:auto;padding:7px}
+.swatch{overflow:hidden;flex-wrap:wrap;border:1px solid var(--line);gap:16px;border-radius:9px;font-size:14px}.swatch b{padding:14px 16px;overflow-wrap:anywhere}.swatch span:last-child{margin-right:12px}
+@media(max-width:620px){.fields,.project{display:grid;grid-template-columns:minmax(0,1fr)}.project aside{display:flex;overflow:auto;width:100%;gap:3px}.project aside strong{display:none}.project aside button{min-width:max-content}.swatch span:last-child{display:none}.swatch{gap:8px}.review .actions{gap:5px}}
+.review{gap:10px;grid-template-columns:minmax(0,1fr)}
+.review .palette{display:grid;grid-template-columns:repeat(3,56px) minmax(94px,116px);gap:8px;max-width:100%;align-items:end}
+.review .palette label{min-width:0;gap:4px}
+.review .palette label input{width:100%;height:30px;cursor:pointer;border-radius:7px}
+.review .palette select{width:100%;padding:5px;height:32px}
+.review .actions{position:sticky;bottom:0;padding:10px 0;background:var(--canvas);border-top:1px solid var(--line);flex-wrap:nowrap;z-index:1}
+.review .actions button{width:auto;white-space:normal}
+.review .actions button:last-child{padding:10px 22px}
+.review .check input{flex-shrink:0}.review .brand{gap:8px}
+.review .swatch b{padding:10px 16px}.review .swatch strong{font-size:inherit}
+.review .project aside{max-height:256px}
+.review .project .view iframe{height:222px}
+@media(max-width:620px){.review .palette{grid-template-columns:repeat(3,minmax(42px,1fr)) minmax(85px,1.8fr);width:100%}.review .project .view iframe{height:190px}.review .actions button:last-child{padding:8px}.review .brand{display:grid;grid-template-columns:minmax(0,1fr)}}

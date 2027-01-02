@@ -28,7 +28,7 @@ export async function createMedia(req,res) {
   const dest=path(req,storageKey);
   await writeFile(dest,data,{flag:'wx',mode:0o600});
   try {
-    const record=await Media.create({owner:req.user._id,name,folder,pathKey:pathKey(folder,name),storageKey,
+    const record=await Media.create({store:req.website?._id,owner:req.user._id,name,folder,pathKey:pathKey(folder,name),storageKey,
       bytes:data.length,mime:'image/webp',width:info.width,height:info.pageHeight || info.height});
     res.status(201).json({_id:record._id,name,folder,revision:record.revision,bytes:record.bytes,mime:record.mime,width:record.width,height:record.height});
   } catch(error) {

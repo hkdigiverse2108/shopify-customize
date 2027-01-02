@@ -30,3 +30,5 @@ body{background:var(--surface);font-family:var(--body)}
  .side[data-open=true],.heading button{display:flex}
  .shade{position:fixed;inset:0;background:var(--veil);border:0;z-index:4}
 }
+.heading>small{margin-left:auto;font-size:13px;color:var(--subtle)}
+@media(max-width:660px){.heading>small{display:none}}

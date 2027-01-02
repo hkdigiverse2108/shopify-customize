@@ -1,4 +1,6 @@
 // Shared by BlockNest local releases and the generated Express website.
+import {Staff,companyRoutes,staffMedia} from './company.js';
+import {brandCss} from './brand.js';
 import {Router,json} from 'express';
 import {Schema,model} from 'mongoose';
 import {createHash,randomBytes} from 'node:crypto';
@@ -158,6 +160,14 @@ export function mountAdmin(app,router){
    res.type(ext).send(Buffer.from((await script(name))[ext]));
   });
  }
+ panel.get('/',(req,res,next)=>{
+   const host=req.website.domain;
+   if(host&&req.query.local!=='1'&&req.get('host')?.toLowerCase()!==host)
+     return res.redirect(302,'https://'+host+'/admin');
+   next();
+ });
+ panel.get('/brand.css',(req,res)=>res.type('css').send(brandCss(req.website.brand)));
+ panel.get('/brand.json',(req,res)=>res.json({name:req.website.label}));
  panel.get('/login',html('login'));
  mount('login');
  panel.use(protect);
@@ -198,8 +208,12 @@ export function mountAdmin(app,router){
  ownerStore(router);
  router.use('/admin/products',productsRouter());
  router.get('/admin/media',async(req,res)=>{
-   res.json({items:await Media.find({owner:req.user._id}).select('name folder mime').sort({createdAt:-1}).lean()});
+   res.json({items:await Media.find({owner:req.user._id,...await staffMedia(req)}).select('name folder mime').sort({createdAt:-1}).lean()});
  });
  router.post('/admin/media',limitRequests(30,60000),media.receive,validate(mediaFields),media.createMedia);
- router.get('/admin/media/:id/content',(req,res,next)=>validateId(req,res,next,req.params.id),media.serveMedia);
+ router.get('/admin/media/:id/content',(req,res,next)=>validateId(req,res,next,req.params.id),async(req,res)=>{
+   const asset=await Media.findOne({_id:req.params.id,owner:req.user._id,...await staffMedia(req)}).select('+storageKey').lean();
+   if(!asset)throw new HttpError(404,'Image unavailable.');
+   return media.sendImage(req,res,asset);
+ });
 }

@@ -1,22 +1,88 @@
-import {z} from 'zod';
-import {catalog} from '../features/components/catalog';
-import {makeNode} from '../engine/fragments';
+import { z } from 'zod';
+import { catalog } from '../features/components/catalog';
+import { makeNode } from '../engine/fragments';
 
-const library=new Map();
-for(const type of ['Components','Sections','Blocks']){
- for(const rows of Object.values(catalog[type])){
-  for(const [id,label] of rows)library.set(type+'/'+id,{type,id,label});
- }
+/* =========================================================
+   1. AUTOMATIC BLOCKNEST LIBRARY DETECTION
+========================================================= */
+
+const library = new Map();
+
+for (const type of ['Components', 'Sections', 'Blocks']) {
+  for (const rows of Object.values(catalog[type])) {
+    for (const [id, label] of rows) {
+      library.set(type + '/' + id, {
+        type,
+        id,
+        label
+      });
+    }
+  }
 }
-export const catalogSize=library.size;
-const color=z.string().regex(/^#[a-fA-F0-9]{6}$/);
-const text=z.string().trim().min(1).max(800);
-const item=z.strictObject({
- id:z.string().refine(id=>library.has(id),'Choose an exact library ID from the copied prompt.'),
- heading:text.optional(),text:text.optional(),button:text.optional(),
- href:z.string().regex(/^(?:#[\w-]*|[a-z0-9_-]+\.html(?:#[\w-]+)?)$/).optional(),
- background:color.optional(),color:color.optional(),accent:color.optional(),
- image:z.string().url().regex(/^https:\/\//).max(500).optional(),alt:text.optional()
+
+export const catalogSize = library.size;
+
+/* =========================================================
+   2. VALIDATION SCHEMAS
+========================================================= */
+
+const color = z.string().regex(/^#[a-fA-F0-9]{6}$/);
+
+const text = z.string().trim().min(1).max(800);
+
+const hrefSchema = z.string()
+  .regex(/^(?:#[\w-]*|[a-z0-9_-]+\.html(?:#[\w-]+)?)$/);
+
+const imageSchema = z.string()
+  .max(500)
+  .refine(
+    value =>
+      /^https:\/\/\S+$/.test(value) ||
+      /^\/api\/media\/[a-f0-9]{24}\/content$/.test(value),
+    'Use an HTTPS URL or an uploaded /api/media/<id>/content URL.'
+  );
+
+const item = z.strictObject({
+  id: z.string().refine(
+    id => library.has(id),
+    'Choose an exact library ID from the copied prompt.'
+  ),
+
+  heading: text.optional(),
+
+  headings: z.array(text).min(1).max(16).optional(),
+
+  text: text.optional(),
+
+  texts: z.array(text).min(1).max(16).optional(),
+
+  button: text.optional(),
+
+  buttons: z.array(text).min(1).max(8).optional(),
+
+  href: hrefSchema.optional(),
+
+  hrefs: z.array(hrefSchema).min(1).max(8).optional(),
+
+  background: color.optional(),
+
+  color: color.optional(),
+
+  accent: color.optional(),
+
+  secondary: color.optional(),
+
+  cardBackground: color.optional(),
+
+  borderColor: color.optional(),
+
+  image: imageSchema.optional(),
+
+  images: z.array(imageSchema).min(1).max(12).optional(),
+
+  alt: text.optional(),
+
+  alts: z.array(text).min(1).max(12).optional()
 });
 const schema=z.strictObject({format:z.literal('blocknest/v1'),pages:z.array(z.strictObject({
  title:text.max(80).regex(/^[^<>/\\]+$/),filename:z.string().regex(/^[a-z0-9][a-z0-9_-]{0,64}\.html$/),
@@ -81,59 +147,573 @@ function put(node,selector,value){
  }
  if(!first)target.append(value);
 }
-function render(doc,b){
- const node=makeNode(doc,library.get(b.id));
- if(!node)throw Error('Unable to insert '+b.id);
- if(b.background)node.style.setProperty('background-color',b.background,'important');
- if(b.color)node.style.setProperty('color',b.color,'important');
- if(node.dataset.store){if(b.accent)node.dataset.accent=b.accent;return node;}
- const heading='h1,h2,h3,h4,h5,h6';
- put(node,heading,b.heading||(node.matches(heading)?b.text:''));
- put(node,'p,blockquote,figcaption',b.text);
- put(node,'a.btn,button,[role=button]',b.button);
- if(node.matches('a,button'))put(node,'a,button',b.button||b.text);
- const action=node.matches('a,button')?node:node.querySelector('a.btn,button,a');
- if(action&&b.href){
-   if(action.localName==='a')action.setAttribute('href',b.href);
-   else{
-    const link=doc.createElement('a');link.className=action.className;link.textContent=action.textContent;link.href=b.href;
-    if(action===node)return link;
-    action.replaceWith(link);
-   }
- }
- const image=node.matches('img')?node:node.querySelector('img');
- if(image&&b.image){image.src=b.image;image.alt=b.alt||'';}
- return node;
+
+function putElementText(target, value) {
+  if (!target || !value) return;
+
+  const walker = target.ownerDocument.createTreeWalker(
+    target,
+    NodeFilter.SHOW_TEXT
+  );
+
+  let first;
+
+  while (walker.nextNode()) {
+    const currentText = walker.currentNode;
+
+    if (!currentText.nodeValue.trim()) continue;
+
+    if (!first) {
+      first = currentText;
+      currentText.nodeValue = value;
+    } else {
+      currentText.nodeValue = '';
+    }
+  }
+
+  if (!first) {
+    target.append(value);
+  }
 }
-export async function parseBlueprint(raw,api){
- if(raw.length>3600000)throw Error('The pasted design is too large.');
- const input=JSON.parse(raw.trim().replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,''));
- if(input?.format==='blocknest/studio-1'){
-  if(!Array.isArray(input.pages)||!input.pages.length||input.pages.length>10)throw Error('Restore up to 10 saved pages at once.');
-  return api('admin/projects/validate','POST',{pages:input.pages.map(({name,filename,design})=>({name,filename,design,folder:'',template:'custom'}))});
- }
- const parsed=schema.safeParse(input);
- if(!parsed.success){
-  const issue=parsed.error.issues[0];
-  throw Error(issue.path.join('.')+' — '+issue.message);
- }
- const pages=parsed.data.pages,paths=new Set(pages.map(p=>p.filename));
- if(pages[0].filename!=='index.html'||paths.size!==pages.length)throw Error('Start with index.html and use unique filenames.');
- const result=[];
- for(const p of pages){
-  const doc=new DOMParser().parseFromString('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" id="landing-css" href="/landing/css/style.bundle.css"></head><body></body></html>','text/html');
-  doc.title=p.title;
-  if(pages.length>1){
-   const nav=doc.createElement('nav');nav.className='container d-flex gap-4 py-3 flex-wrap';
-   for(const page of pages){const a=doc.createElement('a');a.href=page.filename;a.textContent=page.title;nav.append(a);}
-   doc.body.append(nav);
+
+function matchAll(node, selector) {
+  return [
+    ...(node.matches(selector) ? [node] : []),
+    ...node.querySelectorAll(selector)
+  ];
+}
+
+function putAll(node, selector, singleValue, arrayValues) {
+  const targets = matchAll(node, selector);
+
+  if (!targets.length) return targets;
+
+  if (Array.isArray(arrayValues) && arrayValues.length) {
+    targets.forEach((target, idx) => {
+      if (arrayValues[idx]) {
+        putElementText(target, arrayValues[idx]);
+      }
+    });
+  } else if (singleValue) {
+    putElementText(targets[0], singleValue);
   }
-  for(const b of p.blocks){
-   if(b.href&&!b.href.startsWith('#')&&!paths.has(b.href.split('#')[0]))throw Error('Missing linked page '+b.href);
-   doc.body.append(render(doc,b));
+
+  return targets;
+}
+
+/* =========================================================
+   5. RENDER BLOCKNEST COMPONENTS
+========================================================= */
+
+function render(doc, b, brand = null, imagePool = [], imageCursor = { value: 0 }) {
+  let node = makeNode(
+    doc,
+    library.get(b.id)
+  );
+
+  if (!node) {
+    throw Error('Unable to insert ' + b.id);
   }
-  const clean=await api('validate','POST',{kind:'page',source:'<!doctype html>'+doc.documentElement.outerHTML});
-  result.push({name:p.title,filename:p.filename,html:clean.source});
- }
- return result;
+
+  // Background color
+
+  if (b.background) {
+    node.style.setProperty(
+      'background-color',
+      b.background,
+      'important'
+    );
+  }
+
+  // Text color
+
+  const textColor = b.color || brand?.ink;
+
+  if (textColor) {
+    node.style.setProperty(
+      'color',
+      textColor,
+      'important'
+    );
+  }
+
+  // Dynamic store components
+
+  if (node.dataset.store) {
+    if (b.accent || brand?.accent) {
+      node.dataset.accent = b.accent || brand.accent;
+    }
+
+    return node;
+  }
+
+  // Card styling
+
+  const cardBg = b.cardBackground || brand?.card;
+  const borderCol = b.borderColor || brand?.border;
+
+  if (cardBg || borderCol) {
+    for (const card of matchAll(node, '.card')) {
+      if (cardBg) {
+        card.style.setProperty('background-color', cardBg, 'important');
+      }
+
+      if (borderCol) {
+        card.style.setProperty('border-color', borderCol, 'important');
+      }
+    }
+  }
+
+  // Headings
+
+  const heading = 'h1,h2,h3,h4,h5,h6';
+
+  putAll(
+    node,
+    heading,
+    b.heading || (node.matches(heading) ? b.text : ''),
+    b.headings
+  );
+
+  // Paragraphs
+
+  putAll(
+    node,
+    'p,blockquote,figcaption',
+    b.text,
+    b.texts
+  );
+
+  // Buttons and internal navigation
+
+  const buttonSelector = 'a.btn,button,[role=button]';
+  const buttons = putAll(
+    node,
+    buttonSelector,
+    b.button,
+    b.buttons
+  );
+
+  if (node.matches('a,button')) {
+    put(
+      node,
+      'a,button',
+      b.buttons?.[0] || b.button || b.text
+    );
+  }
+
+  const hrefList = Array.isArray(b.hrefs) && b.hrefs.length
+    ? b.hrefs
+    : b.href
+      ? [b.href]
+      : [];
+
+  const actionTargets = buttons.length
+    ? buttons
+    : matchAll(node, 'a.btn,button,a');
+
+  hrefList.forEach((href, idx) => {
+    const action = actionTargets[idx];
+
+    if (!action || !href) return;
+
+    if (action.localName === 'a') {
+      action.setAttribute('href', href);
+    } else {
+      const link = doc.createElement('a');
+      link.className = action.className;
+      link.textContent = action.textContent;
+      link.setAttribute('href', href);
+
+      if (action === node) {
+        node = link;
+        return;
+      }
+
+      action.replaceWith(link);
+    }
+  });
+
+  // Image handling (update all images in section; never leave default /alpine.jpg when unprovided)
+
+  const images = matchAll(node, 'img');
+  const primaryAccent = b.accent || brand?.accent || '#4f46e5';
+  const secondaryAccent = b.secondary || brand?.secondary || primaryAccent;
+
+  images.forEach((image, idx) => {
+    const supplied =
+      b.images?.[idx] ||
+      (idx === 0 ? b.image : '') ||
+      (imagePool.length
+        ? imagePool[imageCursor.value++ % imagePool.length].url
+        : '');
+
+    if (supplied) {
+      image.src = supplied;
+      image.alt =
+        b.alts?.[idx] ||
+        b.alt ||
+        b.headings?.[idx] ||
+        b.heading ||
+        brand?.name ||
+        '';
+      return;
+    }
+
+    const rawSrc = image.getAttribute('src') || '';
+
+    if (
+      rawSrc === '/alpine.jpg' ||
+      rawSrc.startsWith('/landing/demo/img/')
+    ) {
+      const placeholder = doc.createElement('div');
+      placeholder.className =
+        'rounded-3 d-flex flex-column align-items-center justify-content-center text-center p-4 w-100';
+      placeholder.style.minHeight = '240px';
+      placeholder.style.background =
+        `linear-gradient(135deg, ${primaryAccent}22, ${secondaryAccent}33)`;
+      placeholder.style.border =
+        `1px solid ${borderCol || primaryAccent + '44'}`;
+      placeholder.style.color = textColor || '#1f2937';
+
+      const label = doc.createElement('span');
+      label.className = 'fw-semibold fs-5';
+      label.textContent =
+        b.alts?.[idx] ||
+        b.alt ||
+        b.headings?.[idx] ||
+        b.heading ||
+        brand?.name ||
+        'Visual Showcase';
+
+      placeholder.append(label);
+      image.replaceWith(placeholder);
+    }
+  });
+
+  return node;
+}
+
+/* =========================================================
+   6. PARSE AND VALIDATE AI-GENERATED WEBSITE
+========================================================= */
+
+export async function parseBlueprint(raw, api, userImages = []) {
+  if (typeof raw !== 'string' || !raw.trim()) {
+    throw Error('Please paste a valid website JSON response.');
+  }
+
+  if (raw.length > 3600000) {
+    throw Error('The pasted design is too large.');
+  }
+
+  let input;
+
+  try {
+    input = JSON.parse(
+      raw
+        .trim()
+        .replace(/^```(?:json)?\s*/i, '')
+        .replace(/\s*```$/, '')
+    );
+  } catch {
+    throw Error(
+      'Invalid JSON. Please paste the complete JSON response.'
+    );
+  }
+
+  /* =======================================================
+     RESTORE EXISTING BLOCKNEST PROJECT
+  ======================================================= */
+
+  if (input?.format === 'blocknest/studio-1') {
+    if (
+      !Array.isArray(input.pages) ||
+      !input.pages.length ||
+      input.pages.length > 30
+    ) {
+      throw Error(
+        'Restore up to 30 saved pages at once.'
+      );
+    }
+
+    return api(
+      'admin/projects/validate',
+      'POST',
+      {
+        pages: input.pages.map(
+          ({ name, filename, design }) => ({
+            name,
+            filename,
+            design,
+            folder: '',
+            template: 'custom'
+          })
+        )
+      }
+    );
+  }
+
+  /* =======================================================
+     VALIDATE NEW AI WEBSITE JSON
+  ======================================================= */
+
+  const parsed = schema.safeParse(input);
+
+  if (!parsed.success) {
+    const issue = parsed.error.issues[0];
+
+    throw Error(
+      issue.path.join('.') + ' — ' + issue.message
+    );
+  }
+
+  const brand = parsed.data.brand;
+
+  const pages = parsed.data.pages;
+
+  const paths = new Set(
+    pages.map(page => page.filename)
+  );
+
+  /* =======================================================
+     PROTECT PRIVATE ADMIN ROUTES
+  ======================================================= */
+
+  if (
+    pages.some(page =>
+      /^(?:admin|dashboard|login|register|auth)\.html$/i
+        .test(page.filename)
+    )
+  ) {
+    throw Error(
+      'Keep private screens out of public pages. Your protected /admin is created automatically.'
+    );
+  }
+
+  /* =======================================================
+     CHECK HOMEPAGE AND UNIQUE FILENAMES
+  ======================================================= */
+
+  if (
+    pages[0].filename !== 'index.html' ||
+    paths.size !== pages.length
+  ) {
+    throw Error(
+      'Start with index.html and use unique filenames.'
+    );
+  }
+
+  const result = [];
+  const imagePool = Array.isArray(userImages)
+    ? userImages.filter(img => img?.url)
+    : [];
+  const imageCursor = { value: 0 };
+
+  /* =======================================================
+     CREATE EACH WEBSITE PAGE
+  ======================================================= */
+
+  for (const page of pages) {
+    const doc = new DOMParser().parseFromString(
+      '<!DOCTYPE html>' +
+      '<html lang="en">' +
+      '<head>' +
+      '<meta charset="utf-8">' +
+      '<meta name="viewport" ' +
+      'content="width=device-width, initial-scale=1">' +
+      '<link id="landing-css" ' +
+      'href="/landing/css/style.bundle.css" ' +
+      'rel="stylesheet">' +
+      '</head>' +
+      '<body></body>' +
+      '</html>',
+      'text/html'
+    );
+
+    doc.title = brand
+      ? page.title + ' · ' + brand.name
+      : page.title;
+
+    /* =====================================================
+       APPLY DYNAMIC BRAND COLORS
+    ===================================================== */
+
+    if (brand) {
+      doc.body.style.backgroundColor = brand.surface;
+
+      doc.body.style.color = brand.ink;
+    }
+
+    /* =====================================================
+       AUTOMATIC SHARED NAVIGATION
+    ===================================================== */
+
+    if (pages.length > 1) {
+      const nav = doc.createElement('nav');
+
+      nav.className =
+        'container-fluid px-4 d-flex gap-4 py-3 flex-wrap align-items-center';
+
+      if (brand) {
+        nav.style.backgroundColor = brand.surface;
+        nav.style.borderBottom =
+          '1px solid ' + (brand.border || brand.accent + '26');
+      }
+
+      if (brand) {
+        const wordmark = doc.createElement('a');
+
+        wordmark.textContent = brand.name;
+
+        wordmark.href = 'index.html';
+
+        wordmark.className =
+          'fs-4 fw-semibold me-auto';
+
+        wordmark.style.color = brand.ink;
+
+        if (brand.type === 'editorial') {
+          wordmark.style.fontFamily = 'Georgia, serif';
+        }
+
+        nav.classList.add('align-items-center');
+
+        nav.append(wordmark);
+      }
+
+      for (const navPage of pages) {
+        // Product details are opened from product listings.
+
+        if (
+          navPage.blocks.some(
+            block =>
+              block.id ===
+              'Components/store/product-detail'
+          )
+        ) {
+          continue;
+        }
+
+        const link = doc.createElement('a');
+
+        link.href = navPage.filename;
+
+        link.textContent = navPage.title;
+
+        if (brand) {
+          link.style.color = brand.ink;
+        }
+
+        nav.append(link);
+      }
+
+      doc.body.append(nav);
+    }
+
+    /* =====================================================
+       GENERATE PAGE BLOCKS
+    ===================================================== */
+
+    for (const block of page.blocks) {
+      if (
+        block.href &&
+        !block.href.startsWith('#') &&
+        !paths.has(block.href.split('#')[0])
+      ) {
+        throw Error(
+          'Missing linked page ' + block.href
+        );
+      }
+
+      const part = render(doc, block, brand, imagePool, imageCursor);
+
+      /* Dynamic store accent */
+
+      if (
+        brand &&
+        part.dataset.store &&
+        !block.accent
+      ) {
+        part.dataset.accent = brand.accent;
+      }
+
+      /* Dynamic typography */
+
+      if (brand?.type === 'editorial') {
+        const headings = [
+          ...(part.matches('h1,h2,h3')
+            ? [part]
+            : []),
+
+          ...part.querySelectorAll('h1,h2,h3')
+        ];
+
+        for (const heading of headings) {
+          heading.style.fontFamily = 'Georgia, serif';
+        }
+      }
+
+      /* Dynamic button colors */
+
+      const actions = [
+        part,
+        ...part.querySelectorAll('a.btn,button')
+      ].filter(el => el.matches('.btn,button'));
+
+      actions.forEach((action, idx) => {
+        if (!block.accent && !block.secondary && !brand) return;
+
+        const isSecondary =
+          idx > 0 ||
+          action.classList.contains('btn-secondary') ||
+          action.classList.contains('btn-outline-primary') ||
+          action.classList.contains('btn-outline-secondary');
+
+        const buttonColor = isSecondary
+          ? (block.secondary || brand?.secondary || block.accent || brand?.accent)
+          : (block.accent || brand?.accent);
+
+        if (!buttonColor) return;
+
+        if (isSecondary && action.className.includes('outline')) {
+          action.style.borderColor = buttonColor;
+          action.style.color = buttonColor;
+          action.style.backgroundColor = 'transparent';
+        } else {
+          action.style.backgroundColor = buttonColor;
+          action.style.borderColor = buttonColor;
+          action.style.color = '#ffffff';
+        }
+      });
+
+      doc.body.append(part);
+    }
+
+    /* =====================================================
+       BACKEND SECURITY VALIDATION
+    ===================================================== */
+
+    const clean = await api(
+      'validate',
+      'POST',
+      {
+        kind: 'page',
+
+        source:
+          '<!doctype html>' +
+          doc.documentElement.outerHTML
+      }
+    );
+
+    result.push({
+      name: page.title,
+
+      filename: page.filename,
+
+      html: clean.source
+    });
+  }
+
+  return result;
 }

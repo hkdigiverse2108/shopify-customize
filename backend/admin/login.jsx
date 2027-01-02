@@ -1,4 +1,4 @@
-import {useState} from 'react';
+import {useState,useEffect} from 'react';
 import {createRoot} from 'react-dom/client';
 import {Store,LockKeyhole,Mail,ArrowRight,Eye,EyeOff} from 'lucide-react';
 import {Input} from './components/common/Input/Input';
@@ -16,7 +16,7 @@ function OwnerLogin(){
   if(busy)return;
   const credentials=Object.fromEntries(new FormData(event.currentTarget));
   wait(true);fail('');
-  try{await request('owner-login',credentials);location.replace('/admin');}
+  try{await request('owner-login',credentials);location.replace(location.search==='?local=1'?'/admin?local=1':'/admin');}
   catch(e){fail(e.message);wait(false);}
  }
  return <main className="loginPage">

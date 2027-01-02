@@ -48,10 +48,11 @@ export default function Upload({close,initialPrompt}){
      <button aria-pressed={!prompt} disabled={busy} onClick={()=>{switchTo(false);fail('');}}><FileUp size={16}/> React / MERN</button>
      <button aria-pressed={prompt} disabled={busy} onClick={()=>{switchTo(true);fail('');}}><ClipboardList size={16}/> AI prompt &amp; JSON</button>
     </div>
-    {prompt?<PromptImport initial={json} {...{run,busy,close}}/>:<>
+    {prompt?<PromptImport initial={json} {...{run,busy,close}}/>:review&&website?
+     <WebsiteReview data={website} {...{run,busy,close}} back={()=>{reviewSite(false);fail('');}}/>:<>
      <label className={styles.drop}>Choose a project ZIP or source files
       <input type="file" multiple accept=".zip,.html,.htm,.css,.jsx,.tsx,.js,.ts,.mjs,.cjs,.json" disabled={busy} onChange={e=>{const list=[...e.target.files];e.target.value='';if(list.length)run(()=>upload(list));}}/>
-      <small>Up to 180 source files · 512 KiB each · 4 MiB combined · ZIP up to 32 MiB</small>
+      <small>ZIP websites open in a new folder. Up to 24 JPEG, PNG, GIF or WebP images · 180 source files · 512 KiB each · 4 MiB combined · ZIP up to 32 MiB</small>
      </label>
      <p>Use frontend/ and backend/ folders in a MERN ZIP. Server files are available in Code and included under imports/ when you push. BlockNest runs the generated store API. Uploaded server modules are never executed.</p>
      <Button variant="secondary" disabled={busy} onClick={()=>run(async()=>{await navigator.clipboard.writeText(codeUploadPrompt());setCodePromptCopied(true);})}>

@@ -29,7 +29,13 @@ export function Management({user,onExpire,section}){
  const tab=['Overview','Placed','Shipped'].includes(section)?'Orders':section;
  const [query,search]=useState(''),[filter,choose]=useState(section==='Shipped'?'shipped':section==='Placed'?'placed':''),[opened,open]=useState('');
  const reload=useCallback(async()=>{try{set(await api.load());fail('');}catch(e){fail(e.message);}},[api]);
- useEffect(()=>{reload();const t=setInterval(reload,20000);return ()=>clearInterval(t);},[reload]);
+ useEffect(()=>{
+   reload();
+   const stream=new EventSource('/api/store/events');
+   stream.onmessage=event=>{if(event.data!=='sync')reload();};
+   const t=setInterval(reload,20000);
+   return ()=>{stream.close();clearInterval(t);};
+ },[reload]);
  async function save(fn,text){
    try{await fn();notify(text);await reload();}catch(e){notify('');fail(e.message);}
  }
@@ -48,7 +54,7 @@ export function Management({user,onExpire,section}){
    [UsersRound,'Customers',people.size],[Package,'Low stock sizes',data.low.length]].map(([Icon,label,value])=>
    <article key={label}><Icon size={18}/>{label}<strong>{value}</strong></article>)}</div>}
    <div className={style.card}>
-    <nav><b>{section==='Overview'?'Recent orders':tab==='Orders'?shown.length+' orders':section==='Payments'?'Checkout settings':section}</b>
+    <nav><b>{section==='Overview'?'Recent orders':tab==='Orders'?shown.length+(shown.length===1?' order':' orders'):section==='Payments'?'Checkout settings':section}</b>
     {section==='Overview'&&<a href="#orders">All orders ↗</a>}
         <button title="Refresh" aria-label="Refresh" onClick={reload}><RefreshCw size={15}/></button></nav>
     {error&&<p role="alert">{error}</p>}{message&&<p role="status">{message}</p>}
@@ -61,7 +67,7 @@ export function Management({user,onExpire,section}){
      {!shown.length&&<p>No orders to show. Orders matching your filters will appear here.</p>}
      {(section==='Overview'?shown.slice(0,6):shown).map(o=><button key={o.number} className={style.row} onClick={()=>open(o.number)}>
        <span><b>{o.buyerInfo.name}</b><small>{o.number}</small></span>
-       <span>{date(o.createdAt)}<small>{o.source}</small></span><span>{o.method.toUpperCase()} · {o.payment}</span>
+       <span>{date(o.createdAt)}<small title={o.source}>{o.source?.startsWith('draft-')?'Browser preview':o.source}</small></span><span>{o.method.toUpperCase()} · {o.payment}</span>
        <b>{money(o.total)}</b><span><em data-state={o.status}>{o.status==='pending'?'Placed':o.status}</em> ↗</span></button>)}
     </>}
     {tab==='Customers'&&(!people.size?<p>Customer accounts and guest orders will appear here.</p>:

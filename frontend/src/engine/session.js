@@ -19,6 +19,8 @@ import { makeNode } from './fragments';
 import { actions } from './actions';
 import { canEdit } from './matching';
 
+// Per-project cart for a reversible, read-only canvas walkthrough.
+const baskets=new Map();
 export function attach(doc, signal, emit, onKey, snapshot) {
   const model=documentModel(doc,snapshot?.design);
   const selection = createSelection(doc, emit, signal);
@@ -110,6 +112,7 @@ export function attach(doc, signal, emit, onKey, snapshot) {
       return count;
     }
     if (type==='checkpoint') return storage(type,data);
+    if (type==='designSnapshot') return model.snapshot(storage('capture'));
     if (preview) return;
     if(type==='bind'){
       const node=selection.node;
@@ -121,7 +124,6 @@ export function attach(doc, signal, emit, onKey, snapshot) {
       return;
     }
     if (type==='source') return source(type);
-    if (type==='designSnapshot') return model.snapshot(storage('capture'));
     if (type==='applySource') {prepare();return source(type,data);}
     if (['capture','captureBlock','preset'].includes(type)) {
       prepare();
@@ -167,7 +169,9 @@ export function attach(doc, signal, emit, onKey, snapshot) {
   }
 
   function start() {
-    const disconnect=connectStore(doc,catalogCss,{interactive:()=>preview,onResize:()=>selection.schedule()});
+    const key=String(snapshot?.owner||'')+'/'+(snapshot?.folder||'');
+    if(!baskets.has(key))baskets.set(key,{lines:[]});
+    const disconnect=connectStore(doc,catalogCss,{previewCart:baskets.get(key),interactive:()=>preview,onResize:()=>selection.schedule()});
     signal.addEventListener("abort",disconnect,{once:true});
     update(doc.querySelector('h1') || doc.querySelector('main') || doc.body);
     emit('history', history.state());

@@ -1,10 +1,34 @@
-import {useState} from 'react';
-import {Copy,Check} from 'lucide-react';
-import {Button} from '../../../components/common/Button/Button';
-import {Input} from '../../../components/common/Input/Input';
-import {useEditor} from '../../../context/EditorContext';
-import {catalogSize,designPrompt,parseBlueprint} from '../../../services/blueprint';
-import {accept} from '../../../services/generate';
+import { useState, useMemo } from 'react';
+
+import {
+  Copy,
+  Check,
+  Sparkles,
+  Eye,
+  FolderPlus,
+  Undo2,
+  ExternalLink,
+  ImagePlus,
+  X
+} from 'lucide-react';
+
+import { Button } from '../../../components/common/Button/Button';
+import { Input } from '../../../components/common/Input/Input';
+import { useEditor } from '../../../context/EditorContext';
+
+import {
+  catalogSize,
+  designPrompt,
+  parseBlueprint
+} from '../../../services/blueprint';
+
+import {
+  readBrand,
+  cleanFolder
+} from '../../../services/websiteImport';
+
+import { accept } from '../../../services/generate';
+
 import styles from './Upload.module.css';
 
 export function PromptImport({initial='',close,run,busy}){

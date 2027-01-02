@@ -1,3 +1,5 @@
+import {CompanyAccess} from './features/CompanyAccess/CompanyAccess';
+import {Settings} from 'lucide-react';
 import {createRoot} from 'react-dom/client';
 import {useState,useEffect} from 'react';
 import {LayoutDashboard,ShoppingBag,Package,Users,Boxes,CreditCard,ArrowUpRight,Store,LogOut,Menu,X,Truck,ClipboardList,KeyRound,Eye,EyeOff} from 'lucide-react';
@@ -13,14 +15,16 @@ import './styles/dashboard.css';
 
 const pages=[
  ['Overview',LayoutDashboard],['Orders',ShoppingBag],['Placed',ClipboardList],['Shipped',Truck],
- ['Products',Package],['Customers',Users],['Low stock',Boxes],['Payments',CreditCard]
+ ['Products',Package],['Customers',Users],['Low stock',Boxes],['Payments',CreditCard],['Team and domain',Settings]
 ];
 const path=label=>label.toLowerCase().replaceAll(' ','-');
 const read=()=>pages.find(([label])=>'#'+path(label)===location.hash)?.[0]||'Overview';
 const expire=()=>location.replace('/admin/login');
 
 function Dashboard(){
- const [tab,select]=useState(read),[user,set]=useState(),[error,fail]=useState('');
+ const [selected,select]=useState(read),[user,set]=useState(),[error,fail]=useState('');
+ const canManage=user?.role==='superadmin';
+ const tab=selected==='Team and domain'&&!canManage?'Overview':selected;
  const [drawer,toggle]=useState(false);
  const [pwOpen,setPwOpen]=useState(false),[curPw,setCurPw]=useState(''),[newPw,setNewPw]=useState(''),[showCur,setShowCur]=useState(false),[showNew,setShowNew]=useState(false),[pwBusy,setPwBusy]=useState(false),[pwMsg,setPwMsg]=useState('');
  useEffect(()=>{
@@ -48,8 +52,8 @@ function Dashboard(){
  return <div className="adminShell">
    {drawer&&<button aria-label="Dismiss sidebar" className="shade" onClick={()=>toggle(false)}/>}
    <aside className="side" data-open={drawer}>
-    <div className="identity"><span><Store size={20}/></span><div><strong title={user.website}>{user.website}</strong><small>Store admin</small></div></div>
-    <nav aria-label="Store management">{pages.map(([label,Icon])=>
+    <div className="identity"><span><Store size={20}/></span><div><strong title={user.website}>{user.website}</strong><small>{canManage?'Super admin':'Subadmin'}</small></div></div>
+    <nav aria-label="Store management">{pages.filter(([name])=>canManage||name!=='Team and domain').map(([label,Icon])=>
      <a key={label} href={'#'+path(label)} onClick={()=>toggle(false)}
        data-child={['Placed','Shipped'].includes(label)} aria-current={label===tab?'page':undefined}>
        <Icon size={17}/>{label==='Placed'?'Orders placed':label==='Shipped'?'Orders shipped':label}
@@ -74,10 +78,10 @@ function Dashboard(){
      <header className="heading">
       <button aria-label="Toggle sidebar" onClick={()=>toggle(!drawer)}>{drawer?<X/>:<Menu/>}</button>
       <div><span>Store management</span><h1>{tab==='Placed'?'Orders placed':tab==='Shipped'?'Orders shipped':tab}</h1></div>
-      <a href="/" target="_blank" rel="noopener">View store <ArrowUpRight size={16}/></a>
+      {user.storeLink?<a href={user.storeLink} target="_blank" rel="noopener">{user.storeLink==='/'?'View store':'View preview'} <ArrowUpRight size={16}/></a>:<small>{canManage?'No published storefront yet':'Storefront unpublished'}</small>}
      </header>
      {error&&<p role="alert">{error}</p>}
-     {tab==='Products'?<Products user={user} onExpire={expire}/>:<Management key={tab} user={user} onExpire={expire} section={tab}/>}
+     {tab==='Team and domain'&&canManage?<CompanyAccess call={data=>request('admin/company',data)}/>:tab==='Products'?<Products user={user} onExpire={expire}/>:<Management key={tab} user={user} onExpire={expire} section={tab}/>}
    </section>
  </div>;
 }
