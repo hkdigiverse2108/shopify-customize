@@ -81,12 +81,12 @@ export function useEditorState(pageId, preview, routeGuard,owner) {
   const editing = useEditing(canvas, pageId, preview, notify, layout, hidden, setHidden, routeGuard,draft);
   const documents=useDocuments(api,canvas,editing,pageId,openPage,notify);
   const {page}=documents;
-  async function openAdmin(section=''){
+  async function openAdmin(section='', refPageId=''){
     const target=window.open('about:blank','_blank');
     if(!target)return notify('Allow pop-ups to open this website’s admin.',true);
     target.opener=null;
     try{
-      const {adminUrl}=await api('admin/releases');
+      const {adminUrl}=await api('admin/releases', 'GET', undefined, undefined, refPageId ? {page: refPageId} : undefined);
       target.location.replace(adminUrl+(section?'#'+section:''));
     }catch(e){target.close();notify(e.message,true);}
   }

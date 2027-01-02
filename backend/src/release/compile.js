@@ -6,7 +6,7 @@ import {mkdir,writeFile,access} from 'node:fs/promises';
 import {HttpError} from '../common/httpStatus.js';
 import {createHash} from 'node:crypto';
 const require=createRequire(import.meta.url);
-const allowed=new Set(['react','react-dom/client','react/jsx-runtime','react-dom']);
+const allowed=new Set(['react','react-dom/client','react/jsx-runtime','react-dom','lucide-react','framer-motion','clsx']);
 export const digest=buffer=>createHash('sha256').update(buffer).digest('hex');
 export function checkSecrets(path,bytes){
    if(Object.entries(process.env).some(([k,v])=>/(?:CLIENT_SECRET|TOKEN_KEY|WEBHOOK_SECRET|KEY_SECRET|API_KEY)$/.test(k)&&v.length>15&&bytes.includes(v))) throw new HttpError(422,'Server secret detected. Remove it before publishing.');

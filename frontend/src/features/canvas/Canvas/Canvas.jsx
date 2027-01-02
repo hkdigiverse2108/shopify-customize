@@ -10,7 +10,7 @@ import { viewportSize } from '../devices';
 import styles from './Canvas.module.css';
 
 export function Canvas() {
-  const { documents, canvas, preview, page, device, zoom, setPercent, openPage } = useEditor();
+  const { documents, canvas, preview, page, device, zoom, setPercent, openPage, dirty, draft } = useEditor();
   const area = useRef(null);
   const [box, setBox] = useState({ width: 800, height: 640 });
   const { width, height, scale, percent } = viewportSize(box, device, zoom);
@@ -26,8 +26,8 @@ export function Canvas() {
   }, [width, height, percent, canvas.dispatch, setPercent]);
   const { phase } = canvas;
   useLayoutEffect(()=>{
-    if(preview&&phase==='ready')return overlayBlocks(canvas,documents.api,scale);
-  },[preview,phase,documents.api,scale,page?.id]);
+    if(phase==='ready')return overlayBlocks(canvas,documents.api,scale,!preview);
+  },[preview,phase,documents.api,scale,page?.id,dirty,draft]);
   useLayoutEffect(() => {
     area.current.parentElement.scrollLeft = 0;
   }, [page, device, zoom, preview]);

@@ -21,4 +21,19 @@
 .folder { margin-left:var(--s2); border-left:1px solid var(--edge); }
 .folder summary { display:flex; align-items:center; gap:var(--s2); cursor:pointer; padding:var(--s2); color:var(--subtle); font-size:var(--ui); overflow-wrap:anywhere; }
 .folder summary svg { flex:none; }
-.menu { padding:var(--s1); background:var(--soft); border-radius:var(--radius); margin:0 var(--s3); }
+.company { margin:var(--s2) var(--s3); padding:var(--s2); border:1px solid var(--edge); border-radius:var(--radius); background:var(--soft); overflow:hidden; }
+.company[data-active="true"] { border-color:var(--accent); }
+.company summary { display:flex; align-items:center; gap:var(--s2); cursor:pointer; padding:var(--s1) var(--s1) var(--s2); color:var(--ink); font-size:var(--ui); font-weight:650; min-width:0; }
+.company summary svg { flex:none; color:var(--accent); }
+.companyName { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.list .delFolderBtn { width:24px; height:24px; margin:0 0 0 auto; padding:0; border-radius:var(--radius-sm); color:var(--subtle); justify-content:center; flex:none; }
+.list .delFolderBtn:hover { color:#e05d5d; background:var(--hover-ui); }
+.list .delFolderBtn svg { color:inherit; }
+.companyBtns { display:grid; grid-template-columns:1fr 1fr; gap:6px; margin:0 0 var(--s2); }
+.list .adminBtn { width:100%; height:28px; margin:0; padding:0 var(--s2); border-radius:var(--radius-sm); background:var(--tint); color:var(--accent); font-size:11px; font-weight:650; gap:5px; justify-content:center; white-space:nowrap; }
+.list .adminBtn:hover { background:var(--accent); color:#fff; }
+.company .row { margin:var(--s1) 0; }
+.company .list button, .company .row button { width:auto; }
+.menu { position:fixed; z-index:200; min-width:148px; padding:4px; background:var(--canvas); border:1px solid var(--edge); box-shadow:var(--float); border-radius:var(--radius-sm); display:grid; gap:2px; }
+.menu button { border:0; background:none; width:100%; margin:0; height:30px; padding:0 var(--s2); font-size:var(--small); font-weight:480; color:var(--subtle); border-radius:var(--radius-sm); display:flex; align-items:center; text-align:left; cursor:pointer; }
+.menu button:hover { color:var(--ink); background:var(--hover-ui); }

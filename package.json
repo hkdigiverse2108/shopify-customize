@@ -5,6 +5,7 @@
   "engines": { "node": ">=22.14" },
   "scripts": {
     "start": "node scripts/local.mjs",
+    "start:prod": "node scripts/local.mjs --prod",
     "dev": "node scripts/local.mjs",
     "owner": "node scripts/operator.mjs owner",
     "github": "node scripts/operator.mjs github"

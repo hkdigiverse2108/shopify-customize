@@ -1,0 +1,107 @@
+.box {
+  display: grid;
+  gap: var(--s4);
+}
+
+.note {
+  margin: 0;
+  color: var(--subtle);
+  font-size: var(--small);
+  line-height: 1.45;
+}
+
+.form {
+  display: grid;
+  gap: var(--s3);
+  padding: var(--s3);
+  background: var(--soft);
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+}
+
+.eye {
+  border: 0;
+  background: transparent;
+  color: var(--subtle);
+  display: grid;
+  place-items: center;
+  padding: 4px;
+  cursor: pointer;
+}
+
+.eye:hover {
+  color: var(--ink);
+}
+
+.list {
+  display: grid;
+  gap: var(--s2);
+}
+
+.item {
+  display: grid;
+  gap: var(--s2);
+  padding: var(--s3);
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-sm);
+  background: var(--soft);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+}
+
+.meta {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.meta strong {
+  font-size: var(--ui);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.meta span {
+  font-size: var(--small);
+  color: var(--subtle);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.actions {
+  display: flex;
+  gap: var(--s1);
+  flex-wrap: wrap;
+}
+
+.pwRow {
+  display: flex;
+  gap: var(--s2);
+  align-items: flex-end;
+}
+
+.pwRow > div {
+  flex: 1;
+}
+
+.error {
+  color: #e05d5d;
+  font-size: var(--small);
+  margin: 0;
+}
+
+.empty {
+  color: var(--subtle);
+  font-size: var(--small);
+  text-align: center;
+  padding: var(--s3);
+  margin: 0;
+}
+

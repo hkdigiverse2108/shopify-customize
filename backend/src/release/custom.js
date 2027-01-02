@@ -36,10 +36,10 @@ export function customRouter(){
   if(!row)throw new HttpError(404,'Unknown custom component.');
   res.json({code:row.code,props:row.props,files:row.files||[],entry:row.entry||''});
  });
- r.post('/',limitRequests(15,60000),validate(fields),async(req,res)=>{
+ r.post('/',limitRequests(60,60000),validate(fields),async(req,res)=>{
   const {entry,files,props}=req.body;
   const names=new Set(files.map(f=>f.path.toLowerCase()));
-  if(Object.keys(props).length>40||names.size!==files.length)throw new HttpError(422,'Remove duplicate files or extra props.');
+  if(Object.keys(props).length>150||names.size!==files.length)throw new HttpError(422,'Remove duplicate files or extra props.');
   let size=0;
   for(const f of files){
    const bytes=Buffer.from(f.source);

@@ -9,7 +9,7 @@ import styles from './Upload.module.css';
 
 export function PromptImport({initial='',close,run,busy}){
  const ctx=useEditor();
- const [brief,describe]=useState('Create a responsive skincare store with Home, Products, Product details, Cart and Checkout. Use a clean ivory and green theme.'),[input,change]=useState(initial),[copied,mark]=useState(false);
+ const [brief,describe]=useState(''),[input,change]=useState(initial),[copied,mark]=useState(false);
  const [pages,show]=useState([]),[index,select]=useState(0),[folder,set]=useState('Imported website'),[saved,finish]=useState(null);
  const prompt=designPrompt(brief);
  if(saved)return <>
@@ -20,7 +20,7 @@ export function PromptImport({initial='',close,run,busy}){
   })}>Undo site creation</Button>
  </>;
  return <>
-  <Input name="siteBrief" label="1. Describe your website" value={brief} placeholder="A skincare store with a home page, catalog, product details, cart and checkout" onChange={e=>{describe(e.target.value);mark(false);}}/>
+  <Input name="siteBrief" label="1. Describe your website" value={brief} placeholder="Any website: agency, portfolio, SaaS, restaurant, clinic, or online store" onChange={e=>{describe(e.target.value);mark(false);}}/>
   <Button variant="secondary" disabled={busy} onClick={()=>run(async()=>{await navigator.clipboard.writeText(prompt);mark(true);})}>
    {copied?<Check size={16}/>:<Copy size={16}/>}{copied?'Prompt copied':'Copy AI prompt'} · {catalogSize} library items
   </Button>

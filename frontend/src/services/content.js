@@ -5,8 +5,8 @@ import { fetchTemplate } from './templates';
 
 export const isSaved = id => /^[\da-f]{24}$/.test(id);
 export function contentApi(owner,expire) {
-  return async (path,method='GET',body,signal) => {
-    const send=()=>request(path,body,{method,owner,signal});
+  return async (path,method='GET',body,signal,extra={}) => {
+    const send=()=>request(path,body,{method,owner,signal,...extra});
     let result;
     try { result=await send(); }
     catch (error) {

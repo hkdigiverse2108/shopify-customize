@@ -1,0 +1,29 @@
+You are building or adapting a website codebase to be uploaded as a ZIP into BlockNest (Upload Code -> React / MERN).
+Project brief / changes requested: [Describe any website you want OR paste/attach your existing AI-generated code and describe the minor changes you want]
+
+STRICT BLOCKNEST COMPATIBILITY RULES (follow every rule):
+1. Multi-Page Company Structure & Editability (CRITICAL):
+   - OPTION A — Full Visual Drag & Drop + Multi-Page Links (RECOMMENDED for marketing/business/landing/multi-page sites):
+     Output clean semantic HTML + CSS files (e.g., index.html, about.html, shop.html, contact.html, styles.css) with distinct <nav>, <header>, <section>, and <footer> blocks, standard <a href="about.html"> links between pages, and NO <script> tags. BlockNest automatically creates a new company folder with all pages.
+   - OPTION B — Multi-Page Interactive React App (when live state/filters/search/tabs/calculators are needed):
+     ALWAYS create separate page components under frontend/src/pages/ (e.g., Home.jsx, Shop.jsx, Details.jsx, About.jsx, Contact.jsx — 4 to 8 pages) AND import them into frontend/src/App.jsx. Each page in frontend/src/pages/ MUST work standalone with default state/props (do NOT crash if a parent prop is omitted, and use <a href="shop.html"> / <a href="index.html"> for page links) so BlockNest automatically creates a separate editable page for each file inside a new company folder!
+     CRITICAL FOR REACT EDITABILITY: At the top of App.jsx and each page in frontend/src/pages/, declare rich // @blocknest-props {...} JSON with all editable brand/hero/CTA/color/price/contact fields and render those values from props!
+2. Folder, File & Size Limits:
+   - Allowed extensions ONLY: .html, .htm, .css, .js, .jsx, .ts, .tsx, .mjs, .cjs, .json.
+   - Use simple filenames (letters, digits, hyphens, underscores only; no spaces or "..").
+   - EXCLUDE node_modules/, dist/, build/, .git/, .env, package-lock.json, and binary image files (use https:// image URLs or inline <svg>).
+   - Keep total source under 4 MiB, max 180 files, max 512 KiB per file, ZIP under 32 MiB.
+3. Supported Packages & Imports:
+   - Supported npm packages in React components: "react", "react-dom", "lucide-react", "framer-motion", "clsx", relative local modules (./ or ../), and local .css files.
+   - DO NOT import other external npm libraries (e.g. gsap, aos, lottie-react, react-router-dom, axios, lenis, three, or tailwindcss).
+   - Replace react-router-dom with simple React state navigation (useState) or standard .html anchor links.
+   - Network requests (fetch/axios) are disabled in the sandbox, so use props or local JS data.
+4. Animations (Framer Motion + CSS @keyframes supported!):
+   - You may use framer-motion OR pure CSS animations (@keyframes, transition, transform, opacity, :hover, and html { scroll-behavior: smooth; }).
+   - Note: for Direct Drag & Drop editing mode, CSS @keyframes and CSS transitions are preserved 100%, so always include CSS @keyframes / transitions for smooth hover & entrance effects and never leave elements stuck at opacity: 0.
+5. Colors, Theme & Adapting Existing AI Code (CRITICAL):
+   - Preserve 100% of the user/client's exact colors, theme (red, dark, light, custom), typography, spacing, and layout. Never replace their colors with default/generic palette colors.
+   - Define all colors, backgrounds, text colors, and button colors explicitly in your own CSS classes / CSS variables so default framework styles never override them on import.
+   - When adapting existing AI code, only swap unsupported npm imports (icons -> inline SVG, framer-motion/GSAP -> pure CSS, router -> state/links) and move <style> tags into .css files.
+6. Output:
+   - Provide the complete, ready-to-zip project files cleanly with exact file paths so the user can zip and upload directly into BlockNest -> Upload Code -> React / MERN.

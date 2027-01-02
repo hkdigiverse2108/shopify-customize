@@ -15,12 +15,15 @@ export function cleanStylesheet(source='') {
   for (const group of root.nodes) {
     if (group.type==='comment') continue;
     const media=group.type==='atrule';
-    if (media && (group.name!=='media' || !group.nodes || !/^[\w ():\-.,/]+$/.test(group.params))) {
-      invalid('Only @media groups are supported.');
+    const isMedia=media&&group.name==='media'&&group.nodes&&/^[\w ():\-.,/]+$/.test(group.params);
+    const isKeyframes=media&&/^(?:-webkit-)?keyframes$/i.test(group.name)&&group.nodes&&/^[a-zA-Z_-][\w-]{0,79}$/.test(group.params.trim());
+    if (media && !isMedia && !isKeyframes) {
+      invalid('Only @media and @keyframes groups are supported.');
     }
     for (const rule of media?group.nodes:[group]) {
       if (rule.type==='comment') continue;
-      if (rule.type!=='rule'||!rule.selector||rule.selector.length>500||!/^[-\w\s,.#\[\]="'*:()>+~^$|]+$/.test(rule.selector)) {
+      const validKey=isKeyframes&&rule.type==='rule'&&rule.selector&&/^(?:from|to|\d{1,3}(?:\.\d+)?%)(?:\s*,\s*(?:from|to|\d{1,3}(?:\.\d+)?%))*$/i.test(rule.selector.trim());
+      if (!validKey&&(rule.type!=='rule'||!rule.selector||rule.selector.length>500||!/^[-\w\s,.#\[\]="'*:()>+~^$|]+$/.test(rule.selector))) {
         invalid('Use a simple CSS selector on line '+rule.source.start.line+'.');
       }
       for (const d of rule.nodes) {

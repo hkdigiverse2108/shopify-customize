@@ -1,18 +1,21 @@
 // Modified for GitHub Studio on 30 December 2026.
 import {useState} from 'react';
-import {FileUp,ClipboardList} from 'lucide-react';
+import {FileUp,ClipboardList,Copy,Check} from 'lucide-react';
 import {Button} from '../../../components/common/Button/Button';
+import {Input} from '../../../components/common/Input/Input';
 import {Modal} from '../../../components/common/Modal/Modal';
 import {useEditor} from '../../../context/EditorContext';
-import {declared,importFiles} from '../../../services/imports';
-import {readUpload,defaultEntry,serverFile,clientModule} from '../../../services/sourceArchive';
+import {codeUploadPrompt} from '../../../services/blueprint';
+import {declared,importFiles,importMultiPage} from '../../../services/imports';
+import {readUpload,defaultEntry,serverFile,clientModule,detectPages,suggestedFolder} from '../../../services/sourceArchive';
 import {PromptImport} from './PromptImport';
 import styles from './Upload.module.css';
 
 export default function Upload({close,initialPrompt}){
  const ctx=useEditor(),[files,set]=useState([]),[busy,wait]=useState(false),[error,fail]=useState('');
  const [entry,pick]=useState(''),[props,edit]=useState('{}'),[mode,select]=useState('auto'),[markup,save]=useState('');
- const [skipped,ignore]=useState([]),[prompt,switchTo]=useState(Boolean(initialPrompt)),[json,paste]=useState(''),[file,inspect]=useState('');
+ const [skipped,ignore]=useState([]),[prompt,switchTo]=useState(Boolean(initialPrompt)),[json,paste]=useState(''),[file,inspect]=useState(''),[codePromptCopied,setCodePromptCopied]=useState(false),[replacePage,setReplacePage]=useState(true);
+ const [detected,setDetected]=useState(null),[createMulti,setCreateMulti]=useState(true),[folder,setFolder]=useState('Imported website'),[editableDragDrop,setEditableDragDrop]=useState(true);
  const scripts=files.filter(f=>clientModule(f.path));
  const current=files.find(f=>f.path===file);
  async function choose(f){
@@ -26,16 +29,20 @@ export default function Upload({close,initialPrompt}){
    fail('');wait(true);try{await fn();}catch(e){fail(e.message);}finally{wait(false);}
  }
  async function upload(list){
-   set([]);pick('');ignore([]);inspect('');
+   set([]);pick('');ignore([]);inspect('');setDetected(null);
    const selected=await readUpload(list);
    const design=selected.files.find(f=>/(^|\/)blocknest(?:-studio)?\.json$/i.test(f.path));
    if(design){paste(design.source);switchTo(true);return;}
+   const multi=detectPages(selected.files);
+   setDetected(multi);
+   setCreateMulti(true);
+   setFolder(suggestedFolder(selected.files));
    const initial=defaultEntry(selected.files);
    await choose(initial);
    if(!initial&&!selected.files.some(f=>/\.(html?|css)$/i.test(f.path)))select('source');
    set(selected.files);ignore(selected.skipped);inspect(initial?.path||selected.files[0].path);
  }
- return <Modal wide title={prompt?"E-commerce AI prompt":"Upload Code"} close={()=>!busy&&close()}>
+ return <Modal wide title={prompt?"Website AI prompt":"Upload Code"} close={()=>!busy&&close()}>
    <div className={styles.box}>
     <div className={styles.tabs}>
      <button aria-pressed={!prompt} disabled={busy} onClick={()=>{switchTo(false);fail('');}}><FileUp size={16}/> React / MERN</button>
@@ -47,6 +54,9 @@ export default function Upload({close,initialPrompt}){
       <small>Up to 180 source files · 512 KiB each · 4 MiB combined · ZIP up to 32 MiB</small>
      </label>
      <p>Use frontend/ and backend/ folders in a MERN ZIP. Server files are available in Code and included under imports/ when you push. BlockNest runs the generated store API. Uploaded server modules are never executed.</p>
+     <Button variant="secondary" disabled={busy} onClick={()=>run(async()=>{await navigator.clipboard.writeText(codeUploadPrompt());setCodePromptCopied(true);})}>
+      {codePromptCopied?<Check size={16}/>:<Copy size={16}/>}{codePromptCopied?'React / ZIP AI prompt copied':'Copy React / ZIP AI prompt (for ChatGPT / Claude / Gemini)'}
+     </Button>
      {files.length>0&&<>
       {scripts.length>0&&<label>React component or browser entry<select value={entry} disabled={busy} onChange={e=>{const f=scripts.find(f=>f.path===e.target.value);inspect(f.path);run(()=>choose(f));}}>
        {scripts.map(f=><option key={f.path}>{f.path}</option>)}</select></label>}
@@ -62,7 +72,25 @@ export default function Upload({close,initialPrompt}){
        <select aria-label="Imported file" value={file} onChange={e=>inspect(e.target.value)}>{files.map(f=><option key={f.path}>{f.path}</option>)}</select>
        <pre>{current?.source}</pre>{skipped.length>0&&<small>Excluded dependencies, credentials, assets or unsupported files · {skipped.slice(0,15).join(', ')}</small>}
       </details>
-      <Button disabled={busy} onClick={()=>run(async()=>{await importFiles(ctx,files,entry,props,mode,markup);close();ctx.notify('Imported. Save your page to keep these changes.');})}>{mode==='source'?'Attach source files':'Add to page'}</Button>
+      {mode!=='source'&&<>
+       <label style={{display:'flex',flexDirection:'row',alignItems:'center',gap:8,textAlign:'left'}}><input type="checkbox" style={{width:'auto',flex:'none'}} checked={createMulti} onChange={e=>setCreateMulti(e.target.checked)}/> {detected?`Create ${detected.pages.length} separate pages (${detected.pages.map(p=>p.filename).slice(0,4).join(', ')}${detected.pages.length>4?', …':''})`:'Create in a new website folder (keeps existing sites safe)'}</label>
+       {createMulti&&<Input name="multiFolder" label="New website / company folder" value={folder} onChange={e=>setFolder(e.target.value)}/>}
+      </>}
+      {mode==='sandbox'&&<label style={{display:'flex',flexDirection:'row',alignItems:'center',gap:8,textAlign:'left'}}><input type="checkbox" style={{width:'auto',flex:'none'}} checked={editableDragDrop} onChange={e=>setEditableDragDrop(e.target.checked)}/> Direct Drag &amp; Drop editing (click-to-style buttons, images &amp; text)</label>}
+      {!createMulti&&mode!=='source'&&<label style={{display:'flex',flexDirection:'row',alignItems:'center',gap:8,textAlign:'left'}}><input type="checkbox" style={{width:'auto',flex:'none'}} checked={replacePage} onChange={e=>setReplacePage(e.target.checked)}/> Replace current page (load directly at top)</label>}
+      <Button disabled={busy||(createMulti&&mode!=='source'&&!folder.trim())} onClick={()=>run(async()=>{
+       if(createMulti&&mode!=='source'){
+        const target=detected||{kind:entry?'react':'html',pages:[{name:'Home',filename:'index.html',path:entry||files.find(f=>/\.html?$/i.test(f.path))?.path}]};
+        const saved=await importMultiPage(ctx,files,target,props,folder,mode==='sandbox'&&editableDragDrop);
+        close();
+        ctx.openPage(saved.first,false);
+        ctx.notify(`Created ${target.pages.length} ${target.pages.length===1?'page':'pages'} in ${folder}.`);
+       }else{
+        await importFiles(ctx,files,entry,props,mode,markup,mode!=='source'&&replacePage,mode==='sandbox'&&editableDragDrop);
+        close();
+        ctx.notify('Imported. Save your page to keep these changes.');
+       }
+      })}>{mode==='source'?'Attach source files':createMulti?`Create ${detected?detected.pages.length:1} ${detected&&detected.pages.length>1?'pages':'page'} in folder`:replacePage?'Load onto page':'Add to page'}</Button>
      </>}
     </>}
     {busy&&<small role="status">Checking files…</small>}

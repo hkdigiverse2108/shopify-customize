@@ -5,11 +5,14 @@ const tags = new Set(('html head title meta link body section article header mai
   'h1 h2 h3 h4 h5 h6 a button form fieldset legend input label select option optgroup textarea canvas ' +
   'table caption thead tbody tfoot tr td th ol ul li dl dt dd figure figcaption img picture video audio source ' +
   'hr br strong b em small i u mark s sub sup pre code cite blockquote time details summary ' +
-  'svg path g circle ellipse line polygon rect polyline defs').split(' '));
+  'dialog datalist output progress meter abbr dfn kbd samp var wbr ' +
+  'svg path g circle ellipse line polygon rect polyline defs lineargradient radialgradient stop clippath mask pattern text tspan textpath use symbol switch view ' +
+  'filter fegaussianblur feoffset feblend fecolormatrix fecomponenttransfer fefunca fefuncr fefuncg fefuncb fedropshadow femerge femergenode feflood fecomposite feturbulence fedisplacementmap femorphology feconvolvematrix marker desc animate animatetransform set').split(' '));
 const attributes = new Set(('action alt autocomplete autocorrect border cellspacing charset checked cite class color colspan content controls cx cy d ' +
   'enable-background enctype fill fill-rule for height href id lang dir loading loop method minlength maxlength min max step multiple muted name ' +
   'opacity placeholder playsinline points poster preload preserveaspectratio r rel required role rows cols rowspan rx ry scope sizes src stroke stroke-linecap ' +
   'stroke-linejoin stroke-width style tabindex target title transform type value version viewbox width x x1 x2 y y1 y2 xmlns xmlns:xlink xml:space ' +
+  'gradientunits gradienttransform offset stop-color stop-opacity clip-path text-anchor dominant-baseline font-family font-size font-weight letter-spacing startoffset spacing ' +
   'download autofocus disabled selected autoplay readonly referrerpolicy hidden spellcheck align face size').split(' '));
 const sheets = new Set(['/landing/css/style.bundle.css','/landing/css/custom.css']);
 const invalid = message => { throw new HttpError(422,message); };
@@ -31,7 +34,7 @@ function css(key,value) {
 }
 function inspect(node,block) {
   const tag = node.tagName;
-  if (!tags.has(tag) || (block && ['html','head','body','meta','link'].includes(tag))) invalid('Unsupported element in saved content.');
+  if (!tags.has(tag.toLowerCase()) || (block && ['html','head','body','meta','link'].includes(tag))) invalid('Unsupported element <' + tag + '> in saved content.');
   const attr = Object.fromEntries(node.attrs.map(a=>[a.name,a.value]));
   if (tag === 'link' && (attr.rel !== 'stylesheet' || (!sheets.has(attr.href) &&
     !/^https:\/\/fonts\.googleapis\.com\/css2\?family=[\w%+.-]+&display=swap$/.test(attr.href)))) invalid('Unknown stylesheet.');

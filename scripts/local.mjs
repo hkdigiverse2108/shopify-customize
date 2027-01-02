@@ -57,9 +57,15 @@ try{
   if(i>120)throw Error('API startup timed out. Check the MongoDB connection.');
   await delay(250);
  }
+ const prod=process.argv.includes('--prod');
+ if(prod){
+  console.log('Building frontend production bundle...');
+  const b=spawnSync(process.platform==='win32'?'npm.cmd':'npm',['run','build'],{cwd:frontend,stdio:'inherit',shell:process.platform==='win32'});
+  if(b.status!==0)throw Error('Frontend build failed.');
+ }
  console.log('Create an account or sign in to open the editor.');
- console.log('BlockNest Websites | http://localhost:5173/ | Ctrl+C to stop');
- run(frontend,['node_modules/vite/bin/vite.js','--host','localhost','--port','5173','--strictPort'],process.env);
+ console.log('BlockNest Websites'+(prod?' (production build)':'')+' | http://localhost:5173/ | Ctrl+C to stop');
+ run(frontend,['node_modules/vite/bin/vite.js',...(prod?['preview']:[]),'--host','localhost','--port','5173','--strictPort'],process.env);
 }catch(e){
  console.error(e.message?.includes('mongodb://')||e.message?.includes('mongodb+srv://')?'Check MongoDB configuration.':e.message);
  await stop(1);

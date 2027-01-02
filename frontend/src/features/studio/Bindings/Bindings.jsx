@@ -1,15 +1,16 @@
 import {useEffect,useState} from 'react';
 import {useEditor} from '../../../context/EditorContext';
+import {customToEditablePage} from '../../../services/imports';
 import {Button} from '../../../components/common/Button/Button';
 import {Input} from '../../../components/common/Input/Input';
 import styles from './Bindings.module.css';
 
 export function Bindings({node}){
- const {canvas,documents,openAdmin}=useEditor();
+ const {canvas,documents,openAdmin,notify}=useEditor();
  const attrs=Object.fromEntries(node.attrs);
  const send=(key,value)=>canvas.dispatch('bind',{key,value,id:node.id});
  const [items,set]=useState([]),[index,pick]=useState(0),[value,edit]=useState(''),[msg,show]=useState('');
- const [extra,change]=useState({});
+ const [extra,change]=useState({}),[converting,setConverting]=useState(false);
  const custom=attrs['data-custom'];
  const load=()=>documents.api('admin/products').then(r=>set(r.items.filter(p=>p.published))).catch(e=>show(e.message));
  useEffect(()=>{if(!custom)load();},[]);
@@ -26,9 +27,27 @@ export function Bindings({node}){
     show('Live price updated.');await load();
    }catch(e){show(e.message);}
  }
+ async function convertToEditable(){
+   setConverting(true);show('');
+   try{
+    const data=await documents.api('admin/custom/'+custom);
+    const props=JSON.parse(attrs['data-props']||'{}');
+    const base=canvas.dispatch('source');
+    const {html,css}=await customToEditablePage(documents.api,data.code,props,base.html);
+    const result=canvas.dispatch('applySource',{...base,mode:'page',source:html,css});
+    if(result!==true)throw Error(result);
+    notify?.('Converted to editable blocks. Click any button, text, or image to edit!');
+   }catch(e){
+    show(e.message||'Could not convert to editable blocks.');
+   }finally{
+    setConverting(false);
+   }
+ }
  if(custom){
    let props={};try{props=JSON.parse(attrs['data-props']||'{}');}catch{}
    return <div className={styles.group}><b>Custom Block · props only</b>
+    <Button variant="secondary" disabled={converting} onClick={convertToEditable}>{converting?'Converting…':'Convert to Editable Blocks (Drag & Drop)'}</Button>
+    {msg&&<p>{msg}</p>}
     {Object.entries(props).map(([k,v])=><Input key={k} name={'prop-'+k} label={k} value={extra[k]??String(v)} onChange={e=>change({...extra,[k]:e.target.value})}/>)}
     <Button onClick={()=>{for(const [k,v] of Object.entries(extra))props[k]=typeof props[k]==='number'?Number(v):typeof props[k]==='boolean'?v==='true':v;send('props',JSON.stringify(props));}}>Apply props</Button></div>;
  }

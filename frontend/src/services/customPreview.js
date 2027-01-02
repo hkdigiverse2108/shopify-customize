@@ -1,4 +1,4 @@
-export function overlayBlocks(canvas,api,scale){
+export function overlayBlocks(canvas,api,scale,readonly=false){
  const main=canvas.frame.current;
  const doc=main?.contentDocument;
  if(!doc)return;
@@ -7,11 +7,12 @@ export function overlayBlocks(canvas,api,scale){
  for(const node of doc.querySelectorAll('section[data-custom]')){
    const id=node.dataset.custom;
    if(!/^[a-f0-9]{24}$/.test(id))continue;
-   before.push([node,node.style.minHeight]);node.style.minHeight='280px';
+   before.push([node,node.style.minHeight]);node.style.minHeight=(node.dataset.height||280)+'px';
    const frame=document.createElement('iframe');
    frame.title='Custom block preview';frame.sandbox='allow-scripts';frame.src='/isolate.html';
+   frame.setAttribute('scrolling','no');
    frame.referrerPolicy='no-referrer';
-   Object.assign(frame.style,{position:'absolute',border:0,zIndex:2,background:'white',transformOrigin:'top left',transform:'scale('+scale+')'});
+   Object.assign(frame.style,{position:'absolute',border:0,overflow:'hidden',zIndex:readonly?1:2,pointerEvents:readonly?'none':'auto',background:'white',transformOrigin:'top left',transform:'scale('+scale+')'});
    const loaded=new Promise(resolve=>frame.addEventListener('load',resolve,{once:true}));
    frames.push([node,frame]);main.parentNode.append(frame);
    Promise.all([loaded,api('admin/custom/'+id,'GET',undefined,ctrl.signal)]).then(([,data])=>{
@@ -24,10 +25,22 @@ export function overlayBlocks(canvas,api,scale){
     Object.assign(frame.style,{top:rect.top*scale+'px',left:rect.left*scale+'px',width:rect.width+'px',height:rect.height+'px'});
    }
  }
+ function onMessage(e){
+   if(e.data?.type!=='bn-custom-height'||!Number.isFinite(e.data.height)||e.data.height<120)return;
+   const h=Math.min(20000,Math.ceil(e.data.height));
+   for(const [node,frame] of frames){
+    if(frame.contentWindow===e.source){
+     node.style.minHeight=h+'px';
+     position();
+     break;
+    }
+   }
+ }
+ window.addEventListener('message',onMessage);
  const observer=new ResizeObserver(position);
  observer.observe(doc.body);
  doc.addEventListener('scroll',position,{capture:true});position();
- return ()=>{observer.disconnect();ctrl.abort();doc.removeEventListener('scroll',position,true);
+ return ()=>{window.removeEventListener('message',onMessage);observer.disconnect();ctrl.abort();doc.removeEventListener('scroll',position,true);
   for(const [n,h] of before)n.style.minHeight=h;
   for(const [,f] of frames)f.remove();};
 }

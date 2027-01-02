@@ -20,9 +20,12 @@ export function requestPolicy(req, res, next) {
   // Only same-origin scripts can send this custom header. No CORS preflight is granted.
   const origin = req.get('origin');
   const site = req.get('sec-fetch-site');
-  const scheme = req.app.locals.config.secure ? 'https' : 'http';
+  const host = req.get('host');
+  const forwardedHttps = req.get('x-forwarded-proto') === 'https';
+  const tunnelOrigin = forwardedHttps && site === 'same-origin' && /^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/i.test(origin || '');
+  const scheme = (req.app.locals.config.secure || forwardedHttps) ? 'https' : 'http';
   if (req.get('x-blocknest') !== '1' || (site && site !== 'same-origin') ||
-      (origin && origin !== scheme + '://' + req.get('host'))) {
+      (origin && !tunnelOrigin && origin !== scheme + '://' + host)) {
     throw new HttpError(403, 'Open BlockNest directly and try again.');
   }
   if (req.method==='POST' && ['/media','/admin/media'].includes(req.path) && req.is('multipart/form-data')) return next();

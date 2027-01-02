@@ -6,3 +6,5 @@
 .ownerLogin a{text-align:center}
 .ownerLogin [role=alert]{color:var(--issue)}
 .storeMark{display:grid;place-items:center;background:var(--action);color:var(--paper);width:50px;height:50px;border-radius:14px;box-shadow:var(--action-shadow)}
+.eyeBtn{border:0;background:transparent;color:var(--subtle);display:grid;place-items:center;padding:4px;cursor:pointer;border-radius:6px}
+.eyeBtn:hover{color:var(--ink)}

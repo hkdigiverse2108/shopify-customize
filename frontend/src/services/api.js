@@ -15,7 +15,7 @@ export async function request(path, body, options = {}) {
   if (options.owner) headers['X-BlockNest-Owner']=options.owner;
   if(path.startsWith('admin/')){
     const page=location.hash.match(/^#(?:editor|preview)\/([a-f0-9]{24})(?:$|\?)/);
-    headers['X-BlockNest-Page']=page?.[1]||'root';
+    headers['X-BlockNest-Page']=options.page||page?.[1]||'root';
   }
   let response;
   try {

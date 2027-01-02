@@ -62,3 +62,58 @@ export async function readUpload(files){
  verify(result.length,'No importable source files. Use a ZIP with client or server source, HTML or a BlockNest JSON design.');
  return {files:result,skipped};
 }
+function toFilename(raw){
+ const clean=raw.replace(/([a-z0-9])([A-Z])/g,'$1-$2').toLowerCase().replace(/[^a-z0-9_-]+/g,'-').replace(/^-+|-+$/g,'');
+ if(!clean||clean==='home'||clean==='index')return 'index.html';
+ return clean+'.html';
+}
+function toTitle(raw){
+ return raw.replace(/([a-z0-9])([A-Z])/g,'$1 $2').replace(/[-_]+/g,' ').trim().replace(/\b\w/g,c=>c.toUpperCase())||'Home';
+}
+export function suggestedFolder(files){
+ const pkg=files.find(f=>/(^|\/)package\.json$/i.test(f.path));
+ if(pkg){
+  try{
+   const name=JSON.parse(pkg.source)?.name;
+   if(typeof name==='string'&&name.trim()&&!/^(frontend|client|app|web|vite-project|react-app)$/i.test(name.trim())){
+    return toTitle(name.trim().replace(/^@[^/]+\//,''));
+   }
+  }catch{}
+ }
+ return 'Imported website';
+}
+export function detectPages(files){
+ const reactPages=[];
+ const seen=new Set();
+ for(const f of files){
+  if(serverFile(f.path))continue;
+  const m=f.path.match(/(?:^|\/)pages\/([A-Za-z0-9_-]+)\.[jt]sx?$/i);
+  if(!m||/^_(?:app|document|error)$/i.test(m[1]))continue;
+  const filename=toFilename(m[1]);
+  if(seen.has(filename))continue;
+  seen.add(filename);
+  reactPages.push({name:filename==='index.html'?'Home':toTitle(m[1]),filename,path:f.path});
+ }
+ if(reactPages.length>=2){
+  reactPages.sort((a,b)=>(a.filename==='index.html'?-1:b.filename==='index.html'?1:a.filename.localeCompare(b.filename)));
+  return {kind:'react',pages:reactPages};
+ }
+ const htmlPages=[];
+ const seenHtml=new Set();
+ const hasReact=files.some(f=>!serverFile(f.path)&&/\.[jt]sx$/i.test(f.path));
+ if(!hasReact){
+  for(const f of files){
+   if(serverFile(f.path)||!/\.html?$/i.test(f.path))continue;
+   const base=f.path.split('/').pop().replace(/\.html?$/i,'');
+   const filename=toFilename(base);
+   if(seenHtml.has(filename))continue;
+   seenHtml.add(filename);
+   htmlPages.push({name:filename==='index.html'?'Home':toTitle(base),filename,path:f.path});
+  }
+  if(htmlPages.length>=2){
+   htmlPages.sort((a,b)=>(a.filename==='index.html'?-1:b.filename==='index.html'?1:a.filename.localeCompare(b.filename)));
+   return {kind:'html',pages:htmlPages};
+  }
+ }
+ return null;
+}

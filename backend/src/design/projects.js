@@ -2,7 +2,7 @@ import {Router,json} from 'express';
 import mongoose,{Schema,model} from 'mongoose';
 import {z} from 'zod';
 import {generate,promptInput} from './assistant.js';
-import {Page} from '../database/index.js';
+import {Page,Folder} from '../database/index.js';
 import {HttpError} from '../common/index.js';
 import {pageFields} from './pages.js';
 import {limitRequests,pathKey} from '../helper/index.js';
@@ -46,6 +46,18 @@ export function projectRoutes(){
      const result=await Page.deleteMany({owner,_id:{$in:group.ids},revision:1},{session});
      if(result.deletedCount!==group.ids.length)throw new HttpError(409,'A page changed. Undo was cancelled to protect your edits.');
    });
+   res.sendStatus(204);
+ });
+ r.delete('/folder',json({limit:'2kb'}),async(req,res)=>{
+   const folder=String(req.body?.folder||'').trim();
+   if(!folder||folder.length>120)throw new HttpError(422,'Invalid folder name.');
+   const esc=folder.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+   const rx=new RegExp('^'+esc+'(?:/|$)','i');
+   const owner=req.user._id;
+   await Promise.all([
+     Page.deleteMany({owner,folder:rx}),
+     Folder.deleteMany({owner,area:'pages',folder:rx})
+   ]);
    res.sendStatus(204);
  });
  return r;
