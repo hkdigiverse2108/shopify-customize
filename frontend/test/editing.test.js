@@ -99,9 +99,9 @@ test('original 273 catalog keys resolve to inert insertion templates', () => {
 
 test('store components save markers without embedded catalog data or scripts',()=>{
   const {items}=JSON.parse(readFileSync(new URL('../src/features/components/catalog/shop.json',import.meta.url),'utf8'));
-  assert.equal(items.length,7);
+  assert.equal(items.length,13);
   for(const [i,item] of items.entries()){
-    assert.ok(item.html.includes('data-store="'+['list','detail','card','price','add','cart','checkout'][i]+'"'));
+    assert.ok(item.html.includes('data-store="'+['list','detail','card','price','add','cart','checkout','faq','review','content','subscriber','inquiry','tracking'][i]+'"'));
     assert.doesNotMatch(item.html,/<script|on\w+=|pricePaise|stock|<img/i);
   }
 });

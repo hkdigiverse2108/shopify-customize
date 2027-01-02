@@ -97,6 +97,7 @@ export function companyRoutes(builder=false){
 // Staff can reuse product photos and files uploaded specifically in this store.
 export async function staffMedia(req){
  if(!req.staff)return {};
- const ids=await Product.distinct('images',{...scope(req),owner:req.website.owner,archived:false});
+ const products=await Product.find({...scope(req),owner:req.website.owner,archived:false}).select('images display.proof').lean();
+ const ids=products.flatMap(p=>[...p.images,p.display?.proof?.before,p.display?.proof?.after]).filter(Boolean);
  return {$or:[{store:req.website._id},{_id:{$in:ids}}]};
 }

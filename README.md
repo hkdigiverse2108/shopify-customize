@@ -1,3 +1,5 @@
+See [Store admin setup](STORE-ADMIN.md) for live operations, checkout and integration settings.
+
 # BlockNest Websites (Company Edition)
 
 Visual website builder, React/MERN code studio, and multi-store e-commerce platform with local publishing, GitHub release sync, AI prompt import, and company/subadmin access management.

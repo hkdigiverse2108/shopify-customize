@@ -73,6 +73,13 @@ export function checkoutControls(env){
        }
        row.append(action('Remove',()=>change(0),'size'));wrap.append(row);
      }
+     if(cart.length&&prefs.rewards){
+       for(const [key,name] of [['freeAt','Free shipping'],['giftAt','Free gift'],['extraAt',prefs.rewards.percent+'% off']]){
+        const target=prefs.rewards[key];if(!target)continue;
+        const progress=el('progress');progress.max=target;progress.value=total;
+        wrap.append(el('p','muted',name+(total>=target?' unlocked':' · add '+money.format((target-total)/100))),progress);
+       }
+     }
      if(!cart.length){wrap.append(el('p','muted','Your cart is empty.'));if(!preview&&env.go&&!back&&env.hasList)wrap.append(action('Continue shopping',()=>env.go('list'),'back'));}
      else wrap.append(el('p','price','Subtotal '+money.format(total/100)),action('Checkout',()=>env.go?.('checkout')||showCheckout(root)),error);
    };
@@ -83,6 +90,8 @@ export function checkoutControls(env){
    Object.assign(input,{name,type,value,required:true,maxLength:254});
    if(name==='phone'){input.pattern='(\\+91)?[6-9][0-9]{9}';input.placeholder='10-digit mobile number';}
    if(name==='pin'){input.pattern='[1-9][0-9]{5}';input.maxLength=6;}
+   if(name==='landmark'){input.required=false;input.maxLength=150;}
+   if(name==='country')input.readOnly=true;
    row.append(input);return row;
  };
  function account(root){
@@ -127,13 +136,17 @@ export function checkoutControls(env){
      if(!preview)panel.append(account(root));
      const form=el('form','pay');
      form.append(field('Full name','name','text',user?.name),field('Email','email','email',user?.email),field('Phone','phone','tel'),
-       field('Address','address'),field('City','city'),field('PIN code','pin'));
+       field('Address','address'),field('Landmark (optional)','landmark'),field('City','city'),field('State','state'),field('PIN code','pin'),field('Country','country','text','India'));
      const methods=el('div','line'),summary=el('div','summary'),error=el('p','issue'),button=el('button','button','Place order');
      error.setAttribute('role','alert');button.disabled=true;
      form.append(methods,summary,error,button);
      panel.append(form);
      if(preview)panel.append(el('p','muted','Editor preview · Ordering is disabled here.'));
      if(!preview&&location.hostname.startsWith('draft-'))panel.append(el('p','muted','Browser preview · Orders are recorded in store admin and reduce stock.'));
+     const coupon=el('input');coupon.placeholder='Coupon code';coupon.maxLength=32;
+     coupon.oninput=()=>{seq++;quote=null;button.disabled=true;};
+     const apply=action('Apply or clear code',()=>state.refresh(),'size');
+     form.before(coupon,apply);
      let choice,quote,last,seq=0,requestId=crypto.randomUUID(),pending=false;
      const row=(label,val)=>{
        const item=el('p','line',label);item.append(el('b','',money.format(val/100)));summary.append(item);
@@ -146,15 +159,15 @@ export function checkoutControls(env){
        methods.replaceChildren();summary.replaceChildren();
        if(!choice){error.textContent='Payments unavailable';return;}
        for(const id of ['cod','razorpay'])if(prefs[id]){
-         const option=action(id==='cod'?'Cash on delivery':'Razorpay · Test',()=>{choice=id;state.refresh();},'size');
+         const option=action(id==='cod'?'Cash on delivery':(prefs.live?'Razorpay':'Razorpay · Test'),()=>{choice=id;state.refresh();},'size');
          option.setAttribute('aria-pressed',String(choice===id));methods.append(option);
        }
        try{
-         const q=await api('store/quote',{lines:cart,method:choice});
+         const q=await api('store/quote',{lines:cart,code:coupon.value,method:choice});
          if(seq!==version)return;
          quote=q;
          for(const l of q.lines)row(l.qty+' × '+l.name+' · '+l.size,l.qty*l.unit);
-         row('Subtotal',q.subtotal);
+         row('Subtotal',q.subtotal);if(q.discount>(q.prepaidDiscount||0))row('Discount',-q.discount+(q.prepaidDiscount||0));if(q.prepaidDiscount)row('Prepaid discount',-q.prepaidDiscount);if(q.shipping)row('Shipping',q.shipping);
          if(choice==='cod')row('COD extra charge',q.charge);
          row('Total',q.total);
          if(last&&last!==q.quote)error.textContent='Your order has changed. Review the new total and confirm.';
@@ -173,7 +186,7 @@ export function checkoutControls(env){
        if(!interactive()||preview||pending||!quote)return;
        pending=true;button.disabled=true;
        try{
-         const r=await api('store/orders',{lines:cart,method:choice,buyerInfo:Object.fromEntries(new FormData(form)),quote:quote.quote,requestId});
+         const r=await api('store/orders',{lines:cart,code:coupon.value,method:choice,buyerInfo:Object.fromEntries(new FormData(form)),quote:quote.quote,requestId});
          cart=[];done(r);
          if(r.gateway){
            const pay=action('Pay with Razorpay',async()=>{

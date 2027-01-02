@@ -1,3 +1,4 @@
+import {queueBooking} from './shipping.js';
 import {scope} from './sites.js';
 import mongoose from 'mongoose';
 import {createHmac,timingSafeEqual} from 'node:crypto';
@@ -12,8 +13,8 @@ const match=(body,sig,key)=>{
  const expected=createHmac('sha256',key).update(body).digest();
  if(!timingSafeEqual(expected,Buffer.from(sig,'hex')))throw invalid();
 };
-async function gateway(path,body){
- if(!razorReady())throw new HttpError(503,'Set Razorpay test credentials first.');
+export async function gateway(path,body){
+ if(!razorReady())throw new HttpError(503,'Set Razorpay credentials first.');
  const basic=Buffer.from(process.env.RAZORPAY_KEY_ID+':'+process.env.RAZORPAY_KEY_SECRET).toString('base64');
  try{
    const res=await fetch('https://api.razorpay.com/v1/'+path,{method:body?'POST':'GET',redirect:'error',
@@ -35,7 +36,7 @@ export async function createPayment(order){
     const current=await Order.findOne({_id:order.id,status:'pending'}).session(session);
     if(current){current.payment='failed';await transition(current,'cancelled',session);}
   });
-  changed();throw err;
+  changed("catalog",order.site);throw err;
  }
 }
 async function settle(req,payment,eventId,type){
@@ -58,10 +59,10 @@ async function settle(req,payment,eventId,type){
      o.payment='review';await transition(o,'cancelled',session);
    }else{
      o.payment='paid';o.set('mail.next',new Date());
-     await transition(o,'paid',session);
+     await queueBooking(o,session);await transition(o,'paid',session);
    }
  });
- changed();
+ changed('catalog',scope(req).site);
 }
 export const callback=z.strictObject({razorpay_payment_id:z.string().regex(/^pay_\w{1,64}$/),
  razorpay_order_id:z.string().regex(/^order_\w{1,64}$/),razorpay_signature:z.string().length(64)});

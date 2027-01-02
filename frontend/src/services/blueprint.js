@@ -27,6 +27,7 @@ export const catalogSize = library.size;
 ========================================================= */
 
 const color = z.string().regex(/^#[a-fA-F0-9]{6}$/);
+export const brandSpec=z.strictObject({name:z.string().trim().min(1).max(80),accent:color,surface:color,ink:color,type:z.enum(["modern","editorial"]).default("modern")});
 
 const text = z.string().trim().min(1).max(800);
 

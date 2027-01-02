@@ -35,6 +35,36 @@
       "id": "store/checkout",
       "label": "Checkout",
       "html": "<section class=\"container py-4\" data-store=\"checkout\" aria-label=\"Checkout\">Checkout</section>"
+    },
+    {
+      "id": "store/faq",
+      "label": "Store FAQs",
+      "html": "<section class=\"container py-5\" data-store=\"faq\" aria-label=\"Store FAQs\">Store FAQs</section>"
+    },
+    {
+      "id": "store/review",
+      "label": "Store reviews",
+      "html": "<section class=\"container py-5\" data-store=\"review\" aria-label=\"Store reviews\">Store reviews</section>"
+    },
+    {
+      "id": "store/content",
+      "label": "CMS content",
+      "html": "<section class=\"container py-5\" data-store=\"content\" aria-label=\"CMS content\">CMS content</section>"
+    },
+    {
+      "id": "store/subscriber",
+      "label": "Newsletter signup",
+      "html": "<section class=\"container py-5\" data-store=\"subscriber\" aria-label=\"Newsletter signup\">Newsletter signup</section>"
+    },
+    {
+      "id": "store/inquiry",
+      "label": "Contact store",
+      "html": "<section class=\"container py-5\" data-store=\"inquiry\" aria-label=\"Contact store\">Contact store</section>"
+    },
+    {
+      "id": "store/tracking",
+      "label": "Track order",
+      "html": "<section class=\"container py-5\" data-store=\"tracking\" aria-label=\"Track order\">Track order</section>"
     }
   ]
 }

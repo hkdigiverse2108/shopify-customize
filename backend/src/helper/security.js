@@ -28,7 +28,7 @@ export function requestPolicy(req, res, next) {
       (origin && !tunnelOrigin && origin !== scheme + '://' + host)) {
     throw new HttpError(403, 'Open BlockNest directly and try again.');
   }
-  if (req.method==='POST' && ['/media','/admin/media'].includes(req.path) && req.is('multipart/form-data')) return next();
+  if (req.method==='POST' && ['/media','/admin/media','/admin/commerce/video'].includes(req.path) && req.is('multipart/form-data')) return next();
   if (!req.is('application/json')) throw new HttpError(415, 'Send an application/json request.');
   next();
 }

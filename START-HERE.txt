@@ -1,3 +1,5 @@
+Read STORE-ADMIN.md for store setup, checkout, integrations and test instructions.
+
 BlockNest Company Edition
 
 1. Extract the builder in a new directory. Install Node.js 24 with npm. Run start.bat or npm start. Open http://localhost:5173 in Chrome.

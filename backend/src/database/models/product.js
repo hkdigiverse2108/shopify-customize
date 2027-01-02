@@ -1,6 +1,7 @@
 import { Schema,model } from 'mongoose';
 
 const variant=new Schema({
+  units:Number,mrp:Number,best:Boolean,
   label:{type:String,required:true},
   pricePaise:{type:Number,required:true,min:1},
   stock:{type:Number,required:true,min:0}
@@ -10,6 +11,8 @@ const schema=new Schema({
   site:{type:String,default:null,immutable:true},
   owner:{type:Schema.Types.ObjectId,ref:'User',required:true,immutable:true},
   name:{type:String,required:true},
+  category:String,badge:String,tagline:String,quality:String,video:String,gst:Number,hsn:String,mrp:Number,
+  stockMode:String,pieces:Number,display:Schema.Types.Mixed,
   slug:{type:String,required:true},
   description:{type:String,default:''},
   published:{type:Boolean,default:false},

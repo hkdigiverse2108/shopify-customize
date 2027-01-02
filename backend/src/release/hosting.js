@@ -1,3 +1,4 @@
+import {serveSEO} from '../store/seo.js';
 import {Website} from '../store/sites.js';
 import {adminAddress} from '../store/company.js';
 import {Preview} from './preview.js';
@@ -34,6 +35,7 @@ export function startLive(config){
   const row=await Live.findById(liveKey(req.website._id)).lean();
   if(!row?.release)return res.status(404).send('No live release yet. Use Push in the BlockNest editor.');
   res.set('X-BlockNest-Release',row.release);
+  if(await serveSEO(req,res,path(config,row.release)))return;
   express.static(path(config,row.release),{dotfiles:'deny'})(req,res,next);
  });
  return app.listen(Number(process.env.LIVE_PORT||8081),process.env.BN_LOOPBACK==='1'?'127.0.0.1':'0.0.0.0');
@@ -100,6 +102,6 @@ export async function sourceFiles(websiteId,brand){
  pkg.name='blocknest-storefront';pkg.scripts={start:'node --env-file-if-exists=.env src/store/run.js',migrate:'node --env-file-if-exists=.env src/design/migrate.js check'};
  files['package.json']=JSON.stringify(pkg,null,2);
  files['package-lock.json']=await readFile(new URL('package-lock.json',base),'utf8');
- files['.env.example']='PORT=8090\nPUBLIC_URL=http://127.0.0.1:8090\nMONGODB_URI=mongodb://127.0.0.1:27931/blocknest?replicaSet=bn\nUPLOAD_DIR=./uploads\nSECURE_COOKIES=false\nSTORE_NAME=\nRUN_STORE_JOBS=0\nRESEND_API_KEY=\nMAIL_FROM=\nRAZORPAY_KEY_ID=\nRAZORPAY_KEY_SECRET=\nRAZORPAY_WEBHOOK_SECRET=\n';
+ files['.env.example']='PORT=8090\nPUBLIC_URL=http://127.0.0.1:8090\nMONGODB_URI=mongodb://127.0.0.1:27931/blocknest?replicaSet=bn\nUPLOAD_DIR=./uploads\nSECURE_COOKIES=false\nSTORE_NAME=\nRUN_STORE_JOBS=0\nRESEND_API_KEY=\nMAIL_FROM=\nRAZORPAY_LIVE=0\nRAZORPAY_KEY_ID=\nRAZORPAY_KEY_SECRET=\nRAZORPAY_WEBHOOK_SECRET=\nSHIP_SECRET_KEY=\nSHIP_SANDBOX_BASE=\nSHIP_LIVE_BASE=\nSHIP_CONTRACT_JSON=\n';
  return files;
 }

@@ -6,4 +6,4 @@
 .body { padding: var(--s5); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
 .body header { display: flex; align-items: center; justify-content: space-between; }
 .body h2 { font-size: 1.1rem; font-weight: 760; }
-.modal[data-wide=true] { width:min(830px,95vw); }
+.modal[data-wide=true] { width:min(1060px,95vw); max-height:94dvh; }

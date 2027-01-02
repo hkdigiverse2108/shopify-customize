@@ -7,7 +7,7 @@ import { productCreate,productUpdate } from '../validation/product.js';
 export function productsRouter(){
   const router=Router();
   router.param('id',validateId);
-  router.use(limitRequests(120,60000),json({limit:'64kb',inflate:false}));
+  router.use(limitRequests(120,60000),json({limit:'256kb',inflate:false}));
   router.get('/',products.list);
   router.post('/',validate(productCreate),products.create);
   router.put('/:id',validate(productUpdate),products.update);

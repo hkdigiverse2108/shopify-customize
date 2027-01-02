@@ -1,4 +1,5 @@
 // Branded Stores edition. All business records belong to the new site.
+import {syncStock} from '../store/stock.js';
 import {Types} from 'mongoose';
 import {z} from 'zod';
 import {Website} from '../store/sites.js';
@@ -22,6 +23,10 @@ export async function provision(owner,{pages,brand,catalog},session){
  const id=new Types.ObjectId().toString();
  await new Website({_id:id,owner,folder:key,label:brand?.name||folder,brand}).save({session});
  if(catalog){
+   for(const p of catalog.products){
+    if(p.display||p.video?.startsWith('video:')||(p.stockMode==='shared'&&p.pieces==null))throw new HttpError(422,'Add linked media and product sections in admin after import. Set stock for shared packs.')
+    syncStock(p)
+   }
    const media=[...new Set(catalog.products.flatMap(p=>p.images))];
    if(media.length!==await Media.countDocuments({owner,_id:{$in:media}}).session(session))throw new HttpError(422,'Use your own product images.');
    if(catalog.products.some(p=>p.variants.some(v=>v._id)))throw new HttpError(422,'Imported variants must have new IDs.');

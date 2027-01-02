@@ -120,7 +120,7 @@ export function useEditorState(pageId, preview, routeGuard,owner) {
     setZoom(0);
   }
   return {
-    ...editing, ...mediaState, openAdmin,browserPreview,building,expired,setExpired,draft,setDraft, documents, pageId, page, preview, layout, canvas, openPage, inspect, tray, setTray, device, chooseDevice,
+    ...editing, ...mediaState, openAdmin,expired,setExpired,draft,setDraft, documents, pageId, page, preview, layout, canvas, openPage, inspect, tray, setTray, device, chooseDevice,
     percent, setPercent, zoom, setZoom, hidden, setHidden, fullscreen, toggleFullscreen,
     toast, setToast, notify, propertyTab, setPropertyTab
   };

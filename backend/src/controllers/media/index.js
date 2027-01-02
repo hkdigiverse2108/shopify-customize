@@ -51,7 +51,7 @@ export function renameMedia(req,res) {
   return edit(req,res,Media,{name,folder,pathKey:pathKey(folder,name)});
 }
 export async function removeMedia(req,res) {
-  if(await Product.exists({owner:req.user._id,archived:false,images:req.params.id}))throw new HttpError(409,'Remove this image from its product first.');
+  if(await Product.exists({owner:req.user._id,archived:false,$or:[{images:req.params.id},{'display.proof.before':req.params.id},{'display.proof.after':req.params.id}]}))throw new HttpError(409,'Remove this image from its product first.');
   const record=await Media.findOneAndDelete({...owned(req),revision:req.body.revision}).select('+storageKey');
   if (!record) return conflict(req,Media);
   await unlink(path(req,record.storageKey)).catch(error=>{if(error.code!=='ENOENT') throw error;});
